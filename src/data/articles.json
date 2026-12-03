@@ -402,5 +402,74 @@
    }
   ],
   "part": 8
+ },
+ {
+  "slug": "work-control-ai-agents-across-projects",
+  "metaTitle": "Work Control: Running AI Agents Across Projects",
+  "description": "Work Control sits above Claude Code and Codex: project passports, a queue decided in code, and an independent tester before work counts as done.",
+  "jsonld": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BlogPosting\",\"@id\":\"https://korets.net/writing/work-control-ai-agents-across-projects/#article\",\"headline\":\"Work Control: A Running Chat Is Not a Finished Job\",\"description\":\"Work Control sits above Claude Code and Codex: project passports, a queue decided in code, and an independent tester before work counts as done.\",\"datePublished\":\"2026-12-03T12:00:00-08:00\",\"dateModified\":\"2026-12-03T12:00:00-08:00\",\"wordCount\":1022,\"inLanguage\":\"en-US\",\"image\":\"https://korets.net/img/og/work-control-ai-agents-across-projects.jpg\",\"mainEntityOfPage\":\"https://korets.net/writing/work-control-ai-agents-across-projects/\",\"author\":{\"@type\":\"Person\",\"name\":\"Yaroslav Korets\",\"url\":\"https://korets.net/cv/\",\"jobTitle\":\"AI-native operator\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://korets.net\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Writing\",\"item\":\"https://korets.net/writing/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Work Control\",\"item\":\"https://korets.net/writing/work-control-ai-agents-across-projects/\"}]},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is Work Control?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Work Control is a control layer above AI coding agents. It keeps one registry of all agent work across projects, a versioned passport of decisions for each project, and a queue that takes each work package from a brief to a result checked on production.\"}},{\"@type\":\"Question\",\"name\":\"Does it replace Claude Code or Codex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. It works with the tools already in use. It watches and coordinates them, gives each session the project context, and records what was proven.\"}},{\"@type\":\"Question\",\"name\":\"Why is the tester a separate agent?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"An agent that wrote a change tends to confirm its own work. A separate session with no access to the executor’s conversation checks the released result against the package’s rule for done and attaches evidence.\"}},{\"@type\":\"Question\",\"name\":\"Which decisions stay with a person?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Money and purchases, new keys or wider access, messages sent in the owner’s name, and irreversible changes to production data. Agents decide the rest, record the reason, and the owner can revert it.\"}},{\"@type\":\"Question\",\"name\":\"Can a team use it?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Not as built. Work Control is a single-owner system. The ideas transfer to a team: written decisions with numbers, a queue decided in code, and acceptance by someone other than the author.\"}}]}]}",
+  "title": "Work Control: A Running Chat Is Not a Finished Job",
+  "eyebrow": "System note · Work Control",
+  "lead": "I run twelve projects with AI agents in several tools. Work Control is the layer that tells me what is done, what waits for me, and what can move without me.",
+  "date": "December 3, 2026",
+  "readTime": "7 min read",
+  "receipt": "12 projects · numbered decisions · 3 packages per repository · independent tester on production",
+  "body": "<section><h2 id=\"section-1\">The agents were never the problem</h2>\n<p>I run twelve projects, and AI agents do much of the hands-on work in them: Claude Code, Codex, ChatGPT. Each of those tools is good at its own conversation. None of them knows what the others are doing.</p>\n<p>So the knowledge of a project lived in chat windows. Two agents could work on the same thing on two branches, and neither would know. A chat marked “active” told me nothing about whether anything had shipped. By my own count I make about 150 decisions a day. I did not want agents to add to that number.</p>\n<p>The models were not the bottleneck. I was. Work Control is the system I built to change that.</p>\n</section>\n\n<section><h2 id=\"section-2\">A layer above the tools, not another tool</h2>\n<p>Work Control does not replace Claude Code or Codex. It sits above them and does three jobs: it remembers what each project has decided, it decides what may run right now, and it records what is proven.</p>\n<figure class=\"wcx-fig\" aria-label=\"Diagram: Work Control sits between the owner and the AI agents. Instructions go down, evidence comes back up.\">\n<div class=\"wcx-stack\">\n<div class=\"wcx-node wcx-me\"><span class=\"wcx-k\">ME</span><span class=\"wcx-t\">Goals, priorities and the few decisions that are really mine</span></div>\n<div class=\"wcx-pipe\"><i class=\"wcx-down\"></i><i class=\"wcx-up\"></i><span>decision feed · morning digest</span></div>\n<div class=\"wcx-node wcx-core\"><span class=\"wcx-k\">WORK CONTROL</span>\n<div class=\"wcx-cells\"><span><b>Passports</b><small>what each project has decided</small></span><span><b>Queue</b><small>what may run right now</small></span><span><b>Journal</b><small>what is proven, and when</small></span></div></div>\n<div class=\"wcx-pipe\"><i class=\"wcx-down\"></i><i class=\"wcx-up\"></i><span>tools the agents call · hooks</span></div>\n<div class=\"wcx-pair\"><div class=\"wcx-node\"><span class=\"wcx-t\">Claude Code</span></div><div class=\"wcx-node\"><span class=\"wcx-t\">Codex</span></div></div>\n<div class=\"wcx-pipe\"><i class=\"wcx-down\"></i><i class=\"wcx-up\"></i><span>branches · pull requests · checks</span></div>\n<div class=\"wcx-node\"><span class=\"wcx-t\">GitHub → production</span></div>\n</div>\n<figcaption><span class=\"wcx-dot wcx-dot-down\"></span> instructions go down <span class=\"wcx-dot wcx-dot-up\"></span> evidence comes back up</figcaption>\n</figure>\n<p>An agent starts every session by registering with Work Control. In return it gets the project’s passport, a list of other work happening in the same project, and a warning if it is about to duplicate something.</p>\n</section>\n\n<section><h2 id=\"section-3\">Every project has a passport</h2>\n<p>A passport is one versioned page per project: the goal, the scope, the constraints, how results are accepted, and the decisions in force. Each decision has a number that is never reused. A replaced decision stays in history, so nobody revives it by accident.</p>\n<p>When I state a decision in a conversation, the agent writes it into the passport at once, with my words as the source. I do not approve it a second time. A new session, in any tool, reads the same page.</p>\n<p>The point is simple. I should not have to re-explain my own projects to my own agents.</p>\n</section>\n\n<section><h2 id=\"section-4\">The unit of work is a package, not a chat</h2>\n<p>A package has a result, an executor, a rule for “done” and, for code, a place where it must be released. It is closed only when the change is merged, released and checked on production.</p>\n<figure class=\"wcx-fig\" aria-label=\"Diagram: the path of one work package, from brief to done.\">\n<ol class=\"wcx-path\">\n<li><b>Brief</b><small>what, why, done rule</small></li>\n<li><b>Queue</b><small>code decides the start</small></li>\n<li><b>Executor</b><small>an agent writes it</small></li>\n<li><b>Checks</b><small>automated tests</small></li>\n<li><b>Release</b><small>merged and live</small></li>\n<li><b>Tester</b><small>a different agent, on production</small></li>\n<li><b>Done</b><small>with evidence</small></li>\n</ol>\n<figcaption>I approve a brief only when it holds a real choice. The rest starts by itself.</figcaption>\n</figure>\n<p>The tester is always a separate session. It is never the agent that wrote the code, and it cannot read that agent’s conversation. It opens the released result, clicks through it on desktop and phone widths, and attaches screenshots. A failure goes back to the executor without me.</p>\n<p>That gives three different words, and the dashboard never mixes them:</p>\n<div class=\"wcx-states\"><span><b>Reported</b><small>the agent says so</small></span><i></i><span><b>Verified</b><small>a check or a tester proved it</small></span><i></i><span><b>Accepted</b><small>I looked and agreed</small></span></div>\n</section>\n\n<section><h2 id=\"section-5\">The queue decides, not the agent</h2>\n<p>Whether a package may start is decided by code, never by an agent’s judgement at run time. The rule is about lanes. A lane is what the package changes: a repository, or a project and its track when there is no code.</p>\n<figure class=\"wcx-fig\" aria-label=\"Diagram: packages run in parallel on different lanes and wait on the same lane.\">\n<div class=\"wcx-lanes\">\n<div class=\"wcx-lane\"><span class=\"wcx-lane-name\">Repository A</span><div class=\"wcx-chips\"><span class=\"wcx-run\" style=\"--d:0s\">running</span><span class=\"wcx-run\" style=\"--d:.9s\">running</span><span class=\"wcx-run\" style=\"--d:1.8s\">running</span><span class=\"wcx-wait\">fourth waits</span></div></div>\n<div class=\"wcx-lane\"><span class=\"wcx-lane-name\">Repository B</span><div class=\"wcx-chips\"><span class=\"wcx-run\" style=\"--d:.4s\">running</span></div></div>\n<div class=\"wcx-lane\"><span class=\"wcx-lane-name\">Marketing · no code</span><div class=\"wcx-chips\"><span class=\"wcx-run\" style=\"--d:1.3s\">running</span><span class=\"wcx-wait\">same lane, waits</span></div></div>\n</div>\n<figcaption>Up to three packages per repository, each on its own branch. Different lanes never wait for each other.</figcaption>\n</figure>\n<p>There is no central bottleneck. Independent work runs in parallel, and only the specific thing in conflict waits. If one provider’s allowance runs out, the package moves to the other provider instead of stopping.</p>\n<p>A package that returns three times for the same reason does not come to me. It goes to a stronger model for a diagnosis first. I get one row only if that fails, saying what was tried.</p>\n</section>\n\n<section><h2 id=\"section-6\">What still comes to me</h2>\n<figure class=\"wcx-fig\" aria-label=\"Diagram: which decisions agents make and which decisions stay with the owner.\">\n<div class=\"wcx-split\">\n<div class=\"wcx-col\"><span class=\"wcx-k\">AGENTS DECIDE, AND LOG THE REASON</span><ul><li>Technical alternatives</li><li>Resuming or requeueing work</li><li>Merging when checks are green</li><li>Accepting a release they tested</li></ul></div>\n<div class=\"wcx-col wcx-col-me\"><span class=\"wcx-k\">I DECIDE</span><ul><li>Money and purchases</li><li>New keys or wider access</li><li>Messages sent in my name</li><li>Irreversible changes to production data</li></ul></div>\n</div>\n<figcaption>Everything on the left is recorded and can be reverted.</figcaption>\n</figure>\n<p>The feed called “Waiting for you” holds only rows that need my action, each as one question with one button. Every morning I get one short digest: a one-line summary and at most three actions.</p>\n</section>\n\n<section><h2 id=\"section-7\">What broke on the way</h2>\n<p>The first version had a central approval queue: work waited for one integrator to say yes. I removed it on October 22. A single gate makes everything as slow as its reviewer.</p>\n<p>One package then stalled for two days across twelve runs, because no agent could read the state of production. The fix was a narrow read-only diagnostics path, not more of my time.</p>\n<p>Every pull request edited the same version line, so any request that waited fell into conflict for no real reason. The version is now assigned at merge.</p>\n<p>By the end of November there were 85 open packages. I stopped the queue, triaged the list, and replaced the core of the package lifecycle in one session. The queue restarted on December 1. A conveyor needs maintenance like any other machine.</p>\n</section>\n\n<section><h2 id=\"section-8\">Small on purpose</h2>\n<p>Work Control is one Cloudflare Worker with a SQLite database. Agents reach it through 41 tools over the Model Context Protocol. Small hooks report from my Mac, and an observer reads GitHub. A dashboard and a Telegram digest are the only screens.</p>\n<p>The agents run on the subscriptions I already pay for. No model API keys are involved.</p>\n<p>It is built for one owner. That is a limit, and it is also why it stayed small enough to finish.</p>\n<blockquote>An active chat is not proof of movement. A released change that someone else checked is.</blockquote>\n</section>",
+  "toc": [
+   {
+    "id": "section-1",
+    "label": "The agents were never the problem"
+   },
+   {
+    "id": "section-2",
+    "label": "A layer above the tools, not another tool"
+   },
+   {
+    "id": "section-3",
+    "label": "Every project has a passport"
+   },
+   {
+    "id": "section-4",
+    "label": "The unit of work is a package, not a chat"
+   },
+   {
+    "id": "section-5",
+    "label": "The queue decides, not the agent"
+   },
+   {
+    "id": "section-6",
+    "label": "What still comes to me"
+   },
+   {
+    "id": "section-7",
+    "label": "What broke on the way"
+   },
+   {
+    "id": "section-8",
+    "label": "Small on purpose"
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is Work Control?",
+    "a": "<p>Work Control is a control layer above AI coding agents. It keeps one registry of all agent work across projects, a versioned passport of decisions for each project, and a queue that takes each work package from a brief to a result checked on production.</p>"
+   },
+   {
+    "q": "Does it replace Claude Code or Codex?",
+    "a": "<p>No. It works with the tools already in use. It watches and coordinates them, gives each session the project context, and records what was proven.</p>"
+   },
+   {
+    "q": "Why is the tester a separate agent?",
+    "a": "<p>An agent that wrote a change tends to confirm its own work. A separate session with no access to the executor’s conversation checks the released result against the package’s rule for done and attaches evidence.</p>"
+   },
+   {
+    "q": "Which decisions stay with a person?",
+    "a": "<p>Money and purchases, new keys or wider access, messages sent in the owner’s name, and irreversible changes to production data. Agents decide the rest, record the reason, and the owner can revert it.</p>"
+   },
+   {
+    "q": "Can a team use it?",
+    "a": "<p>Not as built. Work Control is a single-owner system. The ideas transfer to a team: written decisions with numbers, a queue decided in code, and acceptance by someone other than the author.</p>"
+   }
+  ]
  }
 ]

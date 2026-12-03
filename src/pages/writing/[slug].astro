@@ -9,8 +9,10 @@ export function getStaticPaths() {
 }
 const { i } = Astro.props as { i: number };
 const a = articles[i];
-const prev = articles[i - 1];
-const next = articles[i + 1];
+// A series note carries `part`; a standalone note has none and stays out of the series' previous/next chain.
+const inSeries = a.part != null;
+const prev = inSeries && articles[i - 1]?.part != null ? articles[i - 1] : undefined;
+const next = inSeries && articles[i + 1]?.part != null ? articles[i + 1] : undefined;
 const url = new URL(`/writing/${a.slug}/`, Astro.site).href;
 const short = a.metaTitle.replace(/ \| Yaroslav Korets$/, '');
 const ogImage = `/img/og/${a.slug}.jpg`;
@@ -31,7 +33,7 @@ const jsonld = JSON.stringify(ld);
   <section class="ar-head">
     <div aria-hidden="true" class="ar-glow"></div>
     <div class="ar-head-inner">
-      <nav aria-label="Breadcrumb" class="ar-crumbs"><a href="/writing/">Writing</a><span>/</span><a href="/writing/built-shipped-running/">Built. Shipped. Running.</a></nav>
+      <nav aria-label="Breadcrumb" class="ar-crumbs"><a href="/writing/">Writing</a>{inSeries && <Fragment><span>/</span><a href="/writing/built-shipped-running/">Built. Shipped. Running.</a></Fragment>}</nav>
       <span class="ar-eyebrow">{a.eyebrow.toUpperCase()}</span>
       <h1>{a.title}</h1>
       <p class="ar-lead">{a.lead}</p>
@@ -89,7 +91,7 @@ const jsonld = JSON.stringify(ld);
           </a>
         ) : (
           <a class="ar-next" href="/writing/built-shipped-running/">
-            <span class="ar-label">← SERIES INDEX</span><span class="ar-next-title">Built. Shipped. Running.</span>
+            <span class="ar-label">{inSeries ? '← SERIES INDEX' : '← RELATED SERIES'}</span><span class="ar-next-title">Built. Shipped. Running.</span>
           </a>
         )}
         {next ? (
@@ -194,6 +196,66 @@ const jsonld = JSON.stringify(ld);
 .ar-next-on{border-color:rgba(167,139,250,.3);background:rgba(124,92,250,.1);text-align:right}
 .ar-next-on .ar-label{color:#C4B5FD}
 .ar-next-title{font-size:17px;font-weight:600;color:#F4F2FF}
+/* Diagrams inside an article body (wcx-*): HTML and CSS only, so labels stay readable on a phone. */
+.ar-prose .wcx-fig{margin:6px 0;padding:22px;border-radius:20px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.22);font-family:'Geist Variable',sans-serif;font-size:15px;line-height:1.4;color:#C9C3DE}
+.ar-prose .wcx-fig figcaption{margin-top:16px;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11.5px;line-height:1.6;letter-spacing:.02em;color:#8B84A8}
+.wcx-k{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:#A78BFA}
+.wcx-t{color:#F4F2FF;font-weight:500}
+.wcx-stack{display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+.wcx-node{display:flex;flex-direction:column;gap:6px;text-align:center;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.wcx-me{border-color:rgba(52,211,153,.4)}
+.wcx-me .wcx-k{color:#34D399}
+.wcx-core{gap:12px;border-color:rgba(167,139,250,.55);background:linear-gradient(140deg,rgba(109,74,246,.3),rgba(20,17,36,.9) 70%);box-shadow:0 0 34px rgba(109,74,246,.22)}
+.wcx-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wcx-cells span{padding:10px 8px;border-radius:10px;background:rgba(11,10,18,.6);display:flex;flex-direction:column;gap:3px}
+.wcx-cells b,.wcx-path b,.wcx-states b{color:#F4F2FF;font-weight:600;font-size:14px}
+.wcx-cells small,.wcx-path small,.wcx-states small{color:#A9A3C2;font-size:12px;line-height:1.35}
+.wcx-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wcx-pipe{position:relative;height:58px;display:flex;align-items:center;justify-content:center}
+.wcx-pipe::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(167,139,250,.28)}
+.wcx-pipe span{position:relative;z-index:1;padding:3px 10px;border-radius:999px;background:#141124;border:1px solid rgba(255,255,255,.1);font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;color:#A9A3C2;white-space:nowrap}
+.wcx-pipe i{position:absolute;left:50%;width:8px;height:8px;border-radius:50%}
+.wcx-down{margin-left:-10px;background:#A78BFA;box-shadow:0 0 10px #A78BFA;animation:wcx-down 2.6s linear infinite}
+.wcx-up{margin-left:2px;background:#34D399;box-shadow:0 0 10px #34D399;animation:wcx-up 2.6s linear infinite}
+.wcx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 0;vertical-align:baseline}
+.wcx-dot-down{background:#A78BFA}.wcx-dot-up{background:#34D399;margin-left:14px}
+.ar-prose .wcx-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wcx-path li{position:relative;display:flex;flex-direction:column;gap:4px;text-align:center;padding:12px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);animation:wcx-step 9.8s linear infinite}
+.wcx-path li:not(:last-child)::after{content:'';position:absolute;right:-8px;top:50%;width:8px;height:2px;background:rgba(167,139,250,.45)}
+.wcx-path li:nth-child(2){animation-delay:1.4s}.wcx-path li:nth-child(3){animation-delay:2.8s}.wcx-path li:nth-child(4){animation-delay:4.2s}.wcx-path li:nth-child(5){animation-delay:5.6s}.wcx-path li:nth-child(6){animation-delay:7s}.wcx-path li:nth-child(7){animation-delay:8.4s}
+.wcx-states{display:flex;align-items:stretch;gap:8px;font-family:'Geist Variable',sans-serif;line-height:1.4}
+.wcx-states span{flex:1 1 0;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(20,17,36,.9)}
+.wcx-states span:last-child{border-color:rgba(52,211,153,.45)}
+.wcx-states i{flex:0 0 14px;align-self:center;height:2px;background:rgba(167,139,250,.5)}
+.wcx-lanes{display:flex;flex-direction:column;gap:10px}
+.wcx-lane{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.wcx-lane-name{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;color:#C4B5FD}
+.wcx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wcx-chips span{position:relative;overflow:hidden;padding:7px 13px;border-radius:999px;font-size:13px}
+.wcx-run{color:#F4F2FF;border:1px solid rgba(167,139,250,.5);background:rgba(124,92,250,.16)}
+.wcx-run::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,#6D4AF6,#C4B5FD);transform-origin:left;animation:wcx-bar 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.wcx-wait{color:#8B84A8;border:1px dashed rgba(255,255,255,.28)}
+.wcx-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wcx-col{padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.wcx-col-me{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.07)}
+.wcx-col-me .wcx-k{color:#34D399}
+.ar-prose .wcx-col ul{margin:12px 0 0;padding-left:1.1em;gap:6px;font-size:15px;color:#DDD8EE}
+@keyframes wcx-down{0%{top:-4px;opacity:0}15%,85%{opacity:1}100%{top:calc(100% - 4px);opacity:0}}
+@keyframes wcx-up{0%{top:calc(100% - 4px);opacity:0}15%,85%{opacity:1}100%{top:-4px;opacity:0}}
+@keyframes wcx-step{0%,13%{border-color:#A78BFA;background:rgba(124,92,250,.3);box-shadow:0 0 18px rgba(124,92,250,.35)}16%,100%{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03);box-shadow:none}}
+@keyframes wcx-bar{0%{transform:scaleX(0)}85%,100%{transform:scaleX(1)}}
+@media (max-width:640px){
+.ar-prose .wcx-fig{padding:16px}
+.wcx-cells,.wcx-split,.wcx-lane{grid-template-columns:1fr}
+.ar-prose .wcx-path{grid-template-columns:1fr}
+.wcx-path li{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:11px 14px}
+.wcx-path small{text-align:right}
+.wcx-path li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-8px;width:2px;height:8px}
+.wcx-states{flex-direction:column}
+.wcx-states i{flex:0 0 10px;width:2px;height:10px}
+.wcx-pipe span{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){.wcx-fig *,.wcx-fig *::after{animation:none!important}.wcx-pipe i{display:none}}
 @media (max-width:1000px){.ar-aside{display:none}.ar-wrap{gap:0}}
 @media (max-width:640px){.ar-head,.ar-wrap{padding-left:20px;padding-right:20px}.ar-prose{font-size:19px}.ar-lead{font-size:20px}.ar-prose blockquote{font-size:23px}.ar-faq{padding:20px}}
 </style>
