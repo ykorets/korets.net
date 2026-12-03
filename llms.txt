@@ -26,6 +26,7 @@
 - [AI Changed the Build-vs.-Buy Line](https://korets.net/writing/ai-build-vs-buy-line/): A field note on replacing selected SaaS tools with self-hosted systems, where ownership saves money, and where it creates new operating costs.
 - [Behind the Watt: How to Use AI Without Asking Anyone to Trust It](https://korets.net/writing/behind-the-watt-ai-with-receipts/): Behind the Watt is an open evidence database that uses AI to extract claims from public records while preserving source-level provenance and human approval.
 - [The Operating Principle: Persistence, Human Approval, Audit Logs](https://korets.net/writing/ai-operating-principle/): A production pattern for AI systems: let software handle persistence and volume, keep consequential decisions with people, and log every action.
+- [Work Control: A Running Chat Is Not a Finished Job](https://korets.net/writing/work-control-ai-agents-across-projects/): Work Control sits above Claude Code and Codex: project passports, a queue decided in code, and an independent tester before work counts as done.
 
 ## Other
 
