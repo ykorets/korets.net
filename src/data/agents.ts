@@ -11,6 +11,8 @@ export interface Agent {
   noteLabel: string; notePlaceholder: string;
   // Optional structured questions instead of the free-text note.
   platforms?: string[]; budgetSteps?: number[];
+  // A live demo of the agent's own interface, running on synthetic data.
+  demo?: { src: string; title: string; text: string; points: string[] };
   faqs: { q: string; a: string }[];
   color: string; svg: string;
 }
@@ -40,9 +42,14 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
       { tag: 'REPORT', title: 'Hypotheses, not dashboards', points: ['Sends hypotheses you accept or reject', 'Aims at specific leads: which service, at what price, from where', 'Every action is logged'] },
     ],
     today: 'In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Tick in the form where you advertise: the waitlist decides which platforms the hosted version opens with.',
-    notYet: 'Hunter does not make image or video creatives yet. It writes search ads and manages campaigns.',
+    notYet: 'Hunter does not make image or video creatives yet. It writes search ads and manages campaigns. Image creatives are planned for the next version.',
     fits: 'Owner-led businesses that advertise without a dedicated marketer. My view: under roughly $200K a year in ad spend, an owner plus an agent that reports every week is enough.',
     noteLabel: 'Where do you advertise?', notePlaceholder: '',
+    demo: {
+      src: '/hunter-demo/', title: 'The dashboard you get',
+      text: 'This is Hunter’s own dashboard, running here on synthetic data. Click around: approve a decision, open a campaign, switch to Activity.',
+      points: ['Needs you: decisions waiting for your team, each with Hunter’s recommendation and what it changes', 'Experiments: the hypothesis, the goal, where it stands today and which way it leans', 'Results across platforms, then each campaign on its own', 'Activity: every change to the ad accounts, with who asked and who approved'],
+    },
     platforms: ['Google Ads', 'Microsoft Ads (Bing)', 'Meta (Facebook, Instagram)', 'ChatGPT ads (OpenAI)', 'Pinterest', 'Yelp', 'Other'],
     // Monthly ad budget in USD; the last step means "that much or more".
     budgetSteps: [500, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 50000],
@@ -97,24 +104,24 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'oscar', name: 'Oscar', role: 'Social media agent',
-    short: 'Answers questions about your channels in plain language and plans what to publish next from what worked.',
-    title: 'A social media agent that starts with', titleAccent: 'what worked.',
-    lead: 'Oscar reads your channel analytics, answers questions in plain language and turns the results into what to publish next. It works on my own channels. A hosted version opens when 10 businesses are on the list.',
+    short: 'Plans your content, writes the posts, publishes them to your channels and learns from the results.',
+    title: 'A social media agent that plans, writes and', titleAccent: 'publishes.',
+    lead: 'Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it. A hosted version opens when 10 businesses are on the list.',
     metaTitle: 'Oscar: social media AI agent for Claude and ChatGPT — waitlist',
-    metaDescription: 'Oscar is an AI agent for social channels: analytics in plain language, search and SEO checks, captions, and a content plan built from results. Join the waitlist for the hosted version.',
+    metaDescription: 'Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. Join the waitlist for the hosted version.',
     does: [
-      { tag: 'ANALYTICS', title: 'Answers instead of reports', points: ['Ask how a channel did over the last 90 days', 'Follow up without rebuilding a report', 'Compares videos, topics and periods'] },
-      { tag: 'SEARCH', title: 'Discovery and SEO', points: ['Shows which topics are gaining search visibility', 'Checks titles, descriptions and tags', 'Finds uploads that are missing captions'] },
-      { tag: 'PLAN', title: 'What to publish next', points: ['Keeps a bank of your content ideas', 'Ranks them by what the results show', 'Updates the plan as new results come in'] },
-      { tag: 'CONTROL', title: 'Defined permissions', points: ['Each tool has a set scope: what it can read, what it can change', 'Nothing is published without your approval', 'Every action is logged'] },
+      { tag: 'STRATEGY', title: 'The content plan', points: ['Channels, topics and audiences: what, where, when and how often', 'Keeps a bank of your ideas and picks the timely one', 'Updates the plan as results come in'] },
+      { tag: 'CONTENT', title: 'Posts in your voice', points: ['Writes posts from your ideas and notes', 'Briefs the video edit and checks the result', 'Uses what the analytics show is working'] },
+      { tag: 'PUBLISHING', title: 'Publishes to your channels', points: ['YouTube, Instagram, TikTok and Facebook', 'At the times the plan sets for each channel', 'One place for every channel instead of four apps'] },
+      { tag: 'ANALYTICS', title: 'Answers instead of reports', points: ['Ask how a channel or a post did, in plain language', 'Compares posts, topics and periods', 'Turns the results into changes to the plan'] },
     ],
-    today: 'Today Oscar works on YouTube: analytics, search and SEO, channel management, captions and bulk reports. Publishing and planning across Instagram, TikTok and Facebook are being built now. Tell me in the form which channels you run.',
-    notYet: 'Oscar does not film or edit video for you, and it does not reply to comments yet.',
-    fits: 'Owners and small teams who publish regularly and want to know what worked without opening five dashboards.',
+    today: 'I run my own channels through Oscar: YouTube, Instagram, TikTok and Facebook. The YouTube tools are the most complete today. Tell me in the form which channels you run, so I know which to open first.',
+    notYet: 'Oscar does not film for you, and replying to comments is not part of the first version.',
+    fits: 'Owners and small teams who want to publish regularly without a social media manager.',
     noteLabel: 'Which channels do you run? (optional)', notePlaceholder: 'YouTube and Instagram, two videos a week',
     faqs: [
-      { q: 'Does Oscar post by itself?', a: 'No. It prepares and proposes. Publishing waits for your approval.' },
-      { q: 'Which platforms does Oscar support?', a: 'YouTube today. Instagram, TikTok and Facebook are in progress, and the waitlist notes tell me which to open first.' },
+      { q: 'Which channels does Oscar publish to?', a: 'YouTube, Instagram, TikTok and Facebook. The waitlist answers tell me which channels to open first in the hosted version.' },
+      { q: 'Does Oscar make the videos?', a: 'No. You film. Oscar plans, writes, briefs the edit, publishes and reads the results.' },
     ],
   },
 ];

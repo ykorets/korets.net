@@ -26,7 +26,7 @@ const graph = [
   breadcrumbs([['Home', '/'], ['AI agents', '/agents/'], [a.name, path]]),
 ];
 ---
-<Base title={a.metaTitle} description={a.metaDescription} path={path} graph={graph}>
+<Base title={a.metaTitle} description={a.metaDescription} path={path} current="AI Agents" graph={graph}>
 <div class="ag" style={`--sig:${a.color}`}>
 <ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} opens at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will write to you when the hosted version is ready. Planned price: about ${PLANNED_PRICE} a month per business.`}>
   <Fragment slot="ctas">
@@ -42,6 +42,19 @@ const graph = [
       ))}
     </div>
   </section>
+
+  {a.demo && (
+    <section class="sv-sec" aria-labelledby="demo-h">
+      <h2 id="demo-h">{a.demo.title}</h2>
+      <p class="sv-intro">{a.demo.text}</p>
+      <div class="ag-demo">
+        <div class="ag-demo-bar"><span></span><span></span><span></span><b>{a.name} dashboard · demo data</b><a href={a.demo.src} target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <iframe src={a.demo.src} title={`${a.name} dashboard demo with synthetic data`} loading="lazy"></iframe>
+      </div>
+      <ul class="ag-demo-points">{a.demo.points.map((pt) => <li>{pt}</li>)}</ul>
+      <span class="sv-note">Synthetic data. No real ad account is connected to this demo, and campaign editing is switched off in it.</span>
+    </section>
+  )}
 
   <section class="sv-sec" aria-labelledby="how-h">
     <h2 id="how-h">How the hosted version works</h2>
@@ -84,5 +97,15 @@ const graph = [
 .ag-portrait{grid-column:2!important;grid-row:1 / span 4;align-self:center;color:var(--sig);filter:drop-shadow(0 0 24px color-mix(in srgb,var(--sig) 35%,transparent))}
 .ag-portrait svg{width:100%!important;height:auto!important;display:block}
 .ag-portrait .pj-face path{stroke-dasharray:none}
+.ag-demo{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#1b1a17;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ag-demo-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#14131a;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:#A9A3C2}
+.ag-demo-bar span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+.ag-demo-bar b{font-weight:500;margin-left:8px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-demo-bar a{color:#C4B5FD;text-decoration:none;white-space:nowrap}
+.ag-demo-bar a:hover{color:#fff}
+.ag-demo iframe{display:block;width:100%;height:min(820px,82vh);border:0;background:#1b1a17}
+.ag-demo-points{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px;font-size:15px;line-height:1.55;color:#C9C3DE}
+.ag-demo-points li{padding-left:18px;position:relative}
+.ag-demo-points li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--sig)}
 @media (max-width:900px){.ag .sv-head-inner{grid-template-columns:minmax(0,1fr)}.ag-portrait{display:none}}
 </style>
