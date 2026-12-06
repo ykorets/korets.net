@@ -266,7 +266,8 @@ def markers(text):
 
 def load(lang, source=None):
     """Catalog of one language: src/i18n/<lang>/*.tsv, one `id<TAB>translation` per line."""
-    cat = {}
+    # keep.txt: strings that are the same in every language (names of products and tools).
+    cat = {sid(k): k for k in (I18N / 'keep.txt').read_text().splitlines() if k.strip()}
     for f in sorted((I18N / lang).glob('*.tsv')):
         for n, line in enumerate(f.read_text().splitlines(), 1):
             if not line.strip():
