@@ -56,6 +56,31 @@ const graph = [
     </section>
   )}
 
+  {a.chat && (
+    <section class="sv-sec" aria-labelledby="chat-h">
+      <h2 id="chat-h">{a.chat.title}</h2>
+      <p class="sv-intro">{a.chat.text}</p>
+      <div class="ag-chat" role="img" aria-label={`Illustration of a chat with ${a.name}`}>
+        <div class="ag-chat-bar"><span class="ag-chat-dot"></span><b>Your AI chat</b><span class="ag-chat-conn">{a.name} connected</span></div>
+        <div class="ag-chat-body">
+          {a.chat.turns.map((t) => (
+            <>
+              <p class="ag-chat-you">{t.you}</p>
+              <div class="ag-chat-agent">
+                <span class="ag-chat-tool"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{t.tool}</span>
+                {t.reply.map((line) => <p>{line}</p>)}
+                {t.list && <ul>{t.list.map((item) => <li>{item}</li>)}</ul>}
+                {t.close && <p>{t.close}</p>}
+              </div>
+            </>
+          ))}
+        </div>
+        <div class="ag-chat-input"><span>Ask {a.name} anything about your ads…</span></div>
+      </div>
+      <span class="sv-note">Illustration with example data. {a.name} works as a connector in Claude and in ChatGPT; the chat looks like the app you use.</span>
+    </section>
+  )}
+
   <section class="sv-sec" aria-labelledby="how-h">
     <h2 id="how-h">How the hosted version works</h2>
     <ol class="sv-steps">
@@ -107,5 +132,19 @@ const graph = [
 .ag-demo-points{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px;font-size:15px;line-height:1.55;color:#C9C3DE}
 .ag-demo-points li{padding-left:18px;position:relative}
 .ag-demo-points li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--sig)}
+.ag-chat{max-width:820px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:#12111a;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ag-chat-bar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;color:#C9C3DE}
+.ag-chat-bar b{font-weight:500;flex:1}
+.ag-chat-dot{width:8px;height:8px;border-radius:50%;background:var(--sig)}
+.ag-chat-conn{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sig)}
+.ag-chat-body{padding:22px 18px;display:flex;flex-direction:column;gap:16px}
+.ag-chat-you{margin:0;align-self:flex-end;max-width:78%;background:rgba(124,92,250,.22);border:1px solid rgba(167,139,250,.3);color:#F4F2FF;padding:11px 15px;border-radius:16px 16px 4px 16px;font-size:16px;line-height:1.5}
+.ag-chat-agent{align-self:flex-start;max-width:92%;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.6;color:#E4E0F5}
+.ag-chat-agent p{margin:0}
+.ag-chat-agent ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px;color:#C9C3DE}
+.ag-chat-tool{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;color:#A9A3C2;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 11px}
+.ag-chat-tool svg{color:var(--sig)}
+.ag-chat-input{margin:0 18px 18px;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);font-size:15px;color:#7F789C}
+@media (max-width:640px){.ag-chat-you{max-width:90%}.ag-chat-agent{max-width:100%}}
 @media (max-width:900px){.ag .sv-head-inner{grid-template-columns:minmax(0,1fr)}.ag-portrait{display:none}}
 </style>
