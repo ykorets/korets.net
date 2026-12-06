@@ -19,3 +19,17 @@ For rollback, revert the incorrect source commit and push `main`; the same workf
 All 143 pre-existing public source/config files were reconciled from the preserved October 8 production package before enabling CI. The initial homepage update groups Growth Control and Stretch-Tent.net under My Businesses, and Behind the Watt and Kurenivka Camp under Pet Projects & Hobbies.
 
 Deployment access configured October 9, 2026: account-owned token `korets-net-github-deploy`, Pages Write only, native expiration October 10, 2027. The production environment permits the `main` branch only and no tags. This setup commit triggers the first credentialed main-push acceptance run.
+
+## Languages
+
+English is the source. `scripts/build_site.py` builds a Ukrainian copy under `/uk/` and a Russian copy under `/ru/` of every Astro page (`scripts/i18n.py`). Translations live in `src/i18n/<lang>/*.tsv` as `id<TAB>translation`; the id is a short hash of the English text, listed in `src/i18n/strings.json`. Names that stay the same in every language are in `src/i18n/keep.txt`.
+
+After changing English text:
+
+```sh
+npx astro build && python3 scripts/i18n.py extract   # refresh strings.json
+python3 scripts/i18n_show.py /path/                  # English strings on a page that still need a translation
+python3 scripts/i18n.py check                        # fails while anything is missing
+```
+
+The build fails if any string has no Ukrainian or Russian translation. Legacy static sections (cpa, andy, dashboards) are English only.
