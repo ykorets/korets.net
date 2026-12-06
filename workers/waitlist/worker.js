@@ -2,7 +2,7 @@
 // POST /join  { agent, email, note?, lang?, company? }  -> { ok, count, goal }
 // GET  /count                                          -> { counts: { hunter: n, ... }, goal }
 // Stores only what the visitor typed. No IP addresses are written.
-const AGENTS = ['hunter', 'marco', 'figaro'];
+const AGENTS = ['hunter', 'marco', 'figaro', 'oscar'];
 const GOAL = 10;
 const ORIGINS = ['https://korets.net', 'https://www.korets.net'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

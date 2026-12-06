@@ -9,6 +9,8 @@ export interface Agent {
   does: { tag: string; title: string; points: string[] }[];
   today: string; notYet: string; fits: string;
   noteLabel: string; notePlaceholder: string;
+  // Optional structured questions instead of the free-text note.
+  platforms?: string[]; budgetSteps?: number[];
   faqs: { q: string; a: string }[];
   color: string; svg: string;
 }
@@ -37,10 +39,13 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
       { tag: 'RUN', title: 'Monitoring and changes', points: ['Watches spend, search terms and tracking every day', 'Pauses what fails and shifts budget to what works', 'Changes that affect money or strategy wait for your approval'] },
       { tag: 'REPORT', title: 'Hypotheses, not dashboards', points: ['Sends hypotheses you accept or reject', 'Aims at specific leads: which service, at what price, from where', 'Every action is logged'] },
     ],
-    today: 'In my companies Hunter works with Google Ads, Microsoft Ads and Meta. Tell me in the form where you advertise: the waitlist decides which platforms the hosted version opens with.',
+    today: 'In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Tick in the form where you advertise: the waitlist decides which platforms the hosted version opens with.',
     notYet: 'Hunter does not make image or video creatives yet. It writes search ads and manages campaigns.',
     fits: 'Owner-led businesses that advertise without a dedicated marketer. My view: under roughly $200K a year in ad spend, an owner plus an agent that reports every week is enough.',
-    noteLabel: 'Where do you advertise, and roughly how much a month? (optional)', notePlaceholder: 'Google Ads, about $3,000 a month',
+    noteLabel: 'Where do you advertise?', notePlaceholder: '',
+    platforms: ['Google Ads', 'Microsoft Ads (Bing)', 'Meta (Facebook, Instagram)', 'ChatGPT ads (OpenAI)', 'Pinterest', 'Yelp', 'Other'],
+    // Monthly ad budget in USD; the last step means "that much or more".
+    budgetSteps: [500, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 50000],
     faqs: [
       { q: 'Can Hunter spend more than I allow?', a: 'No. You set the budgets. Hunter moves money only inside them, and changes that affect money or strategy wait for your approval.' },
       { q: 'Do I need to know how ad platforms work?', a: 'No. Hunter explains each proposal in plain language: what it wants to change, why, and what it expects. You accept or reject.' },
@@ -88,6 +93,28 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     faqs: [
       { q: 'Does the customer know they are talking to an AI agent?', a: 'Yes. My agents introduce and sign themselves by name. The customer sees who did the work.' },
       { q: 'Which languages does Figaro speak?', a: 'English today.' },
+    ],
+  },
+  {
+    slug: 'oscar', name: 'Oscar', role: 'Social media agent',
+    short: 'Answers questions about your channels in plain language and plans what to publish next from what worked.',
+    title: 'A social media agent that starts with', titleAccent: 'what worked.',
+    lead: 'Oscar reads your channel analytics, answers questions in plain language and turns the results into what to publish next. It works on my own channels. A hosted version opens when 10 businesses are on the list.',
+    metaTitle: 'Oscar: social media AI agent for Claude and ChatGPT — waitlist',
+    metaDescription: 'Oscar is an AI agent for social channels: analytics in plain language, search and SEO checks, captions, and a content plan built from results. Join the waitlist for the hosted version.',
+    does: [
+      { tag: 'ANALYTICS', title: 'Answers instead of reports', points: ['Ask how a channel did over the last 90 days', 'Follow up without rebuilding a report', 'Compares videos, topics and periods'] },
+      { tag: 'SEARCH', title: 'Discovery and SEO', points: ['Shows which topics are gaining search visibility', 'Checks titles, descriptions and tags', 'Finds uploads that are missing captions'] },
+      { tag: 'PLAN', title: 'What to publish next', points: ['Keeps a bank of your content ideas', 'Ranks them by what the results show', 'Updates the plan as new results come in'] },
+      { tag: 'CONTROL', title: 'Defined permissions', points: ['Each tool has a set scope: what it can read, what it can change', 'Nothing is published without your approval', 'Every action is logged'] },
+    ],
+    today: 'Today Oscar works on YouTube: analytics, search and SEO, channel management, captions and bulk reports. Publishing and planning across Instagram, TikTok and Facebook are being built now. Tell me in the form which channels you run.',
+    notYet: 'Oscar does not film or edit video for you, and it does not reply to comments yet.',
+    fits: 'Owners and small teams who publish regularly and want to know what worked without opening five dashboards.',
+    noteLabel: 'Which channels do you run? (optional)', notePlaceholder: 'YouTube and Instagram, two videos a week',
+    faqs: [
+      { q: 'Does Oscar post by itself?', a: 'No. It prepares and proposes. Publishing waits for your approval.' },
+      { q: 'Which platforms does Oscar support?', a: 'YouTube today. Instagram, TikTok and Facebook are in progress, and the waitlist notes tell me which to open first.' },
     ],
   },
 ];

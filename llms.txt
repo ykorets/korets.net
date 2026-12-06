@@ -11,6 +11,7 @@
 - [Hunter](https://korets.net/agents/hunter/): paid ads agent; researches, builds and manages ad campaigns inside the owner's budgets. Waitlist.
 - [Marco](https://korets.net/agents/marco/): email outreach agent; sender health first, signal-based prospecting, short emails, reply triage. Waitlist.
 - [Figaro](https://korets.net/agents/figaro/): lead response agent; answers Yelp, website, call and text inquiries and follows up. Waitlist.
+- [Oscar](https://korets.net/agents/oscar/): social media agent; channel analytics in plain language, search and SEO checks, captions, content plan from results. Waitlist.
 - [Case study: Stretch Tent](https://korets.net/case/stretch-tent/): an event rental company whose office runs on AI agents; 100 leads in two weeks, only install crews are human (owner-reported).
 - [CV](https://korets.net/cv/): deployment experience in tax and accounting, founder and operator background, technology stack, and downloadable CV.
 - [Growth Control](https://growthcontrol.app/): Yaro's product connecting advertising, inquiries, CRM, calls, quotes and follow-up, run by AI agents.

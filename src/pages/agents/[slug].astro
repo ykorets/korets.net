@@ -30,7 +30,7 @@ const graph = [
 <div class="ag" style={`--sig:${a.color}`}>
 <ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} opens at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will write to you when the hosted version is ready. Planned price: about ${PLANNED_PRICE} a month per business.`}>
   <Fragment slot="ctas">
-    <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} />
+    <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} platforms={a.platforms} budgetSteps={a.budgetSteps} />
     <div class="ag-portrait" aria-hidden="true" set:html={a.svg} />
   </Fragment>
 
