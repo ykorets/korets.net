@@ -26,7 +26,7 @@ const graph = [
   breadcrumbs([['Home', '/'], ['AI agents', '/agents/'], [a.name, path]]),
 ];
 ---
-<Base title={a.metaTitle} description={a.metaDescription} path={path} graph={graph}>
+<Base title={a.metaTitle} description={a.metaDescription} path={path} current="AI Agents" graph={graph}>
 <div class="ag" style={`--sig:${a.color}`}>
 <ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} opens at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will write to you when the hosted version is ready. Planned price: about ${PLANNED_PRICE} a month per business.`}>
   <Fragment slot="ctas">
