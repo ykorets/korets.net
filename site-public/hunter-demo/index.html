@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-gc-product="hunter" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Hunter dashboard demo · synthetic data</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <nav class="rail gc-rail" aria-label="Growth Control"><div class="gc-brand"><b><strong>growth</strong> control</b><span>Demo Company installation</span></div>
+<div class="gc-menu"><div class="gc-group"><span>Agents</span></div><a class="gc-agent growth" href="#"><span class="gc-dot"></span>Growth<span class="gc-role">Overview</span></a><a class="gc-agent hunter" href="./" aria-current="true"><span class="gc-dot"></span>Hunter<span class="gc-role">Ads</span></a><div class="gc-views"><a href="#ads" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>Advertising</a><a href="#website" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15l3-2 3 3 4-4"/></svg>Website analytics</a><a href="#activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Activity</a></div><a class="gc-agent figaro" href="#"><span class="gc-dot"></span>Figaro<span class="gc-role">Sales</span></a></div>
+<div class="gc-foot"><div><span class="gc-dot ok"></span>Demo · synthetic data</div><span>Hunter 2.12.1 · UI shell 0.2.0</span><span>America/Los_Angeles</span></div></nav>
+  <div class="page">
+  <header class="topbar">
+    <div class="topbar-content">
+      <span class="workspace"><span class="muted">Hunter</span> <span class="muted">/</span> <strong id="crumb">Advertising</strong></span>
+      <span class="mode" id="mode" hidden></span>
+      <nav class="theme" id="theme" aria-label="Theme">
+        <button type="button" data-theme-set="dark">Dark</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="auto">Device</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="demo-note">Demo with synthetic data. No real ad account is connected, and campaign editing is off.</p>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow" id="page-eyebrow">Demo Company · Advertising</p>
+        <h1 id="page-title">Advertising overview</h1>
+        <p id="page-lead">Results across your advertising platforms, then each campaign on its own.</p>
+      </div>
+      <div class="period-picker">
+        <button id="period-button" class="period-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="period-panel">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>
+          <span id="period-label">Last 30 days</span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+        </button>
+        <div id="period-panel" class="period-panel" role="dialog" aria-label="Choose a period" hidden>
+          <div class="period-section">
+            <p class="panel-title">Quick</p>
+            <div class="preset-list" id="period-presets">
+              <button type="button" data-preset="7">Last 7 days</button>
+              <button type="button" data-preset="30">Last 30 days</button>
+              <button type="button" data-preset="this-month" data-kept>This month</button>
+              <button type="button" data-preset="last-month" data-kept>Last month</button>
+            </div>
+          </div>
+          <div class="period-section" data-kept>
+            <p class="panel-title">Month</p>
+            <div class="month-grid" id="period-months"></div>
+          </div>
+          <form id="custom-range" class="period-section period-custom" data-kept>
+            <p class="panel-title">Custom range</p>
+            <div class="range-fields">
+              <label>From <input id="range-from" type="date" required></label>
+              <label>To <input id="range-to" type="date" required></label>
+            </div>
+            <p id="range-notice" class="range-notice" role="status"></p>
+            <button class="primary" type="submit">Apply</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section id="needs" class="needs" aria-labelledby="needs-title" hidden>
+      <div class="needs-head">
+        <h2 id="needs-title">Needs you</h2>
+        <span id="needs-count" class="needs-count"></span>
+      </div>
+      <div id="needs-list" class="needs-list"></div>
+      <p id="needs-notice" class="notice" role="status"></p>
+    </section>
+    <button type="button" id="activity-strip" class="activity-strip" hidden></button>
+    <section id="board" class="board" aria-labelledby="board-title" hidden>
+      <div class="board-head">
+        <h2 id="board-title">What Hunter is working on</h2>
+        <p class="help">From Hunter Agent, your AI advertising agent. Hunter recommends; your team decides.</p>
+      </div>
+      <div id="board-decisions"></div>
+      <div id="board-experiments" class="experiments"></div>
+      <details id="board-report" class="report" hidden>
+        <summary id="board-report-title">Latest weekly report</summary>
+        <pre id="board-report-text"></pre>
+      </details>
+      <p id="board-notice" class="notice" role="status"></p>
+    </section>
+    <section id="overview" aria-label="All platforms">
+      <div class="status-bar">
+        <p id="overview-range"></p>
+        <p id="overview-collected" role="status"></p>
+      </div>
+      <div class="tiles" id="overview-tiles"></div>
+      <p class="footnote" id="overview-notice" role="status"></p>
+      <div class="panel">
+        <div class="panel-heading">
+          <h2>Spend by day</h2>
+          <ul class="legend" id="overview-legend"></ul>
+        </div>
+        <div id="overview-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><h2>By platform</h2></div>
+        <div id="overview-platforms"></div>
+      </div>
+      <h2 class="section-title" id="campaigns-title">Campaigns</h2>
+    </section>
+    <section class="panel" id="list" aria-labelledby="provider-title">
+      <div class="toolbar">
+        <nav aria-label="Advertising platform">
+          <button id="google" type="button" aria-pressed="true">Google Ads</button>
+          <button id="local_services" type="button" aria-pressed="false">Local Services Ads</button>
+          <button id="openai" type="button" aria-pressed="false">OpenAI Ads</button>
+          <button id="microsoft" type="button" aria-pressed="false">Microsoft Ads</button>
+          <button id="meta" type="button" aria-pressed="false">Meta Ads</button>
+        </nav>
+        <div class="toolbar-actions">
+          <button id="refresh" type="button" disabled>Refresh</button>
+          <button class="primary" id="create" type="button" disabled>New campaign</button>
+        </div>
+      </div>
+      <h2 id="provider-title" class="visually-hidden">Google Ads</h2>
+      <p id="notice" class="list-notice" role="status"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Campaign list">
+        <table id="campaigns" hidden>
+          <thead><tr><th scope="col">Campaign</th><th scope="col">Status</th><th scope="col" id="budget-heading">Daily budget</th><th scope="col" class="number">Spend</th><th scope="col" class="number">Clicks</th><th scope="col" class="number">Click rate</th><th scope="col" class="number">Conversions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="footer"><button id="next" type="button" hidden>Load more</button></div>
+    </section>
+    <section class="panel" id="detail" hidden aria-labelledby="detail-title">
+      <div class="toolbar">
+        <button id="back" type="button">← Overview</button>
+      </div>
+      <div class="detail-head">
+        <p class="eyebrow" id="detail-provider"></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-meta" class="help"></p>
+      </div>
+      <p id="detail-notice" class="notice" role="status"></p>
+      <div id="detail-body"></div>
+    </section>
+    <section id="activity" aria-labelledby="activity-title" hidden>
+      <div class="activity-head">
+        <h2 id="activity-title">Activity</h2>
+        <p class="help">Every change to the ad accounts: what Hunter does through Growth Control, with who asked and who approved, and what people change directly in Google Ads. One decision is one line, however many changes carry it out.</p>
+      </div>
+      <div class="activity-controls">
+        <div class="segmented" role="group" aria-label="Period">
+          <button type="button" data-days="7" aria-pressed="false">7 days</button>
+          <button type="button" data-days="30" aria-pressed="true">30 days</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Who">
+          <button type="button" data-who="all" aria-pressed="true">Everyone</button>
+          <button type="button" data-who="hunter" aria-pressed="false">Hunter</button>
+          <button type="button" data-who="person" aria-pressed="false">People</button>
+        </div>
+      </div>
+      <div id="activity-tiles" class="activity-tiles"></div>
+      <p id="activity-notice" class="notice" role="status"></p>
+      <ol id="activity-list" class="activity-list"></ol>
+    </section>
+    <section id="website" aria-labelledby="website-title" hidden>
+      <h2 class="visually-hidden" id="website-title">Website analytics</h2>
+      <div class="tiles" id="website-tiles"></div>
+      <p class="footnote" id="website-notice" role="status"></p>
+      <div class="panel">
+        <div class="panel-heading">
+          <h2>Sessions by day</h2>
+          <ul class="legend"><li><i class="swatch s-single"></i>Sessions</li></ul>
+        </div>
+        <div id="website-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><h2>By channel</h2></div>
+        <div id="website-channels"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><h2>Top landing pages</h2></div>
+        <div id="website-pages"></div>
+      </div>
+    </section>
+    <p class="help" id="page-help">Select a campaign to see its results. New campaigns start paused. Review the details before applying a change.</p>
+  </main>
+  </div>
+  <dialog id="editor" aria-labelledby="operation-title">
+    <form id="operation">
+      <p class="eyebrow" id="operation-provider"></p>
+      <h2 id="operation-title"></h2>
+      <p id="operation-context" class="help"></p>
+      <label id="name-field">Campaign name <input id="name" minlength="3" maxlength="128"></label>
+      <label id="budget-field"><span id="budget-label">Budget (USD)</span> <input id="budget" type="number" min="1" max="1000000" step="0.01"></label>
+      <label id="locations-field">Location IDs <input id="locations" maxlength="650" placeholder="Enter comma-separated IDs" aria-describedby="location-help"><small id="location-help">Use location IDs from the selected advertising platform.</small></label>
+      <label id="bidding-field">Bidding strategy <select id="bidding"></select></label>
+      <div id="review" class="review" hidden>
+        <h3>Review change</h3>
+        <dl id="review-details"></dl>
+        <p id="review-note" class="help"></p>
+      </div>
+      <p id="operation-notice" class="notice" role="status"></p>
+      <div class="dialog-actions">
+        <button id="close" type="button">Close</button>
+        <button id="preview" class="primary" type="submit">Preview change</button>
+        <button id="apply" class="primary" type="button" hidden>Apply change</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="demo-data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -11,6 +11,8 @@ export interface Agent {
   noteLabel: string; notePlaceholder: string;
   // Optional structured questions instead of the free-text note.
   platforms?: string[]; budgetSteps?: number[];
+  // A live demo of the agent's own interface, running on synthetic data.
+  demo?: { src: string; title: string; text: string; points: string[] };
   faqs: { q: string; a: string }[];
   color: string; svg: string;
 }
@@ -43,6 +45,11 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     notYet: 'Hunter does not make image or video creatives yet. It writes search ads and manages campaigns. Image creatives are planned for the next version.',
     fits: 'Owner-led businesses that advertise without a dedicated marketer. My view: under roughly $200K a year in ad spend, an owner plus an agent that reports every week is enough.',
     noteLabel: 'Where do you advertise?', notePlaceholder: '',
+    demo: {
+      src: '/hunter-demo/', title: 'The dashboard you get',
+      text: 'This is Hunter’s own dashboard, running here on synthetic data. Click around: approve a decision, open a campaign, switch to Activity.',
+      points: ['Needs you: decisions waiting for your team, each with Hunter’s recommendation and what it changes', 'Experiments: the hypothesis, the goal, where it stands today and which way it leans', 'Results across platforms, then each campaign on its own', 'Activity: every change to the ad accounts, with who asked and who approved'],
+    },
     platforms: ['Google Ads', 'Microsoft Ads (Bing)', 'Meta (Facebook, Instagram)', 'ChatGPT ads (OpenAI)', 'Pinterest', 'Yelp', 'Other'],
     // Monthly ad budget in USD; the last step means "that much or more".
     budgetSteps: [500, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 50000],
