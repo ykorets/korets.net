@@ -1,0 +1,159 @@
+---
+// Waitlist card: live counter toward the launch goal plus the sign-up form.
+import { WAITLIST_ENDPOINT } from '../data/site';
+import { WAITLIST_GOAL, PLANNED_PRICE } from '../data/agents';
+interface Props { slug: string; name: string; noteLabel: string; notePlaceholder: string; platforms?: string[]; budgetSteps?: number[] }
+const { slug, name, noteLabel, notePlaceholder, platforms, budgetSteps } = Astro.props;
+const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
+---
+<div class="wl" id="waitlist" data-waitlist data-agent={slug} data-endpoint={WAITLIST_ENDPOINT} data-goal={WAITLIST_GOAL}>
+  <div class="wl-count" aria-live="polite">
+    <div class="wl-count-row">
+      <span class="wl-num"><b data-wl-n>–</b> of {WAITLIST_GOAL}</span>
+      <span class="wl-cap" data-wl-cap>businesses on the list</span>
+    </div>
+    <div class="wl-bar" role="progressbar" aria-label={`${name} waitlist progress`} aria-valuemin="0" aria-valuemax={WAITLIST_GOAL} aria-valuenow="0" data-wl-bar><i></i></div>
+  </div>
+  <form class="wl-form" data-wl-form novalidate>
+    <div class="wl-row">
+      <label class="sr-only" for={`wl-email-${slug}`}>Work email</label>
+      <input class="wl-input" id={`wl-email-${slug}`} name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+      <button class="sv-cta wl-btn" type="submit">Join the {name} waitlist</button>
+    </div>
+    {platforms ? (
+      <fieldset class="wl-set">
+        <legend class="wl-label">{noteLabel}</legend>
+        <div class="wl-checks">
+          {platforms.map((pl) => (
+            <label class="wl-check"><input type="checkbox" name="platform" value={pl}><span>{pl}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ) : (
+      <>
+        <label class="wl-label" for={`wl-note-${slug}`}>{noteLabel}</label>
+        <input class="wl-input" id={`wl-note-${slug}`} name="note" type="text" maxlength="300" placeholder={notePlaceholder}>
+      </>
+    )}
+    {budgetSteps && (
+      <div class="wl-budget">
+        <div class="wl-budget-head">
+          <label class="wl-label" for={`wl-budget-${slug}`}>Monthly ad budget</label>
+          <output class="wl-budget-val" for={`wl-budget-${slug}`} data-wl-budget-out>Move the slider</output>
+        </div>
+        <input class="wl-range" id={`wl-budget-${slug}`} name="budget" type="range" min="0" max={budgetSteps.length - 1} step="1" value={startStep} data-steps={budgetSteps.join(',')}>
+        <div class="wl-budget-ends" aria-hidden="true"><span>${budgetSteps[0].toLocaleString('en-US')}</span><span>${budgetSteps[budgetSteps.length - 1].toLocaleString('en-US')}+</span></div>
+      </div>
+    )}
+    <div class="wl-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <p class="wl-error" data-wl-error hidden role="alert"></p>
+    <span class="wl-fine">Free to join. No payment now. Planned price: about {PLANNED_PRICE} a month per business. <a href="/privacy/">Privacy</a></span>
+  </form>
+  <p class="wl-done" data-wl-done hidden>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+    <span>You are on the {name} list. I will email you when it opens.</span>
+  </p>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('[data-waitlist]').forEach(function (box) {
+    var endpoint = box.dataset.endpoint, agent = box.dataset.agent, goal = Number(box.dataset.goal) || 10;
+    var form = box.querySelector('[data-wl-form]'), err = box.querySelector('[data-wl-error]');
+    function show(n) {
+      if (typeof n !== 'number') return;
+      box.querySelector('[data-wl-n]').textContent = String(n);
+      var bar = box.querySelector('[data-wl-bar]');
+      bar.setAttribute('aria-valuenow', String(Math.min(n, goal)));
+      bar.firstElementChild.style.width = Math.min(100, Math.round((n / goal) * 100)) + '%';
+      box.querySelector('[data-wl-cap]').textContent = n === 0 ? 'businesses on the list. Be the first.' : n >= goal ? 'businesses on the list. Goal reached.' : (n === 1 ? 'business' : 'businesses') + ' on the list';
+    }
+    fetch(endpoint + '/count').then(function (r) { return r.json(); }).then(function (d) { show(d.counts && d.counts[agent]); }).catch(function () {});
+    var range = form.querySelector('.wl-range'), budgetText = '';
+    if (range) {
+      var steps = range.dataset.steps.split(',').map(Number), out = box.querySelector('[data-wl-budget-out]');
+      var paint = function () {
+        var i = Number(range.value), last = i === steps.length - 1;
+        budgetText = '$' + steps[i].toLocaleString('en-US') + (last ? '+' : '') + ' a month';
+        out.textContent = budgetText; out.classList.add('is-set');
+        range.setAttribute('aria-valuetext', budgetText);
+        range.style.setProperty('--fill', (i / (steps.length - 1)) * 100 + '%');
+      };
+      range.style.setProperty('--fill', (Number(range.value) / (steps.length - 1)) * 100 + '%');
+      range.addEventListener('input', paint); range.addEventListener('change', paint);
+    }
+    function note() {
+      var parts = [], picked = [].map.call(form.querySelectorAll('input[name=platform]:checked'), function (c) { return c.value; });
+      if (picked.length) parts.push('Platforms: ' + picked.join(', '));
+      if (budgetText) parts.push('Budget: ' + budgetText);
+      if (form.note && form.note.value.trim()) parts.push(form.note.value.trim());
+      return parts.join(' | ');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim(), btn = form.querySelector('button'), label = btn.textContent;
+      err.hidden = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; form.email.focus(); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(endpoint + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, email: email, note: note(), company: form.company.value, lang: navigator.language || '' }) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'error'); return d; }); })
+        .then(function (d) {
+          show(d.count); form.hidden = true; box.querySelector('[data-wl-done]').hidden = false;
+          if (window.gtag) window.gtag('event', 'generate_lead', { waitlist: agent });
+        })
+        .catch(function (e2) {
+          btn.disabled = false; btn.textContent = label;
+          err.textContent = /Too many/.test(e2.message) ? 'Too many tries. Please wait a minute and try again.' : 'Something went wrong. Please try again or email yaroslav@korets.net.';
+          err.hidden = false;
+        });
+    });
+  });
+</script>
+
+<style is:global>
+.wl{width:100%;max-width:640px;border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:24px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:96px}
+.wl-count{display:flex;flex-direction:column;gap:10px}
+.wl-count-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.wl-num{font-size:18px;color:#C9C3DE;font-variant-numeric:tabular-nums}
+.wl-num b{font-size:34px;line-height:1;letter-spacing:-.03em;color:#F4F2FF;font-weight:600}
+.wl-cap{font-size:15px;color:#A9A3C2}
+.wl-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.wl-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8B5CF6,#C4B5FD);transition:width .6s ease}
+.wl-form{display:flex;flex-direction:column;gap:10px}
+.wl-row{display:flex;flex-wrap:wrap;gap:10px}
+.wl-row .wl-input{flex:1 1 220px}
+.wl-input{min-width:0;width:100%;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#F4F2FF;font:inherit;font-size:16px}
+.wl-input::placeholder{color:#7F789C}
+.wl-input:focus{outline:2px solid #A78BFA;outline-offset:2px}
+.wl-btn{border:0;font:inherit;font-weight:500;font-size:16px;cursor:pointer;justify-content:center;flex:0 0 auto}
+.wl-btn[disabled]{opacity:.6;cursor:default;transform:none}
+.wl-label{font-size:14px;color:#A9A3C2;margin-top:4px}
+.wl-set{border:0;margin:0;padding:0;min-width:0}
+.wl-set legend{padding:0;margin-bottom:10px}
+.wl-checks{display:flex;flex-wrap:wrap;gap:8px}
+.wl-check{position:relative;cursor:pointer}
+.wl-check input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wl-check span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#C9C3DE;font-size:14px;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.wl-check span::before{content:'';flex:0 0 16px;width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(255,255,255,.35);background:transparent center/12px no-repeat}
+.wl-check input:checked+span{border-color:#A78BFA;background:rgba(124,92,250,.2);color:#fff}
+.wl-check input:checked+span::before{border-color:#A78BFA;background-color:#6D4AF6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E")}
+.wl-check input:focus-visible+span{outline:2px solid #A78BFA;outline-offset:2px}
+.wl-budget{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.wl-budget-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.wl-budget-head .wl-label{margin:0}
+.wl-budget-val{font-size:14px;color:#8B84A8;font-variant-numeric:tabular-nums}
+.wl-budget-val.is-set{font-size:18px;font-weight:600;color:#F4F2FF}
+.wl-range{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;--fill:0%}
+.wl-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#8B5CF6 var(--fill),rgba(255,255,255,.12) var(--fill))}
+.wl-range::-moz-range-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#8B5CF6 var(--fill),rgba(255,255,255,.12) var(--fill))}
+.wl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#F4F2FF;border:3px solid #6D4AF6;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.wl-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#F4F2FF;border:3px solid #6D4AF6}
+.wl-range:focus-visible{outline:2px solid #A78BFA;outline-offset:4px;border-radius:999px}
+.wl-budget-ends{display:flex;justify-content:space-between;font-size:12px;color:#8B84A8;font-variant-numeric:tabular-nums}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wl-error{margin:0;font-size:14px;color:#FCA5A5}
+.wl-fine{font-size:13px;line-height:1.5;color:#8B84A8}
+.wl-fine a{color:#A9A3C2}
+.wl-done{margin:0;display:flex;align-items:center;gap:10px;font-size:17px;color:#F4F2FF}
+@media (max-width:640px){.wl{padding:20px}.wl-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.wl-bar i{transition:none}}
+</style>

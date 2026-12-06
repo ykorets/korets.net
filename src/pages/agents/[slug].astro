@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServicePage from '../../components/ServicePage.astro';
+import AgentWaitlist from '../../components/AgentWaitlist.astro';
+import { PERSON_ID, SITE, breadcrumbs } from '../../data/person';
+import { agents, WAITLIST_GOAL, PLANNED_PRICE } from '../../data/agents';
+
+export function getStaticPaths() {
+  return agents.map((agent) => ({ params: { slug: agent.slug }, props: { agent } }));
+}
+const { agent: a } = Astro.props;
+const others = agents.filter((x) => x.slug !== a.slug);
+const path = `/agents/${a.slug}/`;
+const graph = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE}${path}#app`,
+    name: `${a.name} — ${a.role}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: a.short,
+    url: `${SITE}${path}`,
+    creator: { '@id': PERSON_ID },
+  },
+  { '@type': 'FAQPage', mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  breadcrumbs([['Home', '/'], ['AI agents', '/agents/'], [a.name, path]]),
+];
+---
+<Base title={a.metaTitle} description={a.metaDescription} path={path} graph={graph}>
+<div class="ag" style={`--sig:${a.color}`}>
+<ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} opens at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will write to you when the hosted version is ready. Planned price: about ${PLANNED_PRICE} a month per business.`}>
+  <Fragment slot="ctas">
+    <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} platforms={a.platforms} budgetSteps={a.budgetSteps} />
+    <div class="ag-portrait" aria-hidden="true" set:html={a.svg} />
+  </Fragment>
+
+  <section class="sv-sec" aria-labelledby="does-h">
+    <h2 id="does-h">What {a.name} does</h2>
+    <div class="sv-grid">
+      {a.does.map((d) => (
+        <article class="sv-card"><span class="sv-tag">{d.tag}</span><h3>{d.title}</h3><ul>{d.points.map((p) => <li>{p}</li>)}</ul></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sv-sec" aria-labelledby="how-h">
+    <h2 id="how-h">How the hosted version works</h2>
+    <ol class="sv-steps">
+      <li><strong>1. Join the waitlist</strong><span>Leave your email. When {WAITLIST_GOAL} businesses are on the list, I build the hosted version.</span></li>
+      <li><strong>2. Connect {a.name}</strong><span>Add it as a connector to your own Claude or ChatGPT and sign in to your accounts.</span></li>
+      <li><strong>3. Set the rules</strong><span>You approve the plan and the limits. {a.name} works inside them.</span></li>
+      <li><strong>4. Talk to it</strong><span>Ask for a report or give a task in plain language, by text or by voice.</span></li>
+    </ol>
+    <span class="sv-note">I will connect the first few businesses myself.</span>
+  </section>
+
+  <section class="sv-sec" aria-labelledby="status-h">
+    <h2 id="status-h">Where it stands today</h2>
+    <div class="sv-grid">
+      <article class="sv-card"><span class="sv-tag">TODAY</span><h3>Running in my companies</h3><p>{a.today}</p></article>
+      <article class="sv-card"><span class="sv-tag">NOT YET</span><h3>What it does not do</h3><p>{a.notYet}</p></article>
+      <article class="sv-card"><span class="sv-tag">FIT</span><h3>Who it is for</h3><p>{a.fits}</p></article>
+    </div>
+  </section>
+
+  <section class="sv-sec" aria-labelledby="more-h">
+    <h2 id="more-h">Other agents with a waitlist</h2>
+    <div class="sv-grid">
+      {others.map((o) => (
+        <article class="sv-card"><span class="sv-tag">{o.role.toUpperCase()}</span><h3>{o.name}</h3><p>{o.short}</p><a href={`/agents/${o.slug}/`}>{o.name} waitlist →</a></article>
+      ))}
+    </div>
+  </section>
+
+  <a slot="final" class="sv-cta" href="#waitlist">Join the {a.name} waitlist</a>
+</ServicePage>
+</div>
+</Base>
+
+<style is:global>
+.ag .sv-head-inner{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);column-gap:48px;row-gap:22px;align-items:center}
+.ag .sv-head-inner>*{grid-column:1}
+.ag .sv-head-inner>.sv-eyebrow,.ag .sv-head-inner>h1,.ag .sv-head-inner>.sv-lead{max-width:880px}
+.ag-portrait{grid-column:2!important;grid-row:1 / span 4;align-self:center;color:var(--sig);filter:drop-shadow(0 0 24px color-mix(in srgb,var(--sig) 35%,transparent))}
+.ag-portrait svg{width:100%!important;height:auto!important;display:block}
+.ag-portrait .pj-face path{stroke-dasharray:none}
+@media (max-width:900px){.ag .sv-head-inner{grid-template-columns:minmax(0,1fr)}.ag-portrait{display:none}}
+</style>

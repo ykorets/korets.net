@@ -11,6 +11,8 @@ export const CAL_TYPES = [
 ];
 export const CAL_EVENTS = CAL_TYPES.map((t) => t.lengths[t.initial].link);
 export const NEWSLETTER_ENDPOINT = 'https://korets-subscribe.korets.workers.dev';
+// Waitlists for hosted agents (source: workers/waitlist/).
+export const WAITLIST_ENDPOINT = 'https://korets-waitlist.korets.workers.dev';
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/yaroslavkorets/',
   instagram: 'https://www.instagram.com/yarokorets/',

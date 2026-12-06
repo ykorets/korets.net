@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, breadcrumbs } from '../../data/person';
+import { WAITLIST_ENDPOINT } from '../../data/site';
+import { agents, WAITLIST_GOAL, PLANNED_PRICE } from '../../data/agents';
+import '../../styles/service.css';
+const graph = [
+  { '@type': 'ItemList', name: 'AI agents with a waitlist', itemListElement: agents.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.name} — ${a.role}`, url: `${SITE}/agents/${a.slug}/` })) },
+  breadcrumbs([['Home', '/'], ['AI agents', '/agents/']]),
+];
+---
+<Base title="AI agents you connect to Claude or ChatGPT — waitlists | Yaro Korets" description="Hunter, Marco, Figaro and Oscar run my own companies. Join a waitlist: each agent opens as a hosted connector when 10 businesses want it." path="/agents/" graph={graph}>
+<div class="sv agi">
+  <section class="sv-head">
+    <div aria-hidden="true" class="sv-glow"></div>
+    <div class="sv-head-inner">
+      <span class="sv-eyebrow">AI agents · Hosted connectors · Waitlists</span>
+      <h1>The agents that run my companies, <span class="sv-grad">for yours.</span></h1>
+      <p class="sv-lead">Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I open an agent when {WAITLIST_GOAL} businesses are on its waitlist. Planned price: about {PLANNED_PRICE} a month per business, per agent.</p>
+    </div>
+  </section>
+  <section class="sv-sec" aria-label="Agents">
+    <div class="sv-grid" data-agi data-endpoint={WAITLIST_ENDPOINT}>
+      {agents.map((a) => (
+        <article class="sv-card agi-card" style={`--sig:${a.color}`}>
+          <div class="agi-portrait" aria-hidden="true" set:html={a.svg} />
+          <span class="sv-tag">{a.role.toUpperCase()}</span>
+          <h2 class="agi-name">{a.name}</h2>
+          <p>{a.short}</p>
+          <span class="agi-count"><b data-agi-n={a.slug}>–</b> of {WAITLIST_GOAL} on the list</span>
+          <a class="sv-cta agi-cta" href={`/agents/${a.slug}/`}>{a.name} waitlist</a>
+        </article>
+      ))}
+    </div>
+    <span class="sv-note">These agents run my own companies first. The full team is on <a href="https://growthcontrol.app">growthcontrol.app</a>.</span>
+  </section>
+</div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var box = document.querySelector('[data-agi]'); if (!box) return;
+    fetch(box.dataset.endpoint + '/count').then(function (r) { return r.json(); }).then(function (d) {
+      box.querySelectorAll('[data-agi-n]').forEach(function (el) { var n = d.counts && d.counts[el.dataset.agiN]; if (typeof n === 'number') el.textContent = String(n); });
+    }).catch(function () {});
+  })();
+</script>
+
+<style is:global>
+.agi-card{gap:12px;padding:28px}
+.agi .agi-name{font-size:30px;letter-spacing:-.02em;max-width:none}
+.agi-portrait{color:var(--sig);max-width:170px}
+.agi-portrait svg{width:100%!important;height:auto!important;display:block}
+.agi-portrait .pj-face path{stroke-dasharray:none}
+.agi-count{font-size:14px;color:#A9A3C2;font-variant-numeric:tabular-nums}
+.agi-count b{color:#F4F2FF;font-size:18px}
+.agi-cta{align-self:flex-start;margin-top:6px}
+</style>
