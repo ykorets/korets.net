@@ -7,6 +7,10 @@
 - [Yaro Korets — home](https://korets.net/): Forward Deployed Engineer, AI deployment for tax and accounting firms, businesses, projects, and booking.
 - [AI implementation services](https://korets.net/ai-implementation/): hands-on AI implementation for small and mid-size businesses in Los Angeles and across the US; process, proof, engagement terms and FAQ.
 - [AI for event rental companies](https://korets.net/ai-for-event-rental-companies/): AI agents for tent, party and equipment rental businesses: inquiries, call briefs, quotes, invoices.
+- [AI agents with waitlists](https://korets.net/agents/): agents from Yaro's own companies offered as hosted connectors for Claude or ChatGPT; each opens when 10 businesses join its waitlist, planned price about $49 a month per business.
+- [Hunter](https://korets.net/agents/hunter/): paid ads agent; researches, builds and manages ad campaigns inside the owner's budgets. Waitlist.
+- [Marco](https://korets.net/agents/marco/): email outreach agent; sender health first, signal-based prospecting, short emails, reply triage. Waitlist.
+- [Figaro](https://korets.net/agents/figaro/): lead response agent; answers Yelp, website, call and text inquiries and follows up. Waitlist.
 - [Case study: Stretch Tent](https://korets.net/case/stretch-tent/): an event rental company whose office runs on AI agents; 100 leads in two weeks, only install crews are human (owner-reported).
 - [CV](https://korets.net/cv/): deployment experience in tax and accounting, founder and operator background, technology stack, and downloadable CV.
 - [Growth Control](https://growthcontrol.app/): Yaro's product connecting advertising, inquiries, CRM, calls, quotes and follow-up, run by AI agents.

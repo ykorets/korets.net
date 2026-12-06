@@ -1,0 +1,93 @@
+---
+// Waitlist card: live counter toward the launch goal plus the sign-up form.
+import { WAITLIST_ENDPOINT } from '../data/site';
+import { WAITLIST_GOAL, PLANNED_PRICE } from '../data/agents';
+interface Props { slug: string; name: string; noteLabel: string; notePlaceholder: string }
+const { slug, name, noteLabel, notePlaceholder } = Astro.props;
+---
+<div class="wl" id="waitlist" data-waitlist data-agent={slug} data-endpoint={WAITLIST_ENDPOINT} data-goal={WAITLIST_GOAL}>
+  <div class="wl-count" aria-live="polite">
+    <div class="wl-count-row">
+      <span class="wl-num"><b data-wl-n>–</b> of {WAITLIST_GOAL}</span>
+      <span class="wl-cap" data-wl-cap>businesses on the list</span>
+    </div>
+    <div class="wl-bar" role="progressbar" aria-label={`${name} waitlist progress`} aria-valuemin="0" aria-valuemax={WAITLIST_GOAL} aria-valuenow="0" data-wl-bar><i></i></div>
+  </div>
+  <form class="wl-form" data-wl-form novalidate>
+    <div class="wl-row">
+      <label class="sr-only" for={`wl-email-${slug}`}>Work email</label>
+      <input class="wl-input" id={`wl-email-${slug}`} name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+      <button class="sv-cta wl-btn" type="submit">Join the {name} waitlist</button>
+    </div>
+    <label class="wl-label" for={`wl-note-${slug}`}>{noteLabel}</label>
+    <input class="wl-input" id={`wl-note-${slug}`} name="note" type="text" maxlength="300" placeholder={notePlaceholder}>
+    <div class="wl-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <p class="wl-error" data-wl-error hidden role="alert"></p>
+    <span class="wl-fine">Free to join. No payment now. Planned price: about {PLANNED_PRICE} a month per business. <a href="/privacy/">Privacy</a></span>
+  </form>
+  <p class="wl-done" data-wl-done hidden>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+    <span>You are on the {name} list. I will email you when it opens.</span>
+  </p>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('[data-waitlist]').forEach(function (box) {
+    var endpoint = box.dataset.endpoint, agent = box.dataset.agent, goal = Number(box.dataset.goal) || 10;
+    var form = box.querySelector('[data-wl-form]'), err = box.querySelector('[data-wl-error]');
+    function show(n) {
+      if (typeof n !== 'number') return;
+      box.querySelector('[data-wl-n]').textContent = String(n);
+      var bar = box.querySelector('[data-wl-bar]');
+      bar.setAttribute('aria-valuenow', String(Math.min(n, goal)));
+      bar.firstElementChild.style.width = Math.min(100, Math.round((n / goal) * 100)) + '%';
+      box.querySelector('[data-wl-cap]').textContent = n === 0 ? 'businesses on the list. Be the first.' : n >= goal ? 'businesses on the list. Goal reached.' : (n === 1 ? 'business' : 'businesses') + ' on the list';
+    }
+    fetch(endpoint + '/count').then(function (r) { return r.json(); }).then(function (d) { show(d.counts && d.counts[agent]); }).catch(function () {});
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim(), btn = form.querySelector('button'), label = btn.textContent;
+      err.hidden = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; form.email.focus(); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(endpoint + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, email: email, note: form.note.value, company: form.company.value, lang: navigator.language || '' }) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'error'); return d; }); })
+        .then(function (d) {
+          show(d.count); form.hidden = true; box.querySelector('[data-wl-done]').hidden = false;
+          if (window.gtag) window.gtag('event', 'generate_lead', { waitlist: agent });
+        })
+        .catch(function (e2) {
+          btn.disabled = false; btn.textContent = label;
+          err.textContent = /Too many/.test(e2.message) ? 'Too many tries. Please wait a minute and try again.' : 'Something went wrong. Please try again or email yaroslav@korets.net.';
+          err.hidden = false;
+        });
+    });
+  });
+</script>
+
+<style is:global>
+.wl{width:100%;max-width:640px;border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:24px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:96px}
+.wl-count{display:flex;flex-direction:column;gap:10px}
+.wl-count-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.wl-num{font-size:18px;color:#C9C3DE;font-variant-numeric:tabular-nums}
+.wl-num b{font-size:34px;line-height:1;letter-spacing:-.03em;color:#F4F2FF;font-weight:600}
+.wl-cap{font-size:15px;color:#A9A3C2}
+.wl-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.wl-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8B5CF6,#C4B5FD);transition:width .6s ease}
+.wl-form{display:flex;flex-direction:column;gap:10px}
+.wl-row{display:flex;flex-wrap:wrap;gap:10px}
+.wl-row .wl-input{flex:1 1 220px}
+.wl-input{min-width:0;width:100%;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#F4F2FF;font:inherit;font-size:16px}
+.wl-input::placeholder{color:#7F789C}
+.wl-input:focus{outline:2px solid #A78BFA;outline-offset:2px}
+.wl-btn{border:0;font:inherit;font-weight:500;font-size:16px;cursor:pointer;justify-content:center;flex:0 0 auto}
+.wl-btn[disabled]{opacity:.6;cursor:default;transform:none}
+.wl-label{font-size:14px;color:#A9A3C2;margin-top:4px}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wl-error{margin:0;font-size:14px;color:#FCA5A5}
+.wl-fine{font-size:13px;line-height:1.5;color:#8B84A8}
+.wl-fine a{color:#A9A3C2}
+.wl-done{margin:0;display:flex;align-items:center;gap:10px;font-size:17px;color:#F4F2FF}
+@media (max-width:640px){.wl{padding:20px}.wl-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.wl-bar i{transition:none}}
+</style>

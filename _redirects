@@ -4,3 +4,6 @@
 /ai /ai-implementation/ 301
 /ai/ /ai-implementation/ 301
 /ai/* /ai-implementation/ 301
+/hunter /agents/hunter/ 302
+/marco /agents/marco/ 302
+/figaro /agents/figaro/ 302
