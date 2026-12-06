@@ -13,6 +13,8 @@ export interface Agent {
   platforms?: string[]; budgetSteps?: number[];
   // A live demo of the agent's own interface, running on synthetic data.
   demo?: { src: string; title: string; text: string; points: string[] };
+  // An illustrated conversation: how the agent answers inside the customer's own AI chat.
+  chat?: { title: string; text: string; turns: { you: string; tool: string; reply: string[]; list?: string[]; close?: string }[] };
   faqs: { q: string; a: string }[];
   color: string; svg: string;
 }
@@ -53,6 +55,20 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     platforms: ['Google Ads', 'Microsoft Ads (Bing)', 'Meta (Facebook, Instagram)', 'ChatGPT ads (OpenAI)', 'Pinterest', 'Yelp', 'Other'],
     // Monthly ad budget in USD; the last step means "that much or more".
     budgetSteps: [500, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 50000],
+    chat: {
+      title: 'Or just ask it',
+      text: 'Hunter connects to the AI chat you already use. You ask in plain language, by text or by voice; it reads the ad accounts and answers. The same decisions appear in the dashboard.',
+      turns: [
+        { you: 'How did the ads do this week? Does anything need me?', tool: 'Hunter · weekly report',
+          reply: ['Spend was close to plan. Emergency Repair is still your cheapest source of leads, and it ran out of budget before 3 PM on most days.'],
+          list: ['Added 14 negative keywords to Emergency Repair: job seekers, DIY, wholesale', 'Started the water heater price test. Day 10 of 21, cost per click under the $5 goal, 4 leads so far', 'Paused 2 Microsoft keywords with spend and no leads in 30 days'],
+          close: 'One decision is waiting for you: move $15 a day from Drain Cleaning to Emergency Repair. It is under Needs you in the dashboard.' },
+        { you: 'Why is Drain Cleaning so expensive?', tool: 'Hunter · search terms review',
+          reply: ['Most of its spend goes to searches from people who want to fix it themselves, not hire someone:'],
+          list: ['“how to unclog a drain”', '“drain snake rental”', '“best drain cleaner”'],
+          close: 'I can add these as negative keywords. Say the word and I will, and the change will show in Activity.' },
+      ],
+    },
     faqs: [
       { q: 'Can Hunter spend more than I allow?', a: 'No. You set the budgets. Hunter moves money only inside them, and changes that affect money or strategy wait for your approval.' },
       { q: 'Do I need to know how ad platforms work?', a: 'No. Hunter explains each proposal in plain language: what it wants to change, why, and what it expects. You accept or reject.' },
