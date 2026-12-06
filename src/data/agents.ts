@@ -40,7 +40,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
       { tag: 'REPORT', title: 'Hypotheses, not dashboards', points: ['Sends hypotheses you accept or reject', 'Aims at specific leads: which service, at what price, from where', 'Every action is logged'] },
     ],
     today: 'In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Tick in the form where you advertise: the waitlist decides which platforms the hosted version opens with.',
-    notYet: 'Hunter does not make image or video creatives yet. It writes search ads and manages campaigns.',
+    notYet: 'Hunter does not make image or video creatives yet. It writes search ads and manages campaigns. Image creatives are planned for the next version.',
     fits: 'Owner-led businesses that advertise without a dedicated marketer. My view: under roughly $200K a year in ad spend, an owner plus an agent that reports every week is enough.',
     noteLabel: 'Where do you advertise?', notePlaceholder: '',
     platforms: ['Google Ads', 'Microsoft Ads (Bing)', 'Meta (Facebook, Instagram)', 'ChatGPT ads (OpenAI)', 'Pinterest', 'Yelp', 'Other'],
