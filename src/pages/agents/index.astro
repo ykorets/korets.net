@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE, breadcrumbs } from '../../data/person';
-import { WAITLIST_ENDPOINT } from '../../data/site';
 import { agents, WAITLIST_GOAL, PLANNED_PRICE } from '../../data/agents';
 import '../../styles/service.css';
 const graph = [
@@ -20,14 +19,13 @@ const graph = [
     </div>
   </section>
   <section class="sv-sec" aria-label="Agents">
-    <div class="sv-grid" data-agi data-endpoint={WAITLIST_ENDPOINT}>
+    <div class="sv-grid">
       {agents.map((a) => (
         <article class="sv-card agi-card" style={`--sig:${a.color}`}>
           <div class="agi-portrait" aria-hidden="true" set:html={a.svg} />
           <span class="sv-tag">{a.role.toUpperCase()}</span>
           <h2 class="agi-name">{a.name}</h2>
           <p>{a.short}</p>
-          <span class="agi-count"><b data-agi-n={a.slug}>–</b> of {WAITLIST_GOAL} on the list</span>
           <a class="sv-cta agi-cta" href={`/agents/${a.slug}/`}>{a.name} waitlist</a>
         </article>
       ))}
@@ -37,14 +35,6 @@ const graph = [
 </div>
 </Base>
 
-<script is:inline>
-  (function () {
-    var box = document.querySelector('[data-agi]'); if (!box) return;
-    fetch(box.dataset.endpoint + '/count').then(function (r) { return r.json(); }).then(function (d) {
-      box.querySelectorAll('[data-agi-n]').forEach(function (el) { var n = d.counts && d.counts[el.dataset.agiN]; if (typeof n === 'number') el.textContent = String(n); });
-    }).catch(function () {});
-  })();
-</script>
 
 <style is:global>
 .agi-card{gap:12px;padding:28px}
@@ -52,7 +42,5 @@ const graph = [
 .agi-portrait{color:var(--sig);max-width:170px}
 .agi-portrait svg{width:100%!important;height:auto!important;display:block}
 .agi-portrait .pj-face path{stroke-dasharray:none}
-.agi-count{font-size:14px;color:#A9A3C2;font-variant-numeric:tabular-nums}
-.agi-count b{color:#F4F2FF;font-size:18px}
 .agi-cta{align-self:flex-start;margin-top:6px}
 </style>
