@@ -1,5 +1,5 @@
 ---
-import { SOCIAL } from '../data/site';
+import { SOCIAL, SOCIAL_LINKS } from '../data/site';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
 // Language switcher. English is the source; scripts/i18n.py builds /uk/ and /ru/ and marks the current one.
@@ -42,7 +42,7 @@ const links = [
     </nav>
     <a class="sh-menu-cta" href="/#book">Book a call</a>
     <div class="sh-social">
-      <a href={SOCIAL.linkedin}>LinkedIn</a><a href={SOCIAL.instagram}>Instagram</a><a href={SOCIAL.facebook}>Facebook</a><a href={SOCIAL.x}>X</a><a href={SOCIAL.email}>Email</a>
+      {SOCIAL_LINKS.map((l) => <a href={SOCIAL[l.key]} data-soc-lang={l.langs}>{l.label}</a>)}<a href={SOCIAL.email}>Email</a>
     </div>
   </div>
 </header>

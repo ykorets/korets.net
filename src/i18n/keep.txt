@@ -57,3 +57,6 @@ Mercury
 InspectPilot
 DirectorMode.AI
 korets.net
+Threads
+YouTube
+TikTok
