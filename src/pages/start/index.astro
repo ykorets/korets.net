@@ -25,7 +25,7 @@ import '../../styles/service.css';
   <section class="st-box" aria-labelledby="st-agents-h" data-st-wait data-endpoint={WAITLIST_ENDPOINT}>
     <span class="sv-eyebrow">Agent waitlists</span>
     <h2 id="st-agents-h">Pick the agents you want.</h2>
-    <p class="st-text">You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent opens when {WAITLIST_GOAL} businesses are on its list.</p>
+    <p class="st-text">You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent launches when {WAITLIST_GOAL} businesses are on its list.</p>
     <form class="st-form" data-st-form novalidate>
       <div class="st-picks">
         {agents.map((a) => (
@@ -52,7 +52,7 @@ import '../../styles/service.css';
     </form>
     <p class="st-done" data-st-done hidden>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
-      <span>You are on the list. I will email you when your agent opens.</span>
+      <span>You are on the list. I will email you when your agent launches.</span>
     </p>
     <div class="st-more">
       <span class="st-more-label">What each agent does:</span>
@@ -63,7 +63,7 @@ import '../../styles/service.css';
   <section class="st-box st-box-quiet" aria-labelledby="st-news-h">
     <span class="sv-eyebrow">Email updates</span>
     <h2 id="st-news-h">Not ready for an agent? Follow the build.</h2>
-    <p class="st-text">I email when an agent opens or a new case study is out. Rarely, and only with news.</p>
+    <p class="st-text">I email when an agent launches or a new case study is out. Rarely, and only with news.</p>
     <form class="st-form" data-st-news data-endpoint={NEWSLETTER_ENDPOINT} novalidate>
       <div class="st-row">
         <label class="sr-only" for="st-nl-email">Email address</label>
