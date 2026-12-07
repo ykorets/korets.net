@@ -9,10 +9,10 @@ class Component extends DCLogic {
       ['2017 – Present', 'CTO & Co-Founder — Stretch Tent', 'Stretch Tent started in Ukraine in 2017 and began operations in Southern California in May 2026. Growth Control was built and tested in the California business.', true],
       ['Nov 2023 – Oct 2026', 'Co-Founder & CEO — KPI Creatives', 'Co-founded and ran a profitable video production and content marketing agency. Closed it to focus on an AI-native business.', false],
       ['Nov 2025 – Jun 2026', 'Co-Founder — ADUscale', 'Served as CEO from January 2026. Built the product and tested demand. ADUscale ceased operations in June 2026.', false],
-      ['Sep 2022 – Jan 2023', 'COO — Govitall (IT holding)', 'Chief Operating Officer of a 400+ person IT holding with multi-million ARR; owned company-wide operations across the portfolio.', false],
-      ['2021 – 2023', 'VP, Real Estate Property Management', 'Ran the property-management company inside a real-estate developer holding: operations, budgets and capex decisions.', false],
+      ['Sep 2022 – Jan 2023', 'COO — Govitall (IT holding company)', 'Chief Operating Officer of a 400+ person IT holding company with multimillion ARR; owned company-wide operations across the portfolio.', false],
+      ['2021 – 2023', 'VP, Real Estate Property Management', 'Ran the property-management company inside a real estate development group: operations, budgets and capex decisions.', false],
       ['2015 – 2021', 'Independent ventures & exploration', 'Startups, events and consulting across industries between the agency exit and the next operating roles.', false],
-      ['2008 – 2015', 'Founder & CEO — Ebola Communications', 'Built a viral marketing agency into one of the top 3 digital agencies in Ukraine and sold it to an advertising holding. Led the merged ~100-person company with full P&L.', false],
+      ['2008 – 2015', 'Founder & CEO — Ebola Communications', 'Built a viral marketing agency into one of the top 3 digital agencies in Ukraine and sold it to an advertising group. Led the merged ~100-person company with full P&L responsibility.', false],
       ['2004 – 2008', 'Early career — communications & editorial', 'Journalist and political editor; built a press office from scratch and ran editorial teams.', false]
     ];
     const jobs = jobsData.map((j, i) => ({
@@ -28,7 +28,7 @@ class Component extends DCLogic {
       ['Oscar', 'Self-hosted YouTube operations agent'],
       ['InspectPilot', 'Contractor compliance engine on ~11M LA inspection records'],
       ['DirectorMode.AI', 'Pre-publish video review against brand and performance rules'],
-      ['SaaS → self-hosted', 'Frame.io, DocuSign, Calendly and CRM moved onto own infrastructure']
+      ['SaaS → self-hosted', 'Frame.io, DocuSign, Calendly and CRM moved onto my own infrastructure']
     ].map((s) => ({ name: s[0], what: s[1] }));
     return {
       accent: this.props.accent ?? '#6D4AF6',
@@ -64,7 +64,7 @@ const v = c.renderVals();
     <div style="position: relative; flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; max-width: 760px">
       <span style="font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 12px; letter-spacing: .12em; color: #A78BFA">CV · YAROSLAV (YARO) KORETS · LOS ANGELES</span>
       <h1 style="margin: 0; font-size: clamp(48px, 7vw, 92px); line-height: .95; letter-spacing: -0.05em; font-weight: 600">Yaro Korets</h1>
-      <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #C9C3DE">Forward Deployed Engineer. Founder of Growth Control and CTO &amp; Co-Founder of Stretch Tent. I lead hands-on AI implementation for tax, CPA, and bookkeeping firms, drawing on twenty years as a founder and operator.</p>
+      <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #C9C3DE">Forward Deployed Engineer. Founder of Growth Control and CTO &amp; Co-Founder of Stretch Tent. I lead hands-on AI implementation for tax, CPA, and accounting firms, drawing on twenty years as a founder and operator.</p>
     </div>
     </div>
     <div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
@@ -75,7 +75,7 @@ const v = c.renderVals();
 
   <section aria-labelledby="deployment-h" style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px 48px">
     <h2 id="deployment-h" style="margin: 0 0 12px; font-size: 28px; letter-spacing: -.02em">Deployment work in tax and accounting</h2>
-    <p style="max-width: 760px; margin: 0 0 10px; color: #C9C3DE; line-height: 1.6">I work with a Los Angeles tax firm on client workflows, including hands-on work with Canopy Smart Intake and Smart Delivery. I have also set up workflows in TaxDome.</p>
+    <p style="max-width: 760px; margin: 0 0 10px; color: #C9C3DE; line-height: 1.6">I work with a Los Angeles CPA firm on client workflows, including hands-on work with Canopy Smart Intake and Smart Delivery. I have also set up workflows in TaxDome.</p>
     <p style="max-width: 760px; margin: 0; color: #C9C3DE; line-height: 1.6">I start with one measurable bottleneck in intake, follow-up, or document collection. I map the work with staff, build and test the integration, and help the team roll it out. Staff set the rules and make the tax and accounting decisions.</p>
   </section>
 
@@ -83,7 +83,7 @@ const v = c.renderVals();
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
       <div class="cv-in" style="animation-delay: 0s; border-radius: 20px; background: rgba(20,17,36,.85); border: 1px solid rgba(255,255,255,.08); padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; background: linear-gradient(100deg, #C4B5FD, #F3E8FF); -webkit-background-clip: text; background-clip: text; color: transparent">20</span><span style="font-size: 14px; color: #A9A3C2">years as a founder and operator</span></div>
       <div class="cv-in" style="animation-delay: .08s; border-radius: 20px; background: rgba(20,17,36,.85); border: 1px solid rgba(255,255,255,.08); padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; background: linear-gradient(100deg, #C4B5FD, #F3E8FF); -webkit-background-clip: text; background-clip: text; color: transparent">1</span><span style="font-size: 14px; color: #A9A3C2">agency built and sold</span></div>
-      <div class="cv-in" style="animation-delay: .16s; border-radius: 20px; background: rgba(20,17,36,.85); border: 1px solid rgba(255,255,255,.08); padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; background: linear-gradient(100deg, #C4B5FD, #F3E8FF); -webkit-background-clip: text; background-clip: text; color: transparent">400+</span><span style="font-size: 14px; color: #A9A3C2">person IT holding run as COO</span></div>
+      <div class="cv-in" style="animation-delay: .16s; border-radius: 20px; background: rgba(20,17,36,.85); border: 1px solid rgba(255,255,255,.08); padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; background: linear-gradient(100deg, #C4B5FD, #F3E8FF); -webkit-background-clip: text; background-clip: text; color: transparent">400+</span><span style="font-size: 14px; color: #A9A3C2">person IT holding company run as COO</span></div>
       <div class="cv-in" style="animation-delay: .24s; border-radius: 20px; background: rgba(20,17,36,.85); border: 1px solid rgba(255,255,255,.08); padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 44px; line-height: 1; letter-spacing: -0.04em; font-weight: 600; background: linear-gradient(100deg, #C4B5FD, #F3E8FF); -webkit-background-clip: text; background-clip: text; color: transparent">9</span><span style="font-size: 14px; color: #A9A3C2">AI agents in Growth Control</span></div>
     </div>
   </section>
@@ -123,7 +123,7 @@ const v = c.renderVals();
       </div>
       <div style="border-radius: 22px; background: rgba(20,17,36,.85); border: 1px solid rgba(255,255,255,.08); padding: 24px; display: flex; flex-direction: column; gap: 10px">
         <span style="font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: #A78BFA">EDUCATION</span>
-        <span style="font-size: 15px; line-height: 1.55; color: #C9C3DE">Two years of Computer Science at university, then a B.A. in Public Relations.</span>
+        <span style="font-size: 15px; line-height: 1.55; color: #C9C3DE">Two years of Computer Science, then a B.A. in Public Relations.</span>
         <span style="margin-top: 8px; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: #A78BFA">BEYOND WORK</span>
         <span style="font-size: 15px; line-height: 1.55; color: #C9C3DE">President of Ukrainian Burners Inc., a 501(c)(3). Founder of Kurenivka, the first Ukrainian camp at Burning Man. Relocated my family across three countries through war.</span>
       </div>

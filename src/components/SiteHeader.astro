@@ -25,7 +25,7 @@ const links = [
     <a class="sh-logo" href="/" aria-label="Yaro Korets, home">YK<span>.</span></a>
     <nav class="sh-nav" aria-label="Main">
       {links.map((l) => <a href={l.href} aria-current={current === l.label ? 'page' : undefined}>{l.label}</a>)}
-      <a class="sh-cta" href="/#book">Book a Call</a>
+      <a class="sh-cta" href="/#book">Book a call</a>
     </nav>
     <div class="sh-lang" translate="no">{langs.map((l) => <a href={l.href} data-lang={l.code} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.code === 'en' ? 'true' : undefined}>{l.label}</a>)}</div>
     <button class="sh-burger" type="button" aria-label="Open menu" data-close-label="Close menu" aria-expanded="false" aria-controls="sh-menu" data-burger>

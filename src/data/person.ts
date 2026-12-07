@@ -17,7 +17,7 @@ export const person = {
   url: `${SITE}/`,
   image: `${SITE}/img/yaro-portrait.jpg`,
   jobTitle: 'Forward Deployed Engineer',
-  description: 'Forward Deployed Engineer in Los Angeles. Builds and deploys AI workflows for tax, CPA, and bookkeeping firms. Founder of Growth Control and CTO & Co-Founder of Stretch Tent.',
+  description: 'Forward Deployed Engineer in Los Angeles. Builds and deploys AI workflows for tax, CPA, and accounting firms. Founder of Growth Control and CTO & Co-Founder of Stretch Tent.',
   address: { '@type': 'PostalAddress', addressLocality: 'Los Angeles', addressRegion: 'CA', addressCountry: 'US' },
   knowsAbout: ['AI implementation', 'AI agents', 'Business process automation', 'Marketing automation', 'Sales automation', 'CRM', 'Lead follow-up', 'Operations', 'Growth marketing'],
   worksFor: [

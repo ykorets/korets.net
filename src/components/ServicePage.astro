@@ -6,7 +6,7 @@ interface Props {
   eyebrow: string; title: string; titleAccent?: string; lead: string;
   faqs: Faq[]; ctaTitle?: string; ctaText?: string; faqTitle?: string;
 }
-const { eyebrow, title, titleAccent, lead, faqs, faqTitle = 'Questions owners ask', ctaTitle = 'Start with one process.', ctaText = 'Bring a workflow where money, data or deadlines are attached. We will look at its business impact, the tools you already use and a first step.' } = Astro.props;
+const { eyebrow, title, titleAccent, lead, faqs, faqTitle = 'Questions owners ask', ctaTitle = 'Start with one process.', ctaText = 'Bring a workflow with money, data or deadlines attached. We will look at its business impact, the tools you already use and a first step.' } = Astro.props;
 ---
 <div class="sv">
   <section class="sv-head">
@@ -42,7 +42,7 @@ const { eyebrow, title, titleAccent, lead, faqs, faqTitle = 'Questions owners as
     <div class="sv-final">
       <span class="sv-final-title">{ctaTitle}</span>
       <span class="sv-final-text">{ctaText}</span>
-      <slot name="final"><a class="sv-cta" href="/#book">Discuss your operation</a></slot>
+      <slot name="final"><a class="sv-cta" href="/#book">Discuss your operations</a></slot>
     </div>
   </section>
 </div>

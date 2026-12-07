@@ -119,10 +119,6 @@
   "en": "CV",
   "page": "/404.html"
  },
- "8274e308": {
-  "en": "Book a Call",
-  "page": "/404.html"
- },
  "4e0f5e51": {
   "en": "Book a call",
   "page": "/404.html"
@@ -175,16 +171,16 @@
   "en": "Field notes: built, shipped, running.",
   "page": "/404.html"
  },
- "cb7e1fd6": {
-  "en": "45 minutes to talk about your operation.",
+ "ef52ba40": {
+  "en": "A 15-minute intro call about your operations.",
   "page": "/404.html"
  },
  "925338de": {
   "en": "Stay connected",
   "page": "/404.html"
  },
- "541875b8": {
-  "en": "Updates no more than quarterly on systems, growth and projects.",
+ "1ba08846": {
+  "en": "Updates on systems, growth and projects, no more than once a quarter.",
   "page": "/404.html"
  },
  "c94d3175": {
@@ -311,8 +307,8 @@
   "en": "A lead response agent that answers <1>every inquiry.</1>",
   "page": "/agents/figaro/"
  },
- "233c813b": {
-  "en": "Figaro answers new inquiries from Yelp, your website, calls and texts within minutes, keeps the follow-up going and records everything in the CRM. It handles the inquiries of my own company. A hosted version opens when 10 businesses are on the list.",
+ "d74ed430": {
+  "en": "Figaro answers new inquiries from Yelp, your website, calls and texts within minutes, keeps the follow-up going and records everything in the CRM. It handles inquiries for my own company. A hosted version launches when 10 businesses are on the list.",
   "page": "/agents/figaro/"
  },
  "5c73374d": {
@@ -339,8 +335,8 @@
   "en": "Free to join. No payment now. Planned price: about $49 a month per business. <1>Privacy</1>",
   "page": "/agents/figaro/"
  },
- "23fe3e11": {
-  "en": "You are on the Figaro list. I will email you when it opens.",
+ "e20fef07": {
+  "en": "You are on the Figaro list. I will email you when it launches.",
   "page": "/agents/figaro/"
  },
  "f2c73e3e": {
@@ -375,16 +371,16 @@
   "en": "Follow-up that does not stall",
   "page": "/agents/figaro/"
  },
- "1993e840": {
-  "en": "Comes back to people who went quiet",
+ "bf936f32": {
+  "en": "Follows up with people who went quiet",
   "page": "/agents/figaro/"
  },
  "175fdd13": {
   "en": "You see every conversation in one place",
   "page": "/agents/figaro/"
  },
- "4dff2205": {
-  "en": "Promises to a customer stay with you",
+ "14702d9b": {
+  "en": "Only you make promises to a customer",
   "page": "/agents/figaro/"
  },
  "31355a28": {
@@ -451,8 +447,8 @@
   "en": "3. Set the rules",
   "page": "/agents/figaro/"
  },
- "cc866132": {
-  "en": "You approve the plan and the limits. Figaro works inside them.",
+ "0c97cdc6": {
+  "en": "You approve the plan and the limits. Figaro works within them.",
   "page": "/agents/figaro/"
  },
  "ff85df60": {
@@ -479,8 +475,8 @@
   "en": "Running in my companies",
   "page": "/agents/figaro/"
  },
- "ca4ef183": {
-  "en": "Figaro is in early access. Today it works on Stretch Tent’s inquiries: Yelp, website forms, calls and texts, a voice agent and the CRM, in English. Tell me in the form where your inquiries come from.",
+ "32f27ef4": {
+  "en": "Figaro is in early access. Today it handles Stretch Tent’s inquiries from Yelp, website forms, calls and texts, with a voice agent and the CRM, in English. Tell me in the form where your inquiries come from.",
   "page": "/agents/figaro/"
  },
  "9a3ad696": {
@@ -491,8 +487,8 @@
   "en": "What it does not do",
   "page": "/agents/figaro/"
  },
- "33c2a9ac": {
-  "en": "Figaro does not set prices or send invoices. Money and promises to a customer stay with the owner.",
+ "f607c515": {
+  "en": "Figaro does not set prices or send invoices. Money decisions and promises to a customer stay with the owner.",
   "page": "/agents/figaro/"
  },
  "625ba6f1": {
@@ -519,8 +515,8 @@
   "en": "Hunter",
   "page": "/agents/figaro/"
  },
- "17fc2bef": {
-  "en": "Researches, builds and manages search and social ad campaigns inside the budgets you set.",
+ "6918bd36": {
+  "en": "Researches, builds and manages search and social ad campaigns within the budgets you set.",
   "page": "/agents/figaro/"
  },
  "69bb0843": {
@@ -535,8 +531,8 @@
   "en": "Marco",
   "page": "/agents/figaro/"
  },
- "e723f3a8": {
-  "en": "Sets up sending, finds companies with a reason to talk now, writes short emails and sorts the replies.",
+ "743c443f": {
+  "en": "Sets up the sending side, finds companies with a reason to talk now, writes short emails and sorts the replies.",
   "page": "/agents/figaro/"
  },
  "6e24ceff": {
@@ -563,8 +559,8 @@
   "en": "Questions about Figaro",
   "page": "/agents/figaro/"
  },
- "19328234": {
-  "en": "When does Figaro open?",
+ "9e34e937": {
+  "en": "When does Figaro launch?",
   "page": "/agents/figaro/"
  },
  "d7b967fb": {
@@ -591,8 +587,8 @@
   "en": "Does the customer know they are talking to an AI agent?",
   "page": "/agents/figaro/"
  },
- "1cdd6a3d": {
-  "en": "Yes. My agents introduce and sign themselves by name. The customer sees who did the work.",
+ "65f453ba": {
+  "en": "Yes. My agents introduce themselves and sign their messages by name. The customer sees who did the work.",
   "page": "/agents/figaro/"
  },
  "c0963fad": {
@@ -611,20 +607,20 @@
   "en": "I am Yaro Korets. Figaro is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
   "page": "/agents/figaro/"
  },
- "3de6bccc": {
-  "en": "Figaro opens at 10 businesses.",
+ "6f99ee94": {
+  "en": "Figaro launches at 10 businesses.",
   "page": "/agents/figaro/"
  },
- "4d3b70a6": {
-  "en": "Leave your email. It is free, and I will write to you when the hosted version is ready. Planned price: about $49 a month per business.",
+ "7016be84": {
+  "en": "Leave your email. It is free, and I will email you when the hosted version is ready. Planned price: about $49 a month per business.",
   "page": "/agents/figaro/"
  },
  "cbe5567b": {
   "en": "Hunter: paid ads AI agent for Claude and ChatGPT — waitlist",
   "page": "/agents/hunter/"
  },
- "2205d013": {
-  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns inside your budgets. Join the waitlist for the hosted version you connect to Claude or ChatGPT.",
+ "de44d0a1": {
+  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Join the waitlist for the hosted version you connect to Claude or ChatGPT.",
   "page": "/agents/hunter/"
  },
  "22ecadde": {
@@ -647,8 +643,8 @@
   "en": "A paid ads agent you run from <1>Claude or ChatGPT.</1>",
   "page": "/agents/hunter/"
  },
- "d432b2da": {
-  "en": "Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns inside the budgets you set. It runs the advertising for my own companies. A hosted version opens when 10 businesses are on the list.",
+ "07d0cdcc": {
+  "en": "Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies. A hosted version launches when 10 businesses are on the list.",
   "page": "/agents/hunter/"
  },
  "51ab90be": {
@@ -695,8 +691,8 @@
   "en": "Move the slider",
   "page": "/agents/hunter/"
  },
- "866f3c00": {
-  "en": "You are on the Hunter list. I will email you when it opens.",
+ "54299a23": {
+  "en": "You are on the Hunter list. I will email you when it launches.",
   "page": "/agents/hunter/"
  },
  "d15e7c89": {
@@ -735,8 +731,8 @@
   "en": "Builds campaigns, ad groups, keywords and ad copy",
   "page": "/agents/hunter/"
  },
- "33efb26c": {
-  "en": "Works inside the approved strategy and your budgets",
+ "8d26d3b6": {
+  "en": "Works within the approved strategy and your budgets",
   "page": "/agents/hunter/"
  },
  "d3807745": {
@@ -767,16 +763,16 @@
   "en": "REPORT",
   "page": "/agents/hunter/"
  },
- "463816b3": {
-  "en": "Hypotheses, not dashboards",
+ "27c8282a": {
+  "en": "Hypotheses, not just dashboards",
   "page": "/agents/hunter/"
  },
  "d552f6d8": {
   "en": "Sends hypotheses you accept or reject",
   "page": "/agents/hunter/"
  },
- "5b0c78a6": {
-  "en": "Aims at specific leads: which service, at what price, from where",
+ "2ddaa067": {
+  "en": "Targets specific leads: which service, at what price, from where",
   "page": "/agents/hunter/"
  },
  "84ac4e67": {
@@ -903,12 +899,12 @@
   "en": "2. Connect Hunter",
   "page": "/agents/hunter/"
  },
- "0debfccc": {
-  "en": "You approve the plan and the limits. Hunter works inside them.",
+ "5e759207": {
+  "en": "You approve the plan and the limits. Hunter works within them.",
   "page": "/agents/hunter/"
  },
- "bc4179b6": {
-  "en": "In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Tick in the form where you advertise: the waitlist decides which platforms the hosted version opens with.",
+ "48a4679a": {
+  "en": "In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Select where you advertise in the form: the waitlist decides which platforms the hosted version launches with.",
   "page": "/agents/hunter/"
  },
  "458259a1": {
@@ -939,8 +935,8 @@
   "en": "Questions about Hunter",
   "page": "/agents/hunter/"
  },
- "b399b374": {
-  "en": "When does Hunter open?",
+ "88c13b1a": {
+  "en": "When does Hunter launch?",
   "page": "/agents/hunter/"
  },
  "b4daa252": {
@@ -951,8 +947,8 @@
   "en": "Can Hunter spend more than I allow?",
   "page": "/agents/hunter/"
  },
- "9ec631d5": {
-  "en": "No. You set the budgets. Hunter moves money only inside them, and changes that affect money or strategy wait for your approval.",
+ "492d3620": {
+  "en": "No. You set the budgets. Hunter moves money only within them, and changes that affect money or strategy wait for your approval.",
   "page": "/agents/hunter/"
  },
  "6b44c63b": {
@@ -967,16 +963,16 @@
   "en": "I am Yaro Korets. Hunter is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
   "page": "/agents/hunter/"
  },
- "076a9446": {
-  "en": "Hunter opens at 10 businesses.",
+ "578b6e4e": {
+  "en": "Hunter launches at 10 businesses.",
   "page": "/agents/hunter/"
  },
  "acf99fb2": {
   "en": "AI agents you connect to Claude or ChatGPT — waitlists | Yaro Korets",
   "page": "/agents/"
  },
- "948f8f9f": {
-  "en": "Hunter, Marco, Figaro and Oscar run my own companies. Join a waitlist: each agent opens as a hosted connector when 10 businesses want it.",
+ "0b5958c5": {
+  "en": "Hunter, Marco, Figaro and Oscar run my own companies. Join a waitlist: each agent launches as a hosted connector when 10 businesses want it.",
   "page": "/agents/"
  },
  "64acf7e2": {
@@ -991,8 +987,8 @@
   "en": "The agents that run my companies, <1>for yours.</1>",
   "page": "/agents/"
  },
- "3a50cb37": {
-  "en": "Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I open an agent when 10 businesses are on its waitlist. Planned price: about $49 a month per business, per agent.",
+ "ee8b3fc9": {
+  "en": "Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when 10 businesses are on its waitlist. Planned price: about $49 a month per business, per agent.",
   "page": "/agents/"
  },
  "b2ed2271": {
@@ -1039,8 +1035,8 @@
   "en": "An email outreach agent that starts with <1>deliverability.</1>",
   "page": "/agents/marco/"
  },
- "6a2205e5": {
-  "en": "Marco sets up and watches the sending side first, then finds companies with a reason to talk now, writes a short email in your voice and sorts the replies. It runs outreach for my own companies. A hosted version opens when 10 businesses are on the list.",
+ "19827b36": {
+  "en": "Marco sets up and watches the sending side first, then finds companies with a reason to talk now, writes a short email in your voice and sorts the replies. It runs outreach for my own companies. A hosted version launches when 10 businesses are on the list.",
   "page": "/agents/marco/"
  },
  "6f2e83c4": {
@@ -1051,8 +1047,8 @@
   "en": "Who do you sell to? (optional)",
   "page": "/agents/marco/"
  },
- "172dfc1a": {
-  "en": "You are on the Marco list. I will email you when it opens.",
+ "daa63416": {
+  "en": "You are on the Marco list. I will email you when it launches.",
   "page": "/agents/marco/"
  },
  "6c5caa10": {
@@ -1091,8 +1087,8 @@
   "en": "Looks for a change in a company that gives a reason to write now",
   "page": "/agents/marco/"
  },
- "062f2cd4": {
-  "en": "Scores and removes duplicates before research",
+ "fab744cb": {
+  "en": "Scores prospects and removes duplicates before research",
   "page": "/agents/marco/"
  },
  "b75c9023": {
@@ -1131,8 +1127,8 @@
   "en": "Reads replies and flags the interested ones",
   "page": "/agents/marco/"
  },
- "8ff09d49": {
-  "en": "Interested: you get the conversation to continue",
+ "9f562684": {
+  "en": "Interested: the conversation is handed to you",
   "page": "/agents/marco/"
  },
  "c37bb720": {
@@ -1143,8 +1139,8 @@
   "en": "2. Connect Marco",
   "page": "/agents/marco/"
  },
- "f7bc3ec1": {
-  "en": "You approve the plan and the limits. Marco works inside them.",
+ "4c7d2a28": {
+  "en": "You approve the plan and the limits. Marco works within them.",
   "page": "/agents/marco/"
  },
  "d44d65a2": {
@@ -1155,16 +1151,16 @@
   "en": "Marco is not a bulk mailer. It sends in small daily volumes per mailbox and removes invalid and unknown addresses before sending.",
   "page": "/agents/marco/"
  },
- "83ce7eb0": {
-  "en": "B2B companies where one new client is worth a real amount and the owner or a small sales team does the selling.",
+ "324e9ee2": {
+  "en": "B2B companies where one new client is worth real money and the owner or a small sales team does the selling.",
   "page": "/agents/marco/"
  },
  "e25d0296": {
   "en": "Questions about Marco",
   "page": "/agents/marco/"
  },
- "3e153548": {
-  "en": "When does Marco open?",
+ "c5c79b9a": {
+  "en": "When does Marco launch?",
   "page": "/agents/marco/"
  },
  "1c07454b": {
@@ -1175,8 +1171,8 @@
   "en": "Will Marco send from my main domain?",
   "page": "/agents/marco/"
  },
- "f2957a18": {
-  "en": "No. Outreach goes from separate sending domains set up for it, so your main domain’s reputation is not at risk.",
+ "652ed14c": {
+  "en": "No. Outreach is sent from separate sending domains set up for it, so your main domain’s reputation is not at risk.",
   "page": "/agents/marco/"
  },
  "260c388e": {
@@ -1191,8 +1187,8 @@
   "en": "I am Yaro Korets. Marco is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
   "page": "/agents/marco/"
  },
- "1dcc519f": {
-  "en": "Marco opens at 10 businesses.",
+ "df1bb65e": {
+  "en": "Marco launches at 10 businesses.",
   "page": "/agents/marco/"
  },
  "38799726": {
@@ -1219,8 +1215,8 @@
   "en": "A social media agent that plans, writes and <1>publishes.</1>",
   "page": "/agents/oscar/"
  },
- "02045eda": {
-  "en": "Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it. A hosted version opens when 10 businesses are on the list.",
+ "7cdc4b1e": {
+  "en": "Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it. A hosted version launches when 10 businesses are on the list.",
   "page": "/agents/oscar/"
  },
  "f6ad7f23": {
@@ -1231,8 +1227,8 @@
   "en": "Which channels do you run? (optional)",
   "page": "/agents/oscar/"
  },
- "8f674303": {
-  "en": "You are on the Oscar list. I will email you when it opens.",
+ "e6d90e1e": {
+  "en": "You are on the Oscar list. I will email you when it launches.",
   "page": "/agents/oscar/"
  },
  "f579759e": {
@@ -1251,8 +1247,8 @@
   "en": "Channels, topics and audiences: what, where, when and how often",
   "page": "/agents/oscar/"
  },
- "dd799ccc": {
-  "en": "Keeps a bank of your ideas and picks the timely one",
+ "edcc3f2e": {
+  "en": "Keeps a bank of your ideas and picks the most timely one",
   "page": "/agents/oscar/"
  },
  "53ee49b2": {
@@ -1271,8 +1267,8 @@
   "en": "Writes posts from your ideas and notes",
   "page": "/agents/oscar/"
  },
- "929ca73f": {
-  "en": "Briefs the video edit and checks the result",
+ "3f764a84": {
+  "en": "Writes the brief for the video edit and checks the result",
   "page": "/agents/oscar/"
  },
  "c22fec74": {
@@ -1323,12 +1319,12 @@
   "en": "2. Connect Oscar",
   "page": "/agents/oscar/"
  },
- "009f0b8f": {
-  "en": "You approve the plan and the limits. Oscar works inside them.",
+ "e4278d86": {
+  "en": "You approve the plan and the limits. Oscar works within them.",
   "page": "/agents/oscar/"
  },
- "6db13c71": {
-  "en": "I run my own channels through Oscar: YouTube, Instagram, TikTok and Facebook. The YouTube tools are the most complete today. Tell me in the form which channels you run, so I know which to open first.",
+ "3159cd39": {
+  "en": "I run my own channels through Oscar: YouTube, Instagram, TikTok and Facebook. The YouTube tools are the most complete today. Tell me in the form which channels you run, so I know which to support first.",
   "page": "/agents/oscar/"
  },
  "64e9bfb0": {
@@ -1343,8 +1339,8 @@
   "en": "Questions about Oscar",
   "page": "/agents/oscar/"
  },
- "dc84dde3": {
-  "en": "When does Oscar open?",
+ "531d53dc": {
+  "en": "When does Oscar launch?",
   "page": "/agents/oscar/"
  },
  "46128d27": {
@@ -1355,24 +1351,24 @@
   "en": "Which channels does Oscar publish to?",
   "page": "/agents/oscar/"
  },
- "1596d148": {
-  "en": "YouTube, Instagram, TikTok and Facebook. The waitlist answers tell me which channels to open first in the hosted version.",
+ "5fe93b75": {
+  "en": "YouTube, Instagram, TikTok and Facebook. The waitlist answers tell me which channels to support first in the hosted version.",
   "page": "/agents/oscar/"
  },
  "11c1d575": {
   "en": "Does Oscar make the videos?",
   "page": "/agents/oscar/"
  },
- "40d0557d": {
-  "en": "No. You film. Oscar plans, writes, briefs the edit, publishes and reads the results.",
+ "12b8ee7e": {
+  "en": "No. You film. Oscar plans, writes, prepares the edit brief, publishes and reads the results.",
   "page": "/agents/oscar/"
  },
  "19b47c8d": {
   "en": "I am Yaro Korets. Oscar is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
   "page": "/agents/oscar/"
  },
- "27297a0b": {
-  "en": "Oscar opens at 10 businesses.",
+ "d1c460d4": {
+  "en": "Oscar launches at 10 businesses.",
   "page": "/agents/oscar/"
  },
  "6a48a4ae": {
@@ -1411,8 +1407,8 @@
   "en": "Inquiry answered",
   "page": "/ai-for-event-rental-companies/"
  },
- "275aa2ee": {
-  "en": "Yelp, website, calls and texts get a first response in minutes.",
+ "99cddccc": {
+  "en": "Inquiries from Yelp, the website, calls and texts get a first response in minutes.",
   "page": "/ai-for-event-rental-companies/"
  },
  "8440b5f2": {
@@ -1555,8 +1551,8 @@
   "en": "What stays human?",
   "page": "/ai-for-event-rental-companies/"
  },
- "bae429a0": {
-  "en": "The crews who deliver, install and take down the equipment, and the owner decisions: pricing, commitments and anything hard to reverse.",
+ "d5db8be4": {
+  "en": "The crews who deliver, install and take down the equipment, and the owner’s decisions: pricing, commitments and anything hard to reverse.",
   "page": "/ai-for-event-rental-companies/"
  },
  "d277431f": {
@@ -1583,8 +1579,8 @@
   "en": "Bring last month's inquiries. We'll map where leads wait, where quotes stall, and what an AI front desk would change.",
   "page": "/ai-for-event-rental-companies/"
  },
- "ba3e20ba": {
-  "en": "Discuss your operation",
+ "0570ac1b": {
+  "en": "Discuss your operations",
   "page": "/ai-for-event-rental-companies/"
  },
  "6c240a10": {
@@ -1611,8 +1607,8 @@
   "en": "What I implement",
   "page": "/ai-implementation/"
  },
- "54575594": {
-  "en": "The same systems run my own companies before they run anyone else's. Each one connects to the tools you already have: CRM, phone, email, ads accounts and accounting.",
+ "3b437bc2": {
+  "en": "The same systems run my own companies before they run anyone else's. Each one connects to the tools you already have: CRM, phone, email, ad accounts and accounting.",
   "page": "/ai-implementation/"
  },
  "48d843bd": {
@@ -1779,12 +1775,12 @@
   "en": "Contractors and home services",
   "page": "/ai-implementation/"
  },
- "eb92704c": {
-  "en": "Inquiry intake, estimates follow-up, subcontractor coordination and inspection records.",
+ "d6a8bfdb": {
+  "en": "Inquiry intake, estimate follow-up, subcontractor coordination and inspection records.",
   "page": "/ai-implementation/"
  },
- "7d9259d1": {
-  "en": "Tax and accounting firms",
+ "1cae609d": {
+  "en": "Tax, CPA, and accounting firms",
   "page": "/ai-implementation/"
  },
  "7bba5188": {
@@ -1879,8 +1875,8 @@
   "en": "Start with one process.",
   "page": "/ai-implementation/"
  },
- "b849f746": {
-  "en": "Bring a workflow where money, data or deadlines are attached. We will look at its business impact, the tools you already use and a first step.",
+ "906b3f1e": {
+  "en": "Bring a workflow with money, data or deadlines attached. We will look at its business impact, the tools you already use and a first step.",
   "page": "/ai-implementation/"
  },
  "6cb31de6": {
@@ -2083,8 +2079,8 @@
   "en": "Yaro Korets (Yaroslav Korets) — Forward Deployed Engineer CV",
   "page": "/cv/"
  },
- "70a11408": {
-  "en": "CV of Yaro (Yaroslav) Korets, Forward Deployed Engineer and founder of Growth Control. Hands-on AI deployment for tax and accounting firms.",
+ "b7cdd9c7": {
+  "en": "CV of Yaro (Yaroslav) Korets, Forward Deployed Engineer and founder of Growth Control. Hands-on AI deployment for tax, CPA, and accounting firms.",
   "page": "/cv/"
  },
  "d81dca7e": {
@@ -2095,8 +2091,8 @@
   "en": "CV · YAROSLAV (YARO) KORETS · LOS ANGELES",
   "page": "/cv/"
  },
- "323a4a09": {
-  "en": "Forward Deployed Engineer. Founder of Growth Control and CTO & Co-Founder of Stretch Tent. I lead hands-on AI implementation for tax, CPA, and bookkeeping firms, drawing on twenty years as a founder and operator.",
+ "b1dcad5e": {
+  "en": "Forward Deployed Engineer. Founder of Growth Control and CTO & Co-Founder of Stretch Tent. I lead hands-on AI implementation for tax, CPA, and accounting firms, drawing on twenty years as a founder and operator.",
   "page": "/cv/"
  },
  "f159b475": {
@@ -2107,8 +2103,8 @@
   "en": "Deployment work in tax and accounting",
   "page": "/cv/"
  },
- "69b6b09d": {
-  "en": "I work with a Los Angeles tax firm on client workflows, including hands-on work with Canopy Smart Intake and Smart Delivery. I have also set up workflows in TaxDome.",
+ "c0299bb7": {
+  "en": "I work with a Los Angeles CPA firm on client workflows, including hands-on work with Canopy Smart Intake and Smart Delivery. I have also set up workflows in TaxDome.",
   "page": "/cv/"
  },
  "4fe4badc": {
@@ -2123,8 +2119,8 @@
   "en": "agency built and sold",
   "page": "/cv/"
  },
- "79c420b0": {
-  "en": "person IT holding run as COO",
+ "4309c37a": {
+  "en": "person IT holding company run as COO",
   "page": "/cv/"
  },
  "738e82b0": {
@@ -2187,20 +2183,20 @@
   "en": "Sep 2022 – Jan 2023",
   "page": "/cv/"
  },
- "83c2e92a": {
-  "en": "COO — Govitall (IT holding)",
+ "b4224023": {
+  "en": "COO — Govitall (IT holding company)",
   "page": "/cv/"
  },
- "bc0110fe": {
-  "en": "Chief Operating Officer of a 400+ person IT holding with multi-million ARR; owned company-wide operations across the portfolio.",
+ "8b314020": {
+  "en": "Chief Operating Officer of a 400+ person IT holding company with multimillion ARR; owned company-wide operations across the portfolio.",
   "page": "/cv/"
  },
  "a50f28e4": {
   "en": "VP, Real Estate Property Management",
   "page": "/cv/"
  },
- "4ea98de4": {
-  "en": "Ran the property-management company inside a real-estate developer holding: operations, budgets and capex decisions.",
+ "e105e3f4": {
+  "en": "Ran the property-management company inside a real estate development group: operations, budgets and capex decisions.",
   "page": "/cv/"
  },
  "b36c3c27": {
@@ -2215,8 +2211,8 @@
   "en": "Founder & CEO — Ebola Communications",
   "page": "/cv/"
  },
- "ee28567e": {
-  "en": "Built a viral marketing agency into one of the top 3 digital agencies in Ukraine and sold it to an advertising holding. Led the merged ~100-person company with full P&L.",
+ "deaaacec": {
+  "en": "Built a viral marketing agency into one of the top 3 digital agencies in Ukraine and sold it to an advertising group. Led the merged ~100-person company with full P&L responsibility.",
   "page": "/cv/"
  },
  "3bb94ca7": {
@@ -2271,16 +2267,16 @@
   "en": "SaaS → self-hosted",
   "page": "/cv/"
  },
- "6efab6b6": {
-  "en": "Frame.io, DocuSign, Calendly and CRM moved onto own infrastructure",
+ "4b66f155": {
+  "en": "Frame.io, DocuSign, Calendly and CRM moved onto my own infrastructure",
   "page": "/cv/"
  },
  "593583b7": {
   "en": "EDUCATION",
   "page": "/cv/"
  },
- "df2e6535": {
-  "en": "Two years of Computer Science at university, then a B.A. in Public Relations.",
+ "cf6e4f83": {
+  "en": "Two years of Computer Science, then a B.A. in Public Relations.",
   "page": "/cv/"
  },
  "17096266": {
@@ -2603,8 +2599,8 @@
   "en": "Yaro Korets (Yaroslav Korets) — Forward Deployed Engineer",
   "page": "/"
  },
- "34ba1154": {
-  "en": "Yaro (Yaroslav) Korets is a Forward Deployed Engineer in Los Angeles and founder of Growth Control. He builds and deploys AI workflows for tax, CPA, and bookkeeping firms.",
+ "b6f17ab7": {
+  "en": "Yaro (Yaroslav) Korets is a Forward Deployed Engineer in Los Angeles and founder of Growth Control. He builds and deploys AI workflows for tax, CPA, and accounting firms.",
   "page": "/"
  },
  "d8df7089": {
@@ -2659,8 +2655,8 @@
   "en": "Engineer",
   "page": "/"
  },
- "77fcf020": {
-  "en": "I build and deploy AI workflows for tax, CPA, and bookkeeping firms.",
+ "172b701d": {
+  "en": "I build and deploy AI workflows for tax, CPA, and accounting firms.",
   "page": "/"
  },
  "e8cc6a63": {
@@ -2955,8 +2951,8 @@
   "en": "An AI-run office",
   "page": "/"
  },
- "7282de20": {
-  "en": "261 inquiries and $41,250 booked since August 2026. Only the install crews are human.",
+ "9ec6c61a": {
+  "en": "261 inquiries and $41,250 in booked jobs since August 2026. Only the install crews are human.",
   "page": "/"
  },
  "fb1c4cd2": {
@@ -2983,8 +2979,8 @@
   "en": "One AI team, from first click to paid invoice",
   "page": "/"
  },
- "fe2b5bb7": {
-  "en": "Each agent has one job, from finding a customer to getting paid, and hands the work to the next. Built and tested on Stretch Tent first. Anything that commits money or a customer waits for owner approval.",
+ "8723c767": {
+  "en": "Each agent has one job, from finding a customer to getting paid, and hands the work to the next. Built and tested on Stretch Tent first. Anything that commits money or makes a promise to a customer waits for owner approval.",
   "page": "/"
  },
  "caac6398": {
@@ -3071,8 +3067,8 @@
   "en": "Behind the Tax Data",
   "page": "/"
  },
- "eb027655": {
-  "en": "U.S. tax deadlines, disaster postponements, rates and IRS regulation for tax and accounting firms and their AI assistants. AI watches the official sources every day; every line links back to the document it came from.",
+ "b7a5eebe": {
+  "en": "US tax deadlines, disaster postponements, rates and IRS regulations for tax, CPA, and accounting firms and their AI assistants. AI watches the official sources every day; every line links back to the document it came from.",
   "page": "/"
  },
  "9be70f66": {
@@ -3211,8 +3207,8 @@
   "en": "Education & journalism",
   "page": "/"
  },
- "eb383ce6": {
-  "en": "Completed two years of Computer Science at university, then switched to Public Relations and earned a bachelor’s degree. Worked as a journalist and political editor, then moved into marketing.",
+ "302df40a": {
+  "en": "Studied Computer Science for two years, then switched to Public Relations and earned a bachelor’s degree. Worked as a journalist and political editor, then moved into marketing.",
   "page": "/"
  },
  "60b8102b": {
@@ -3235,8 +3231,8 @@
   "en": "CHAPTER 02 / 06",
   "page": "/"
  },
- "94e9b37d": {
-  "en": "Founded a viral marketing agency and grew it into one of the top 3 digital agencies in Ukraine. Sold it to an advertising holding: first exit, then stayed on under contract.",
+ "6d504ffb": {
+  "en": "Founded a viral marketing agency and grew it into one of the top 3 digital agencies in Ukraine. Sold it to an advertising group, my first exit, and stayed on under contract.",
   "page": "/"
  },
  "9d31d86f": {
@@ -3279,8 +3275,8 @@
   "en": "Exploration & reinvention",
   "page": "/"
  },
- "ff82b9d0": {
-  "en": "Startups, consulting and C-level IT roles. Real estate development as VP at a construction holding. Events.",
+ "64dee6ae": {
+  "en": "Startups, consulting and C-level IT roles. Real estate development as VP at a construction group. Events.",
   "page": "/"
  },
  "2cae710b": {
@@ -3347,12 +3343,12 @@
   "en": "<1></1>2017–2027 · ONE LAST BURN",
   "page": "/"
  },
- "66c749c7": {
-  "en": "The first official Ukrainian camp at Burning Man. Founded in 2017 by eighty Ukrainians, most of them first-timers. A <1>kurin</1> was a Cossack encampment, a home you carried with you; our hexayurts stand around a shared square the same way.",
+ "1d9c21a3": {
+  "en": "The first official Ukrainian camp at Burning Man. Founded in 2017 by 80 Ukrainians, most of them first-timers. A <1>kurin</1> was a Cossack encampment, a home you carried with you; our hexayurts stand around a shared square the same way.",
   "page": "/"
  },
- "ec71fc98": {
-  "en": "2027 is the tenth year and the final burn for now: one last camp of 60 people around Blue Bull.",
+ "80aa0714": {
+  "en": "The tenth year, 2027, is the final burn for now: one last camp of 60 people around Blue Bull.",
   "page": "/"
  },
  "eda03af0": {
@@ -3427,8 +3423,8 @@
   "en": "Ukrainian Burners Inc.",
   "page": "/"
  },
- "a52027c9": {
-  "en": "The 501(c)(3) behind Kurenivka and Blue Bull. It grew out of the Ukrainian Burners Community, started in 2013, and stays when the camp pauses.",
+ "b076e56f": {
+  "en": "The 501(c)(3) behind Kurenivka and Blue Bull. It grew out of the Ukrainian Burners Community, started in 2013, and continues when the camp pauses.",
   "page": "/"
  },
  "13a7ad35": {
@@ -3583,8 +3579,8 @@
   "en": "Bring a process you want to improve. We'll cover the business impact, your existing tools and a first step.",
   "page": "/"
  },
- "f34b2b17": {
-  "en": "Discuss your operation<1/>",
+ "54aeae7e": {
+  "en": "Discuss your operations<1/>",
   "page": "/"
  },
  "ca6a53e5": {
@@ -3623,8 +3619,8 @@
   "en": "<1>Newsletter.</1> If you subscribe, your email address is stored to send updates, no more than quarterly. Every email has an unsubscribe link.",
   "page": "/privacy/"
  },
- "94eeb34c": {
-  "en": "<1>Agent waitlists.</1> If you join a waitlist on the agents pages, your email address and the optional answers you give in the form are stored, with the name of the agent. They are used to tell you when that agent opens and to ask about your setup. Each page shows only the number of sign-ups, never who signed up.",
+ "09b936b3": {
+  "en": "<1>Agent waitlists.</1> If you join a waitlist on the agents pages, your email address and the optional answers you give in the form are stored, with the name of the agent. They are used to tell you when that agent launches and to ask about your setup. Each page shows only the number of sign-ups, never who signed up.",
   "page": "/privacy/"
  },
  "131bf538": {
@@ -3687,8 +3683,8 @@
   "en": "I build businesses in California <1>with AI agents.</1>",
   "page": "/start/"
  },
- "c342f989": {
-  "en": "I am Yaro Korets. My agents run the advertising, outreach, inquiries and social media of my own companies. Here I show how it works and open the same agents to other businesses.",
+ "795e1745": {
+  "en": "I am Yaro Korets. My agents run the advertising, outreach, inquiries and social media of my own companies. Here I show how it works and offer the same agents to other businesses.",
   "page": "/start/"
  },
  "0f7a9ed0": {
@@ -3699,8 +3695,8 @@
   "en": "Pick the agents you want.",
   "page": "/start/"
  },
- "a70c6fe9": {
-  "en": "You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent opens when 10 businesses are on its list.",
+ "bfb4998a": {
+  "en": "You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent launches when 10 businesses are on its list.",
   "page": "/start/"
  },
  "7c793c94": {
@@ -3731,8 +3727,8 @@
   "en": "Free to join. No payment now. Planned price: about $49 a month per business, per agent. <1>Privacy</1>",
   "page": "/start/"
  },
- "b58cac52": {
-  "en": "You are on the list. I will email you when your agent opens.",
+ "04fcbcdf": {
+  "en": "You are on the list. I will email you when your agent launches.",
   "page": "/start/"
  },
  "2b7543fd": {
@@ -3747,8 +3743,8 @@
   "en": "Not ready for an agent? Follow the build.",
   "page": "/start/"
  },
- "58fb0afd": {
-  "en": "I email when an agent opens or a new case study is out. Rarely, and only with news.",
+ "a9b52d24": {
+  "en": "I email when an agent launches or a new case study is out. Rarely, and only with news.",
   "page": "/start/"
  },
  "d0973478": {
@@ -3763,8 +3759,8 @@
   "en": "Own a practice or a company, or invest?",
   "page": "/start/"
  },
- "f4592aa9": {
-  "en": "Tell me about your operation. I will say where agents fit and where they do not.",
+ "824fab77": {
+  "en": "Tell me about your operation. I will tell you where agents fit and where they do not.",
   "page": "/start/"
  },
  "e3ba4ef3": {
@@ -3987,8 +3983,8 @@
   "en": "Find the operating process worth rebuilding first.",
   "page": "/writing/ai-build-vs-buy-line/"
  },
- "80ad6801": {
-  "en": "Bring one workflow where money, data or deadlines are attached. We'll map its last mile and a first step.",
+ "65f5c453": {
+  "en": "Bring one workflow with money, data or deadlines attached. We'll map its last mile and a first step.",
   "page": "/writing/ai-build-vs-buy-line/"
  },
  "85c8ca99": {
@@ -4023,8 +4019,8 @@
   "en": "FIELD NOTE 8 OF 8 · BUILT. SHIPPED. RUNNING.",
   "page": "/writing/ai-operating-principle/"
  },
- "45ffd4de": {
-  "en": "Six production systems and one public pet project use the same pattern: AI does the persistence and volume, humans approve what matters, and everything is logged.",
+ "b9395ffb": {
+  "en": "Six production systems and one public side project use the same pattern: AI does the persistence and volume, humans approve what matters, and everything is logged.",
   "page": "/writing/ai-operating-principle/"
  },
  "6acfc6b9": {
@@ -4035,8 +4031,8 @@
   "en": "RECEIPT · Explicit rules · human approval gates · audit logs · source evidence",
   "page": "/writing/ai-operating-principle/"
  },
- "60d37e11": {
-  "en": "Give AI the work people fail because they get tired",
+ "39501da0": {
+  "en": "Give AI the work people fail at because they get tired",
   "page": "/writing/ai-operating-principle/"
  },
  "ebc696d3": {
@@ -4055,12 +4051,12 @@
   "en": "Start with one week of workflow evidence",
   "page": "/writing/ai-operating-principle/"
  },
- "8cf80965": {
-  "en": "Persistence and volume are good machine jobs. Monitoring accounts, checking documents, following up, reconciling records, and relocating source quotes are not always hard. They are easy to do inconsistently when the queue never ends.",
+ "016b377d": {
+  "en": "Persistence and volume are good machine jobs. Monitoring accounts, checking documents, following up, reconciling records, and tracking down source quotes are not always hard. They are easy to do inconsistently when the queue never ends.",
   "page": "/writing/ai-operating-principle/"
  },
- "563f841e": {
-  "en": "Marco monitors senders and replies. Hunter watches ad accounts. Oscar composes analytics tools. InspectPilot structures inspection records. Behind the Watt checks public documents.",
+ "296e7209": {
+  "en": "Marco monitors senders and replies. Hunter watches ad accounts. Oscar combines analytics tools. InspectPilot structures inspection records. Behind the Watt checks public documents.",
   "page": "/writing/ai-operating-principle/"
  },
  "84015623": {
@@ -4179,8 +4175,8 @@
   "en": "The model is rarely the bottleneck. The hard part is installing it inside a workflow where money, data, deadlines, and human judgment are attached.",
   "page": "/writing/ai-operational-last-mile/"
  },
- "0ab389b1": {
-  "en": "RECEIPT · 6 production systems · 1 public pet project · 8 field notes",
+ "eff0b5a7": {
+  "en": "RECEIPT · 6 production systems · 1 public side project · 8 field notes",
   "page": "/writing/ai-operational-last-mile/"
  },
  "34c5abef": {
@@ -4351,8 +4347,8 @@
   "en": "That is not a market total. It is the first set of facilities for which I can publish the receipts. A separate public inventory lists 143.3 GW of reported gas projects. I keep those numbers separate because announced, permitted, under construction, and operating are different states.",
   "page": "/writing/behind-the-watt-ai-with-receipts/"
  },
- "cd6b44bf": {
-  "en": "The database is a pet project, but the method is meant for any workflow where a claim has to survive contact with a source document.",
+ "2f6ee0c3": {
+  "en": "The database is a side project, but the method is meant for any workflow where a claim has to survive contact with a source document.",
   "page": "/writing/behind-the-watt-ai-with-receipts/"
  },
  "460a46a9": {
@@ -4363,8 +4359,8 @@
   "en": "The quote must be found in the source document.",
   "page": "/writing/behind-the-watt-ai-with-receipts/"
  },
- "1aea486f": {
-  "en": "The number must be relocated on the page where it appears.",
+ "fba71966": {
+  "en": "The number must be found again on the page where it appears.",
   "page": "/writing/behind-the-watt-ai-with-receipts/"
  },
  "0e409dbc": {
@@ -4387,8 +4383,8 @@
   "en": "The value is not an AI opinion. It is a relationship between dated source records. AI helped find and structure the claims, but the conclusion remains inspectable.",
   "page": "/writing/behind-the-watt-ai-with-receipts/"
  },
- "5c904ce3": {
-  "en": "This is where AI becomes useful for finance, legal, analytics, and construction teams. The system can read volume, but the deliverable should expose the exact evidence behind a decision.",
+ "3d749102": {
+  "en": "This is where AI becomes useful for finance, legal, analytics, and construction teams. The system can read at volume, but the deliverable should expose the exact evidence behind a decision.",
   "page": "/writing/behind-the-watt-ai-with-receipts/"
  },
  "be962a18": {
@@ -4451,8 +4447,8 @@
   "en": "Built. Shipped. Running. — 8 AI systems field notes · Yaro Korets",
   "page": "/writing/built-shipped-running/"
  },
- "0fe369e4": {
-  "en": "An eight-part series by Yaroslav Korets on moving AI from demos into production systems with approval gates, audit logs, and source evidence.",
+ "8fb055d2": {
+  "en": "An eight-part series by Yaro Korets on moving AI from demos into production systems with approval gates, audit logs, and source evidence.",
   "page": "/writing/built-shipped-running/"
  },
  "e71d2f4e": {
@@ -4467,8 +4463,8 @@
   "en": "The models are built. The last mile is not. This series breaks down the systems I have running in production, what they replace, where humans stay in control, and the receipts behind the claims.",
   "page": "/writing/built-shipped-running/"
  },
- "b362e9f6": {
-  "en": "SERIES RECEIPT · 6 production systems · 1 public pet project · 8 field notes",
+ "4e18b4d3": {
+  "en": "SERIES RECEIPT · 6 production systems · 1 public side project · 8 field notes",
   "page": "/writing/built-shipped-running/"
  },
  "d62ab011": {
@@ -4663,8 +4659,8 @@
   "en": "A written policy creates a boundary. The system can act inside it, escalate at its edge, and record which rule led to each proposal.",
   "page": "/writing/hunter-rules-before-autonomy/"
  },
- "c5634743": {
-  "en": "When Hunter identifies a meaningful change, it sends the proposal to Telegram for one-tap approval. A human stays on every action that affects money, claims, or strategy.",
+ "a3dc00dc": {
+  "en": "When Hunter identifies a meaningful change, it sends the proposal to Telegram for one-tap approval. A human signs off on every action that affects money, claims, or strategy.",
   "page": "/writing/hunter-rules-before-autonomy/"
  },
  "07fb4663": {
@@ -4763,8 +4759,8 @@
   "en": "FEATURED SERIES · 8 FIELD NOTES",
   "page": "/writing/"
  },
- "1fdc11fd": {
-  "en": "Six production systems, one public pet project, and one operating principle: AI handles persistence and volume, humans approve what matters, and every action stays auditable.",
+ "7b3918eb": {
+  "en": "Six production systems, one public side project, and one operating principle: AI handles persistence and volume, humans approve what matters, and every action stays auditable.",
   "page": "/writing/"
  },
  "c08194de": {
@@ -4787,8 +4783,8 @@
   "en": "The layer I built above Claude Code and Codex: project passports, a queue decided in code, and an independent tester before work counts as done.",
   "page": "/writing/"
  },
- "cbf99a26": {
-  "en": "RECEIPT · 12 projects · numbered decisions · 3 packages per repository · independent tester on production",
+ "c0574226": {
+  "en": "RECEIPT · 12 projects · numbered decisions · 3 packages per repository · independent tester in production",
   "page": "/writing/"
  },
  "7fbcfaac": {
@@ -5127,8 +5123,8 @@
   "en": "Data-heavy teams know this problem. They export data, combine spreadsheets, copy numbers into a report, and explain the exceptions in a separate memo. The dashboard did not remove the analysis. It only moved it downstream.",
   "page": "/writing/oscar-dashboard-wrong-interface/"
  },
- "bc401a4c": {
-  "en": "An agent can compose tools at the moment of the question. But that only works if the underlying tools and permissions are well defined.",
+ "16a6f2f4": {
+  "en": "An agent can combine tools at the moment of the question. But that only works if the underlying tools and permissions are well defined.",
   "page": "/writing/oscar-dashboard-wrong-interface/"
  },
  "49fe58d5": {
@@ -5255,8 +5251,8 @@
   "en": "What still comes to me",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "79e73a64": {
-  "en": "What broke on the way",
+ "d07cc1c3": {
+  "en": "What broke along the way",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
  "ae72942e": {
@@ -5351,8 +5347,8 @@
   "en": "The point is simple. I should not have to re-explain my own projects to my own agents.",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "90aacf50": {
-  "en": "A package has a result, an executor, a rule for “done” and, for code, a place where it must be released. It is closed only when the change is merged, released and checked on production.",
+ "00748dcd": {
+  "en": "A package has a result, an executor, a rule for “done” and, for code, a place where it must be released. It is closed only when the change is merged, released and checked in production.",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
  "230e0f8d": {
@@ -5395,8 +5391,8 @@
   "en": "Tester",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "73f3206f": {
-  "en": "a different agent, on production",
+ "b55ea1ae": {
+  "en": "a different agent, in production",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
  "e9b450d1": {
@@ -5407,8 +5403,8 @@
   "en": "with evidence",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "3073edca": {
-  "en": "I approve a brief only when it holds a real choice. The rest starts by itself.",
+ "c898d85f": {
+  "en": "I approve a brief only when it involves a real choice. The rest starts by itself.",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
  "d2bd90b6": {
@@ -5443,8 +5439,8 @@
   "en": "I looked and agreed",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "aa948e03": {
-  "en": "Whether a package may start is decided by code, never by an agent’s judgement at run time. The rule is about lanes. A lane is what the package changes: a repository, or a project and its track when there is no code.",
+ "502adc8c": {
+  "en": "Whether a package may start is decided by code, never by an agent’s judgment at run time. The rule is about lanes. A lane is what the package changes: a repository, or a project and its track when there is no code.",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
  "823a1aff": {
@@ -5539,8 +5535,8 @@
   "en": "One package then stalled for two days across twelve runs, because no agent could read the state of production. The fix was a narrow read-only diagnostics path, not more of my time.",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "d65cf3d6": {
-  "en": "Every pull request edited the same version line, so any request that waited fell into conflict for no real reason. The version is now assigned at merge.",
+ "a6b83aa2": {
+  "en": "Every pull request edited the same version line, so any request that waited hit a merge conflict for no real reason. The version is now assigned at merge.",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
  "4140d23c": {
@@ -5567,8 +5563,8 @@
   "en": "What is Work Control?",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "73f3e049": {
-  "en": "Work Control is a control layer above AI coding agents. It keeps one registry of all agent work across projects, a versioned passport of decisions for each project, and a queue that takes each work package from a brief to a result checked on production.",
+ "16307bf8": {
+  "en": "Work Control is a control layer above AI coding agents. It keeps one registry of all agent work across projects, a versioned passport of decisions for each project, and a queue that takes each work package from a brief to a result checked in production.",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
  "3a9939b5": {
