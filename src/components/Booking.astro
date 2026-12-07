@@ -11,8 +11,7 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state;
     const typesData = [
-      { title: 'Business meeting', desc: 'Map one process, its business impact and a first step.', len: '30 · 60 min' },
-      { title: 'Feedback loop', desc: 'A quick check-in for existing clients and partners.', len: '15 min' }
+      { title: 'Intro call', desc: 'A short first conversation about AI agents, AI implementation or a partnership.', len: '15 min' }
     ];
     const types = typesData.map((t, i) => ({
       title: t.title, desc: t.desc, len: t.len,
@@ -101,12 +100,14 @@ const v = c.renderVals();
         </Fragment>))}
       </div>
 
-      <div class="bk-lengths" data-lengths role="radiogroup" aria-label="Business meeting length" style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: -12px">
+      {CAL_TYPES[0].lengths.length > 1 && (
+      <div class="bk-lengths" data-lengths role="radiogroup" aria-label="Meeting length" style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: -12px">
         <span style="font-size: 13px; color: #8B84A8; margin-right: 4px">Length</span>
         {CAL_TYPES[0].lengths.map((l, i) => (
           <button class="bk-len" type="button" role="radio" aria-checked={i === CAL_TYPES[0].initial ? 'true' : 'false'} data-link={l.link}>{l.min} min</button>
         ))}
       </div>
+      )}
 
       <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #C9C3DE">
         <li style="display: flex; gap: 12px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3"></path></svg>Video call, link in the calendar invite</li>
