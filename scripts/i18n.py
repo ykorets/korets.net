@@ -17,11 +17,12 @@ import hashlib, html, json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 I18N = ROOT / 'src' / 'i18n'
-LANGS = {'uk': {'html': 'uk', 'og': 'uk_UA'}, 'ru': {'html': 'ru', 'og': 'ru_RU'}}
+LANGS = {'uk': {'html': 'uk', 'og': 'uk_UA', 'locale': 'uk-UA', 'thousand': 'тис.'},
+         'ru': {'html': 'ru', 'og': 'ru_RU', 'locale': 'ru-RU', 'thousand': 'тыс.'}}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 RAW = {'script', 'style'}
 SKIP = {'script', 'style', 'svg', 'code', 'pre', 'noscript'}
-ATTRS = ('alt', 'title', 'aria-label', 'placeholder')
+ATTRS = ('alt', 'title', 'aria-label', 'placeholder', 'data-close-label')
 META = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'}
 # Pages that are not translated: feeds and legacy static sections keep their English URLs.
 NOT_PAGES = re.compile(r'^/(_astro|img|fonts|hunter-demo|cpa|andy|blackink|blackincdashboard|growthcontroldemo|sanctuary|subpilot|tax-operations|revenue-recovery|ai)(/|$)|\.[a-z0-9]+$')
@@ -235,6 +236,7 @@ def localize(source, lang, catalog, url, pages, missing):
         else:
             set_attr(el, kind.split(':')[1], t)
     site = 'https://korets.net'
+    numbers(tree.root, lang)
     for el in walk(tree.root):
         a = dict(el.attrs)
         if el.tag == 'html':
@@ -258,6 +260,23 @@ def localize(source, lang, catalog, url, pages, missing):
             elif a['data-lang'] != lang and cls is not None:
                 el.start = el.start.replace(' aria-current="true"', '')
     return render(tree.root)
+
+
+def numbers(node, lang):
+    """Figures that stand alone in the markup ($41,250, $41K) get the local number format:
+    a no-break space between thousands, and the local word for K. Inline scripts that format
+    numbers are switched to the page's locale."""
+    for c in node.children:
+        if c.text is not None:
+            t = re.sub(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,])', lambda m: m.group().replace(',', '\u00a0'), c.text)
+            c.text = re.sub(r'(\$\d+)K\b', lambda m: m.group(1) + '\u00a0' + LANGS[lang]['thousand'], t)
+        elif c.tag == 'script':
+            if dict(c.attrs).get('type') != 'application/ld+json':
+                for d in c.children:
+                    if d.text:
+                        d.text = d.text.replace("toLocaleString('en-US')", f"toLocaleString('{LANGS[lang]['locale']}')")
+        elif c.tag not in SKIP and c.tag != '#raw':
+            numbers(c, lang)
 
 
 def markers(text):

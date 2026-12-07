@@ -28,7 +28,7 @@ const links = [
       <a class="sh-cta" href="/#book">Book a Call</a>
     </nav>
     <div class="sh-lang" translate="no">{langs.map((l) => <a href={l.href} data-lang={l.code} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.code === 'en' ? 'true' : undefined}>{l.label}</a>)}</div>
-    <button class="sh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sh-menu" data-burger>
+    <button class="sh-burger" type="button" aria-label="Open menu" data-close-label="Close menu" aria-expanded="false" aria-controls="sh-menu" data-burger>
       <span></span><span></span>
     </button>
   </div>
@@ -51,9 +51,11 @@ const links = [
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
   const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+  const openLabel = burger.getAttribute('aria-label') || 'Open menu';
+  const closeLabel = burger.dataset.closeLabel || 'Close menu';
   const setOpen = (open: boolean) => {
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.setAttribute('aria-label', open ? closeLabel : openLabel);
     header.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
     if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-shown')); }
@@ -78,7 +80,7 @@ const links = [
 .sh-lang a:hover{color:#fff}
 .sh-lang a[aria-current]{color:#fff;background:rgba(167,139,250,.18)}
 .sh-nav{display:flex;align-items:center;gap:28px;font-size:14px}
-.sh-nav a{color:#A9A3C2;text-decoration:none;transition:color .2s ease}
+.sh-nav a{color:#A9A3C2;text-decoration:none;white-space:nowrap;transition:color .2s ease}
 .sh-nav a:hover,.sh-nav a[aria-current=page]{color:#fff}
 .sh-nav .sh-cta{color:#fff;background:var(--accent);padding:12px 18px;border-radius:999px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;transition:transform .25s ease,box-shadow .25s ease}
 .sh-nav .sh-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 55%,transparent)}
@@ -96,6 +98,7 @@ const links = [
 .sh-menu-cta{margin-top:auto;min-height:54px;border-radius:999px;background:var(--accent);color:#fff;font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .sh-social{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px}
 .sh-social a{color:#A9A3C2;text-decoration:none}
+@media (max-width:1239px){.sh-nav{gap:18px}.sh-nav .sh-cta{padding:12px 14px}}
 @media (max-width:1023px){.sh-nav{display:none}.sh-burger{display:flex}.sh-inner{padding:14px 20px}.sh-lang{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.sh *,.sh-menu{transition:none!important}}
 </style>
