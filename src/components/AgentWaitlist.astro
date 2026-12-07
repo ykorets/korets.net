@@ -67,7 +67,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
       var bar = box.querySelector('[data-wl-bar]');
       bar.setAttribute('aria-valuenow', String(Math.min(n, goal)));
       bar.firstElementChild.style.width = Math.min(100, Math.round((n / goal) * 100)) + '%';
-      box.querySelector('[data-wl-cap]').textContent = n === 0 ? 'businesses on the list. Be the first.' : n >= goal ? 'businesses on the list. Goal reached.' : (n === 1 ? 'business' : 'businesses') + ' on the list';
+      box.querySelector('[data-wl-cap]').textContent = n === 0 ? 'businesses on the list. Be the first.' : n >= goal ? 'businesses on the list. Goal reached.' : (n === 1 ? 'business on the list' : 'businesses on the list');
     }
     fetch(endpoint + '/count').then(function (r) { return r.json(); }).then(function (d) { show(d.counts && d.counts[agent]); }).catch(function () {});
     var range = form.querySelector('.wl-range'), budgetText = '';

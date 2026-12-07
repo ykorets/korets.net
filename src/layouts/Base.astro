@@ -23,6 +23,10 @@ const img = new URL(image, Astro.site).href;
   <meta name="description" content={description}>
   <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'}>
   <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="en" href={canonical}>
+  <link rel="alternate" hreflang="uk" href={new URL('/uk' + new URL(canonical).pathname, Astro.site).href}>
+  <link rel="alternate" hreflang="ru" href={new URL('/ru' + new URL(canonical).pathname, Astro.site).href}>
+  <link rel="alternate" hreflang="x-default" href={canonical}>
   <link rel="alternate" type="application/rss+xml" title="Yaro Korets — Writing" href="/writing/feed.xml">
   <meta name="theme-color" content="#0B0A12">
   <meta property="og:type" content={type}>

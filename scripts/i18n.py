@@ -1,0 +1,336 @@
+"""Ukrainian and Russian editions of the Astro pages.
+
+English is the source. After Astro builds the English pages, this module makes a copy of
+every page under /uk/ and /ru/ and replaces each piece of text with its translation from
+src/i18n/<lang>/*.tsv (`id<TAB>translation`). The id is a short hash of the English text,
+listed in src/i18n/strings.json; inline tags inside a piece of text are written as numbered
+markers (<1>link</1>), so translators never touch attributes.
+
+    python3 scripts/i18n.py extract   # list every English string -> src/i18n/strings.json
+    python3 scripts/i18n.py check     # fail if a string has no translation
+
+build_site.py calls build() on the Astro output.
+"""
+from html.parser import HTMLParser
+from pathlib import Path
+import hashlib, html, json, re, sys
+
+ROOT = Path(__file__).resolve().parents[1]
+I18N = ROOT / 'src' / 'i18n'
+LANGS = {'uk': {'html': 'uk', 'og': 'uk_UA'}, 'ru': {'html': 'ru', 'og': 'ru_RU'}}
+VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+RAW = {'script', 'style'}
+SKIP = {'script', 'style', 'svg', 'code', 'pre', 'noscript'}
+ATTRS = ('alt', 'title', 'aria-label', 'placeholder')
+META = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'}
+# Pages that are not translated: feeds and legacy static sections keep their English URLs.
+NOT_PAGES = re.compile(r'^/(_astro|img|fonts|hunter-demo|cpa|andy|blackink|blackincdashboard|growthcontroldemo|sanctuary|subpilot|tax-operations|revenue-recovery|ai)(/|$)|\.[a-z0-9]+$')
+
+
+class Node:
+    __slots__ = ('tag', 'start', 'attrs', 'children', 'end', 'text')
+
+    def __init__(self, tag=None, start='', attrs=None, text=None):
+        self.tag, self.start, self.attrs, self.children, self.end, self.text = tag, start, attrs or [], [], '', text
+
+
+class Tree(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.root = Node('#root')
+        self.stack = [self.root]
+        self.feed(source)
+        self.close()
+
+    def add(self, node):
+        self.stack[-1].children.append(node)
+
+    def handle_starttag(self, tag, attrs):
+        node = Node(tag, self.get_starttag_text(), attrs)
+        self.add(node)
+        if tag not in VOID:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.add(Node(tag, self.get_starttag_text(), attrs))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                self.stack[i].end = f'</{tag}>'
+                del self.stack[i:]
+                return
+
+    def handle_data(self, data): self.add(Node(text=data))
+    def handle_entityref(self, name): self.add(Node(text=f'&{name};'))
+    def handle_charref(self, name): self.add(Node(text=f'&#{name};'))
+    def handle_comment(self, data): self.add(Node('#raw', f'<!--{data}-->'))
+    def handle_decl(self, decl): self.add(Node('#raw', f'<!{decl}>'))
+
+
+def render(node):
+    if node.text is not None:
+        return node.text
+    return node.start + ''.join(render(c) for c in node.children) + node.end
+
+
+def has_text(node):
+    return any(c.text is not None and c.text.strip() for c in node.children)
+
+
+def norm(s):
+    return re.sub(r'\s+', ' ', html.unescape(s)).strip()
+
+
+def flatten(node, slots):
+    """Text of a unit with child elements replaced by numbered markers."""
+    out = []
+    for c in node.children:
+        if c.text is not None:
+            out.append(html.unescape(c.text))
+        elif c.tag == '#raw':
+            continue
+        elif c.tag in SKIP or (c.tag in VOID and c.tag != 'br'):
+            slots.append(c)
+            out.append(f'<{len(slots)}/>')
+        elif c.tag == 'br':
+            slots.append(c)
+            out.append(f'<{len(slots)}/>')
+        else:
+            slots.append(c)
+            n = len(slots)
+            out.append(f'<{n}>{flatten(c, slots)}</{n}>')
+    return ''.join(out)
+
+
+def sid(key):
+    return hashlib.sha1(key.encode()).hexdigest()[:8]
+
+
+SCRIPT_STRINGS = json.loads((I18N / 'script-strings.json').read_text())
+
+
+def worth(key):
+    return bool(re.search(r'[A-Za-z]{2}', re.sub(r'<[^>]+>', '', key)))
+
+
+def units(node, found):
+    """Elements that carry text directly; each is translated as one piece."""
+    for c in node.children:
+        if c.text is not None or c.tag in SKIP or c.tag == '#raw':
+            continue
+        if dict(c.attrs).get('translate') == 'no':
+            continue
+        if has_text(c):
+            found.append(c)
+        else:
+            units(c, found)
+    return found
+
+
+def key_of(node, strip=True):
+    slots = []
+    text = re.sub(r'\s+', ' ', flatten(node, slots))
+    return (text.strip() if strip else text), slots
+
+
+def fill(text, slots):
+    """Rebuild children from a translated string with markers."""
+    out, pos = [], 0
+    for m in re.finditer(r'<(\d+)/>|<(\d+)>(.*?)</\2>', text, re.S):
+        if m.start() > pos:
+            out.append(Node(text=html.escape(text[pos:m.start()], quote=False)))
+        if m.group(1):
+            out.append(slots[int(m.group(1)) - 1])
+        else:
+            el = slots[int(m.group(2)) - 1]
+            el.children = fill(m.group(3), slots)
+            out.append(el)
+        pos = m.end()
+    if pos < len(text):
+        out.append(Node(text=html.escape(text[pos:], quote=False)))
+    return out
+
+
+def walk(node):
+    yield node
+    for c in node.children:
+        if c.text is None:
+            yield from walk(c)
+
+
+def set_attr(node, name, value):
+    pat = re.compile(r'(\s' + re.escape(name) + r'=)("[^"]*"|\'[^\']*\')', re.I)
+    assert pat.search(node.start), (name, node.start[:120])
+    node.start = pat.sub(lambda m: m.group(1) + '"' + html.escape(value, quote=True) + '"', node.start, count=1)
+    node.attrs = [(k, value if k == name else v) for k, v in node.attrs]
+
+
+def strings_of(tree):
+    """Every translatable string of a page: (kind, key, apply)."""
+    out = []
+    for el in walk(tree.root):
+        a = dict(el.attrs)
+        if el.tag == 'title' and el.children:
+            out.append(('text', norm(render(el)[len(el.start):-len(el.end)]), el))
+            continue
+        if el.tag == 'meta' and (a.get('name') in META or a.get('property') in META) and a.get('content'):
+            out.append(('attr:content', norm(a['content']), el))
+        for name in ATTRS:
+            if a.get(name) and el.tag not in SKIP:
+                out.append((f'attr:{name}', norm(a[name]), el))
+        if el.tag == 'script' and a.get('type') != 'application/ld+json' and el.children:
+            body = ''.join(c.text or '' for c in el.children)
+            for lit in SCRIPT_STRINGS:
+                if f"'{lit}'" in body:
+                    out.append(('script', lit, el))
+    head_done = {id(el) for _, _, el in out if el.tag == 'title'}
+    for el in units(tree.root, []):
+        if id(el) in head_done or el.tag == 'title':
+            continue
+        key, _ = key_of(el)
+        out.append(('unit', key, el))
+    return [(k, s, el) for k, s, el in out if s and worth(s)]
+
+
+def page_paths(out_dir):
+    return sorted(p for p in out_dir.rglob('*.html') if not NOT_PAGES.search('/' + p.relative_to(out_dir).parent.as_posix() + '/'))
+
+
+def url_of(out_dir, page):
+    rel = page.relative_to(out_dir).as_posix()
+    return '/' + rel[:-len('index.html')] if rel.endswith('index.html') else '/' + rel
+
+
+def extract(out_dir):
+    seen = {}
+    for page in page_paths(out_dir):
+        for kind, key, _ in strings_of(Tree(page.read_text())):
+            seen.setdefault(key, url_of(out_dir, page))
+    return seen
+
+
+def localize(source, lang, catalog, url, pages, missing):
+    tree = Tree(source)
+    for kind, key, el in strings_of(tree):
+        t = catalog.get(sid(key))
+        if t is None:
+            missing.add(key)
+            continue
+        if kind == 'unit':
+            raw, slots = key_of(el, strip=False)
+            lead, tail = re.match(r'\s*', raw).group(), re.search(r'\s*$', raw).group()
+            el.children = fill(t, slots)
+            if lead:
+                el.children.insert(0, Node(text=' '))
+            if tail:
+                el.children.append(Node(text=' '))
+        elif kind == 'script':
+            assert "'" not in t and '\\' not in t, t
+            for c in el.children:
+                if c.text:
+                    c.text = c.text.replace(f"'{key}'", f"'{t}'")
+        elif kind == 'text':
+            el.children = [Node(text=html.escape(t, quote=False))]
+        else:
+            set_attr(el, kind.split(':')[1], t)
+    site = 'https://korets.net'
+    for el in walk(tree.root):
+        a = dict(el.attrs)
+        if el.tag == 'html':
+            set_attr(el, 'lang', LANGS[lang]['html'])
+        elif el.tag == 'a' and 'data-lang' not in a and a.get('href', '').startswith('/'):
+            path = re.split(r'[?#]', a['href'])[0]
+            if (path if path.endswith('/') else path + '/') in pages:
+                set_attr(el, 'href', f'/{lang}' + a['href'])
+        elif el.tag == 'form' and a.get('action', '').startswith('/') and a['action'] in pages:
+            set_attr(el, 'action', f'/{lang}' + a['action'])
+        elif el.tag == 'link' and a.get('rel') == 'canonical':
+            set_attr(el, 'href', site + f'/{lang}' + url)
+        elif el.tag == 'meta' and a.get('property') == 'og:url':
+            set_attr(el, 'content', site + f'/{lang}' + url)
+        elif el.tag == 'meta' and a.get('property') == 'og:locale':
+            set_attr(el, 'content', LANGS[lang]['og'])
+        elif el.tag == 'a' and 'data-lang' in a:
+            cls = a.get('aria-current')
+            if a['data-lang'] == lang and cls is None:
+                el.start = el.start[:-1] + ' aria-current="true">'
+            elif a['data-lang'] != lang and cls is not None:
+                el.start = el.start.replace(' aria-current="true"', '')
+    return render(tree.root)
+
+
+def markers(text):
+    return sorted(re.findall(r'</?\d+/?>', text))
+
+
+def load(lang, source=None):
+    """Catalog of one language: src/i18n/<lang>/*.tsv, one `id<TAB>translation` per line."""
+    # keep.txt: strings that are the same in every language (names of products and tools).
+    cat = {sid(k): k for k in (I18N / 'keep.txt').read_text().splitlines() if k.strip()}
+    for f in sorted((I18N / lang).glob('*.tsv')):
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            if not line.strip():
+                continue
+            key, sep, text = line.partition('\t')
+            assert sep and re.fullmatch(r'[0-9a-f]{8}', key) and text.strip(), f'{f.name}:{n}: bad line'
+            assert key not in cat, f'{f.name}:{n}: duplicate id {key}'
+            if source and key in source:
+                assert markers(text) == markers(source[key]), f'{f.name}:{n}: markers differ from the English text'
+            cat[key] = text.strip()
+    return cat
+
+
+def build(out_dir, strict=True):
+    pages = page_paths(out_dir)
+    urls = {url_of(out_dir, p) for p in pages if p.name == 'index.html'}
+    source = {sid(k): k for k in extract(out_dir)}
+    made = []
+    for lang in LANGS:
+        catalog, missing = load(lang, source), set()
+        for page in pages:
+            url = url_of(out_dir, page)
+            text = localize(page.read_text(), lang, catalog, url, urls, missing)
+            dst = out_dir / lang / page.relative_to(out_dir)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(text)
+            made.append(dst.relative_to(out_dir).as_posix())
+        if missing:
+            print(f'{lang}: {len(missing)} strings without translation, e.g.:')
+            for k in sorted(missing)[:15]:
+                print('   ', k[:140])
+            assert not strict, f'{lang}: untranslated strings'
+    return made
+
+
+def sitemap(out_dir, made):
+    """Add the translated URLs to the sitemap, next to their English originals."""
+    f = out_dir / 'sitemap.xml'
+    have = {'/' + m[:-len('index.html')] for m in made if m.endswith('index.html')}
+    lines = []
+    for line in f.read_text().splitlines():
+        lines.append(line)
+        m = re.search(r'<loc>https://korets\.net(/[^<]*)</loc>', line)
+        if m:
+            for lang in LANGS:
+                if f'/{lang}{m.group(1)}' in have:
+                    lines.append(line.replace(f'<loc>https://korets.net{m.group(1)}</loc>', f'<loc>https://korets.net/{lang}{m.group(1)}</loc>'))
+    f.write_text('\n'.join(lines) + '\n')
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else 'extract'
+    out_dir = ROOT / '.astro-dist'
+    if cmd == 'extract':
+        found = extract(out_dir)
+        (I18N / 'strings.json').write_text(json.dumps({sid(k): {'en': k, 'page': u} for k, u in found.items()}, ensure_ascii=False, indent=1) + '\n')
+        print(len(found), 'strings,', sum(len(re.sub(r'<[^>]+>', '', k).split()) for k in found), 'words')
+    elif cmd == 'check':
+        want = {sid(k) for k in extract(out_dir)}
+        bad = False
+        for lang in LANGS:
+            have = load(lang)
+            gone = want - set(have)
+            print(lang, 'missing', len(gone), 'unused', len(set(have) - want))
+            bad |= bool(gone)
+        sys.exit(1 if bad else 0)

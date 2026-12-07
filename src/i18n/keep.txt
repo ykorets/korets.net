@@ -1,0 +1,58 @@
+Yaro Korets
+Astro
+TypeScript
+JavaScript
+Node
+Python · FastAPI · Celery
+GitHub + Actions
+Gitea
+code-server
+Cloudflare Workers
+Cloudflare Pages
+D1 · KV · R2 · Hyperdrive
+Secrets Store
+Google Cloud
+Vultr
+Coolify
+Docker
+Traefik
+PostgreSQL
+Redis
+Twenty CRM
+Cal.com
+Documenso
+FreeFrame
+Claude
+Claude Code
+Codex
+OpenAI
+Gemini
+Grok
+Groq
+Perplexity
+Browserbase
+Wispr Flow
+ElevenLabs
+Higgsfield
+Kling
+Telnyx
+Vapi
+Quo
+Microsoft Ads
+Meta
+YouTube API
+GA4
+Search Console
+Apify
+Blender
+Anime.js
+GSAP · ScrollTrigger
+Lenis
+View Transitions
+Google Workspace
+Figma
+Stripe
+PayPal
+Mercury
+InspectPilot
+DirectorMode.AI

@@ -2,6 +2,13 @@
 import { SOCIAL } from '../data/site';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
+// Language switcher. English is the source; scripts/i18n.py builds /uk/ and /ru/ and marks the current one.
+const here = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.') ? Astro.url.pathname : Astro.url.pathname + '/';
+const langs = [
+  { code: 'en', label: 'EN', name: 'English', href: here },
+  { code: 'uk', label: 'UA', name: 'Українська', href: '/uk' + here },
+  { code: 'ru', label: 'RU', name: 'Русский', href: '/ru' + here },
+];
 const links = [
   { label: 'Work with me', href: '/ai-implementation/' },
   { label: 'AI Agents', href: '/agents/' },
@@ -20,6 +27,7 @@ const links = [
       {links.map((l) => <a href={l.href} aria-current={current === l.label ? 'page' : undefined}>{l.label}</a>)}
       <a class="sh-cta" href="/#book">Book a Call</a>
     </nav>
+    <div class="sh-lang" translate="no">{langs.map((l) => <a href={l.href} data-lang={l.code} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.code === 'en' ? 'true' : undefined}>{l.label}</a>)}</div>
     <button class="sh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sh-menu" data-burger>
       <span></span><span></span>
     </button>
@@ -65,6 +73,10 @@ const links = [
 .sh-inner{max-width:1280px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sh-logo{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#F4F2FF;text-decoration:none}
 .sh-logo span{color:#A78BFA}
+.sh-lang{display:flex;align-items:center;gap:2px;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;letter-spacing:.06em}
+.sh-lang a{color:#8B84A8;text-decoration:none;padding:6px 7px;border-radius:8px;transition:color .2s ease,background .2s ease}
+.sh-lang a:hover{color:#fff}
+.sh-lang a[aria-current]{color:#fff;background:rgba(167,139,250,.18)}
 .sh-nav{display:flex;align-items:center;gap:28px;font-size:14px}
 .sh-nav a{color:#A9A3C2;text-decoration:none;transition:color .2s ease}
 .sh-nav a:hover,.sh-nav a[aria-current=page]{color:#fff}
@@ -84,6 +96,6 @@ const links = [
 .sh-menu-cta{margin-top:auto;min-height:54px;border-radius:999px;background:var(--accent);color:#fff;font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .sh-social{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px}
 .sh-social a{color:#A9A3C2;text-decoration:none}
-@media (max-width:1023px){.sh-nav{display:none}.sh-burger{display:flex}.sh-inner{padding:14px 20px}}
+@media (max-width:1023px){.sh-nav{display:none}.sh-burger{display:flex}.sh-inner{padding:14px 20px}.sh-lang{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.sh *,.sh-menu{transition:none!important}}
 </style>
