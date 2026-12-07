@@ -12,7 +12,7 @@ The dedicated Cloudflare credential is configured in encrypted GitHub environmen
 
 ## Verify and recover
 
-`npm run verify:live` compares the published commit and homepage, CPA, Andy, Black Inc dashboard, Black Ink, Growth Control demo, Sanctuary, AI, CV, robots and sitemap against the local build. It ignores only Cloudflare's known email encoding and injected analytics in HTML. It performs GET requests only.
+`npm run verify:live` compares the published commit and homepage, CPA, Andy, Black Inc dashboard, Black Ink, Growth Control demo, Sanctuary, AI, CV, robots and sitemap against the local build. It ignores only Cloudflare's known email encoding and injected analytics in HTML. It performs GET requests only. The `/cpa/` investor model is behind Cloudflare Access (application "CPA investor model", sign-in by one-time code sent to an invited email address, `noindex` header); for those paths the check requires the Access sign-in redirect instead of the file content. To invite a reader, add the address to that application's policy.
 
 For rollback, revert the incorrect source commit and push `main`; the same workflow redeploys and verifies it. The pre-pipeline production deployment is `515ffb41-635a-42bf-89f2-b2e474ebe482`. Direct local deployment is outside the normal publishing process.
 
