@@ -167,8 +167,8 @@
   "en": "Stay connected",
   "page": "/404.html"
  },
- "541875b8": {
-  "en": "Updates no more than quarterly on systems, growth and projects.",
+ "1ba08846": {
+  "en": "Updates on systems, growth and projects, no more than once a quarter.",
   "page": "/404.html"
  },
  "c94d3175": {
@@ -367,8 +367,8 @@
   "en": "You see every conversation in one place",
   "page": "/agents/figaro/"
  },
- "4dff2205": {
-  "en": "Promises to a customer stay with you",
+ "14702d9b": {
+  "en": "Only you make promises to a customer",
   "page": "/agents/figaro/"
  },
  "31355a28": {
@@ -435,8 +435,8 @@
   "en": "3. Set the rules",
   "page": "/agents/figaro/"
  },
- "cc866132": {
-  "en": "You approve the plan and the limits. Figaro works inside them.",
+ "0c97cdc6": {
+  "en": "You approve the plan and the limits. Figaro works within them.",
   "page": "/agents/figaro/"
  },
  "ff85df60": {
@@ -463,8 +463,8 @@
   "en": "Running in my companies",
   "page": "/agents/figaro/"
  },
- "ca4ef183": {
-  "en": "Figaro is in early access. Today it works on Stretch Tent’s inquiries: Yelp, website forms, calls and texts, a voice agent and the CRM, in English. Tell me in the form where your inquiries come from.",
+ "32f27ef4": {
+  "en": "Figaro is in early access. Today it handles Stretch Tent’s inquiries from Yelp, website forms, calls and texts, with a voice agent and the CRM, in English. Tell me in the form where your inquiries come from.",
   "page": "/agents/figaro/"
  },
  "9a3ad696": {
@@ -475,8 +475,8 @@
   "en": "What it does not do",
   "page": "/agents/figaro/"
  },
- "33c2a9ac": {
-  "en": "Figaro does not set prices or send invoices. Money and promises to a customer stay with the owner.",
+ "f607c515": {
+  "en": "Figaro does not set prices or send invoices. Money decisions and promises to a customer stay with the owner.",
   "page": "/agents/figaro/"
  },
  "625ba6f1": {
@@ -503,8 +503,8 @@
   "en": "Hunter",
   "page": "/agents/figaro/"
  },
- "17fc2bef": {
-  "en": "Researches, builds and manages search and social ad campaigns inside the budgets you set.",
+ "6918bd36": {
+  "en": "Researches, builds and manages search and social ad campaigns within the budgets you set.",
   "page": "/agents/figaro/"
  },
  "69bb0843": {
@@ -519,8 +519,8 @@
   "en": "Marco",
   "page": "/agents/figaro/"
  },
- "e723f3a8": {
-  "en": "Sets up sending, finds companies with a reason to talk now, writes short emails and sorts the replies.",
+ "743c443f": {
+  "en": "Sets up the sending side, finds companies with a reason to talk now, writes short emails and sorts the replies.",
   "page": "/agents/figaro/"
  },
  "6e24ceff": {
@@ -599,16 +599,16 @@
   "en": "Figaro launches at 10 businesses.",
   "page": "/agents/figaro/"
  },
- "4d3b70a6": {
-  "en": "Leave your email. It is free, and I will write to you when the hosted version is ready. Planned price: about $49 a month per business.",
+ "7016be84": {
+  "en": "Leave your email. It is free, and I will email you when the hosted version is ready. Planned price: about $49 a month per business.",
   "page": "/agents/figaro/"
  },
  "cbe5567b": {
   "en": "Hunter: paid ads AI agent for Claude and ChatGPT — waitlist",
   "page": "/agents/hunter/"
  },
- "2205d013": {
-  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns inside your budgets. Join the waitlist for the hosted version you connect to Claude or ChatGPT.",
+ "de44d0a1": {
+  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Join the waitlist for the hosted version you connect to Claude or ChatGPT.",
   "page": "/agents/hunter/"
  },
  "22ecadde": {
@@ -631,8 +631,8 @@
   "en": "A paid ads agent you run from <1>Claude or ChatGPT.</1>",
   "page": "/agents/hunter/"
  },
- "4c807958": {
-  "en": "Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns inside the budgets you set. It runs the advertising for my own companies. A hosted version launches when 10 businesses are on the list.",
+ "07d0cdcc": {
+  "en": "Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies. A hosted version launches when 10 businesses are on the list.",
   "page": "/agents/hunter/"
  },
  "51ab90be": {
@@ -719,8 +719,8 @@
   "en": "Builds campaigns, ad groups, keywords and ad copy",
   "page": "/agents/hunter/"
  },
- "33efb26c": {
-  "en": "Works inside the approved strategy and your budgets",
+ "8d26d3b6": {
+  "en": "Works within the approved strategy and your budgets",
   "page": "/agents/hunter/"
  },
  "d3807745": {
@@ -759,8 +759,8 @@
   "en": "Sends hypotheses you accept or reject",
   "page": "/agents/hunter/"
  },
- "5b0c78a6": {
-  "en": "Aims at specific leads: which service, at what price, from where",
+ "2ddaa067": {
+  "en": "Targets specific leads: which service, at what price, from where",
   "page": "/agents/hunter/"
  },
  "84ac4e67": {
@@ -887,12 +887,12 @@
   "en": "2. Connect Hunter",
   "page": "/agents/hunter/"
  },
- "0debfccc": {
-  "en": "You approve the plan and the limits. Hunter works inside them.",
+ "5e759207": {
+  "en": "You approve the plan and the limits. Hunter works within them.",
   "page": "/agents/hunter/"
  },
- "c13cc5f8": {
-  "en": "In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Check where you advertise in the form: the waitlist decides which platforms the hosted version launches with.",
+ "48a4679a": {
+  "en": "In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Select where you advertise in the form: the waitlist decides which platforms the hosted version launches with.",
   "page": "/agents/hunter/"
  },
  "458259a1": {
@@ -935,8 +935,8 @@
   "en": "Can Hunter spend more than I allow?",
   "page": "/agents/hunter/"
  },
- "9ec631d5": {
-  "en": "No. You set the budgets. Hunter moves money only inside them, and changes that affect money or strategy wait for your approval.",
+ "492d3620": {
+  "en": "No. You set the budgets. Hunter moves money only within them, and changes that affect money or strategy wait for your approval.",
   "page": "/agents/hunter/"
  },
  "6b44c63b": {
@@ -1127,8 +1127,8 @@
   "en": "2. Connect Marco",
   "page": "/agents/marco/"
  },
- "f7bc3ec1": {
-  "en": "You approve the plan and the limits. Marco works inside them.",
+ "4c7d2a28": {
+  "en": "You approve the plan and the limits. Marco works within them.",
   "page": "/agents/marco/"
  },
  "d44d65a2": {
@@ -1159,8 +1159,8 @@
   "en": "Will Marco send from my main domain?",
   "page": "/agents/marco/"
  },
- "f2957a18": {
-  "en": "No. Outreach goes from separate sending domains set up for it, so your main domain’s reputation is not at risk.",
+ "652ed14c": {
+  "en": "No. Outreach is sent from separate sending domains set up for it, so your main domain’s reputation is not at risk.",
   "page": "/agents/marco/"
  },
  "260c388e": {
@@ -1255,8 +1255,8 @@
   "en": "Writes posts from your ideas and notes",
   "page": "/agents/oscar/"
  },
- "929ca73f": {
-  "en": "Briefs the video edit and checks the result",
+ "3f764a84": {
+  "en": "Writes the brief for the video edit and checks the result",
   "page": "/agents/oscar/"
  },
  "c22fec74": {
@@ -1307,8 +1307,8 @@
   "en": "2. Connect Oscar",
   "page": "/agents/oscar/"
  },
- "009f0b8f": {
-  "en": "You approve the plan and the limits. Oscar works inside them.",
+ "e4278d86": {
+  "en": "You approve the plan and the limits. Oscar works within them.",
   "page": "/agents/oscar/"
  },
  "3159cd39": {
@@ -1347,8 +1347,8 @@
   "en": "Does Oscar make the videos?",
   "page": "/agents/oscar/"
  },
- "40d0557d": {
-  "en": "No. You film. Oscar plans, writes, briefs the edit, publishes and reads the results.",
+ "12b8ee7e": {
+  "en": "No. You film. Oscar plans, writes, prepares the edit brief, publishes and reads the results.",
   "page": "/agents/oscar/"
  },
  "19b47c8d": {
@@ -1395,8 +1395,8 @@
   "en": "Inquiry answered",
   "page": "/ai-for-event-rental-companies/"
  },
- "275aa2ee": {
-  "en": "Yelp, website, calls and texts get a first response in minutes.",
+ "99cddccc": {
+  "en": "Inquiries from Yelp, the website, calls and texts get a first response in minutes.",
   "page": "/ai-for-event-rental-companies/"
  },
  "8440b5f2": {
@@ -1539,8 +1539,8 @@
   "en": "What stays human?",
   "page": "/ai-for-event-rental-companies/"
  },
- "bae429a0": {
-  "en": "The crews who deliver, install and take down the equipment, and the owner decisions: pricing, commitments and anything hard to reverse.",
+ "d5db8be4": {
+  "en": "The crews who deliver, install and take down the equipment, and the owner’s decisions: pricing, commitments and anything hard to reverse.",
   "page": "/ai-for-event-rental-companies/"
  },
  "d277431f": {
@@ -1863,8 +1863,8 @@
   "en": "Start with one process.",
   "page": "/ai-implementation/"
  },
- "b849f746": {
-  "en": "Bring a workflow where money, data or deadlines are attached. We will look at its business impact, the tools you already use and a first step.",
+ "906b3f1e": {
+  "en": "Bring a workflow with money, data or deadlines attached. We will look at its business impact, the tools you already use and a first step.",
   "page": "/ai-implementation/"
  },
  "6cb31de6": {
@@ -2175,8 +2175,8 @@
   "en": "COO — Govitall (IT holding company)",
   "page": "/cv/"
  },
- "57699442": {
-  "en": "Chief Operating Officer of a 400+ person IT holding company with multi-million ARR; owned company-wide operations across the portfolio.",
+ "8b314020": {
+  "en": "Chief Operating Officer of a 400+ person IT holding company with multimillion ARR; owned company-wide operations across the portfolio.",
   "page": "/cv/"
  },
  "a50f28e4": {
@@ -2255,16 +2255,16 @@
   "en": "SaaS → self-hosted",
   "page": "/cv/"
  },
- "6efab6b6": {
-  "en": "Frame.io, DocuSign, Calendly and CRM moved onto own infrastructure",
+ "4b66f155": {
+  "en": "Frame.io, DocuSign, Calendly and CRM moved onto my own infrastructure",
   "page": "/cv/"
  },
  "593583b7": {
   "en": "EDUCATION",
   "page": "/cv/"
  },
- "df2e6535": {
-  "en": "Two years of Computer Science at university, then a B.A. in Public Relations.",
+ "cf6e4f83": {
+  "en": "Two years of Computer Science, then a B.A. in Public Relations.",
   "page": "/cv/"
  },
  "17096266": {
@@ -2967,8 +2967,8 @@
   "en": "One AI team, from first click to paid invoice",
   "page": "/"
  },
- "fe2b5bb7": {
-  "en": "Each agent has one job, from finding a customer to getting paid, and hands the work to the next. Built and tested on Stretch Tent first. Anything that commits money or a customer waits for owner approval.",
+ "8723c767": {
+  "en": "Each agent has one job, from finding a customer to getting paid, and hands the work to the next. Built and tested on Stretch Tent first. Anything that commits money or makes a promise to a customer waits for owner approval.",
   "page": "/"
  },
  "caac6398": {
@@ -3055,8 +3055,8 @@
   "en": "Behind the Tax Data",
   "page": "/"
  },
- "6094146d": {
-  "en": "U.S. tax deadlines, disaster postponements, rates and IRS regulations for tax, CPA, and accounting firms and their AI assistants. AI watches the official sources every day; every line links back to the document it came from.",
+ "b7a5eebe": {
+  "en": "US tax deadlines, disaster postponements, rates and IRS regulations for tax, CPA, and accounting firms and their AI assistants. AI watches the official sources every day; every line links back to the document it came from.",
   "page": "/"
  },
  "9be70f66": {
@@ -3195,8 +3195,8 @@
   "en": "Education & journalism",
   "page": "/"
  },
- "eb383ce6": {
-  "en": "Completed two years of Computer Science at university, then switched to Public Relations and earned a bachelor’s degree. Worked as a journalist and political editor, then moved into marketing.",
+ "302df40a": {
+  "en": "Studied Computer Science for two years, then switched to Public Relations and earned a bachelor’s degree. Worked as a journalist and political editor, then moved into marketing.",
   "page": "/"
  },
  "60b8102b": {
@@ -3219,8 +3219,8 @@
   "en": "CHAPTER 02 / 06",
   "page": "/"
  },
- "a6269af8": {
-  "en": "Founded a viral marketing agency and grew it into one of the top 3 digital agencies in Ukraine. Sold it to an advertising group: first exit, then stayed on under contract.",
+ "6d504ffb": {
+  "en": "Founded a viral marketing agency and grew it into one of the top 3 digital agencies in Ukraine. Sold it to an advertising group, my first exit, and stayed on under contract.",
   "page": "/"
  },
  "9d31d86f": {
@@ -3331,12 +3331,12 @@
   "en": "<1></1>2017–2027 · ONE LAST BURN",
   "page": "/"
  },
- "66c749c7": {
-  "en": "The first official Ukrainian camp at Burning Man. Founded in 2017 by eighty Ukrainians, most of them first-timers. A <1>kurin</1> was a Cossack encampment, a home you carried with you; our hexayurts stand around a shared square the same way.",
+ "1d9c21a3": {
+  "en": "The first official Ukrainian camp at Burning Man. Founded in 2017 by 80 Ukrainians, most of them first-timers. A <1>kurin</1> was a Cossack encampment, a home you carried with you; our hexayurts stand around a shared square the same way.",
   "page": "/"
  },
- "ec71fc98": {
-  "en": "2027 is the tenth year and the final burn for now: one last camp of 60 people around Blue Bull.",
+ "80aa0714": {
+  "en": "The tenth year, 2027, is the final burn for now: one last camp of 60 people around Blue Bull.",
   "page": "/"
  },
  "eda03af0": {
@@ -3671,8 +3671,8 @@
   "en": "I build businesses in California <1>with AI agents.</1>",
   "page": "/start/"
  },
- "c342f989": {
-  "en": "I am Yaro Korets. My agents run the advertising, outreach, inquiries and social media of my own companies. Here I show how it works and open the same agents to other businesses.",
+ "795e1745": {
+  "en": "I am Yaro Korets. My agents run the advertising, outreach, inquiries and social media of my own companies. Here I show how it works and offer the same agents to other businesses.",
   "page": "/start/"
  },
  "0f7a9ed0": {
@@ -3747,8 +3747,8 @@
   "en": "Own a practice or a company, or invest?",
   "page": "/start/"
  },
- "f4592aa9": {
-  "en": "Tell me about your operation. I will say where agents fit and where they do not.",
+ "824fab77": {
+  "en": "Tell me about your operation. I will tell you where agents fit and where they do not.",
   "page": "/start/"
  },
  "e3ba4ef3": {
@@ -3971,8 +3971,8 @@
   "en": "Find the operating process worth rebuilding first.",
   "page": "/writing/ai-build-vs-buy-line/"
  },
- "80ad6801": {
-  "en": "Bring one workflow where money, data or deadlines are attached. We'll map its last mile and a first step.",
+ "65f5c453": {
+  "en": "Bring one workflow with money, data or deadlines attached. We'll map its last mile and a first step.",
   "page": "/writing/ai-build-vs-buy-line/"
  },
  "85c8ca99": {

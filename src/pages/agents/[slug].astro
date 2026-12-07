@@ -28,7 +28,7 @@ const graph = [
 ---
 <Base title={a.metaTitle} description={a.metaDescription} path={path} current="AI Agents" graph={graph}>
 <div class="ag" style={`--sig:${a.color}`}>
-<ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} launches at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will write to you when the hosted version is ready. Planned price: about ${PLANNED_PRICE} a month per business.`}>
+<ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} launches at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will email you when the hosted version is ready. Planned price: about ${PLANNED_PRICE} a month per business.`}>
   <Fragment slot="ctas">
     <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} platforms={a.platforms} budgetSteps={a.budgetSteps} />
     <div class="ag-portrait" aria-hidden="true" set:html={a.svg} />
@@ -86,7 +86,7 @@ const graph = [
     <ol class="sv-steps">
       <li><strong>1. Join the waitlist</strong><span>Leave your email. When {WAITLIST_GOAL} businesses are on the list, I build the hosted version.</span></li>
       <li><strong>2. Connect {a.name}</strong><span>Add it as a connector to your own Claude or ChatGPT and sign in to your accounts.</span></li>
-      <li><strong>3. Set the rules</strong><span>You approve the plan and the limits. {a.name} works inside them.</span></li>
+      <li><strong>3. Set the rules</strong><span>You approve the plan and the limits. {a.name} works within them.</span></li>
       <li><strong>4. Talk to it</strong><span>Ask for a report or give a task in plain language, by text or by voice.</span></li>
     </ol>
     <span class="sv-note">I will connect the first few businesses myself.</span>

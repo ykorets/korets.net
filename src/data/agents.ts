@@ -32,18 +32,18 @@ const shared = (name: string) => [
 const base: Omit<Agent, 'color' | 'svg'>[] = [
   {
     slug: 'hunter', name: 'Hunter', role: 'Paid ads agent',
-    short: 'Researches, builds and manages search and social ad campaigns inside the budgets you set.',
+    short: 'Researches, builds and manages search and social ad campaigns within the budgets you set.',
     title: 'A paid ads agent you run from', titleAccent: 'Claude or ChatGPT.',
-    lead: 'Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns inside the budgets you set. It runs the advertising for my own companies. A hosted version launches when 10 businesses are on the list.',
+    lead: 'Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies. A hosted version launches when 10 businesses are on the list.',
     metaTitle: 'Hunter: paid ads AI agent for Claude and ChatGPT — waitlist',
-    metaDescription: 'Hunter is an AI agent that researches, builds and manages paid ad campaigns inside your budgets. Join the waitlist for the hosted version you connect to Claude or ChatGPT.',
+    metaDescription: 'Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Join the waitlist for the hosted version you connect to Claude or ChatGPT.',
     does: [
       { tag: 'RESEARCH', title: 'Research and strategy', points: ['Studies your services, prices and competitors', 'Proposes which service to sell, at what price, on which platform', 'Nothing launches until you approve the strategy'] },
-      { tag: 'BUILD', title: 'Campaigns and ads', points: ['Builds campaigns, ad groups, keywords and ad copy', 'Works inside the approved strategy and your budgets', 'Blocks the platforms’ auto-applied recommendations'] },
+      { tag: 'BUILD', title: 'Campaigns and ads', points: ['Builds campaigns, ad groups, keywords and ad copy', 'Works within the approved strategy and your budgets', 'Blocks the platforms’ auto-applied recommendations'] },
       { tag: 'RUN', title: 'Monitoring and changes', points: ['Watches spend, search terms and tracking every day', 'Pauses what fails and shifts budget to what works', 'Changes that affect money or strategy wait for your approval'] },
-      { tag: 'REPORT', title: 'Hypotheses, not just dashboards', points: ['Sends hypotheses you accept or reject', 'Aims at specific leads: which service, at what price, from where', 'Every action is logged'] },
+      { tag: 'REPORT', title: 'Hypotheses, not just dashboards', points: ['Sends hypotheses you accept or reject', 'Targets specific leads: which service, at what price, from where', 'Every action is logged'] },
     ],
-    today: 'In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Check where you advertise in the form: the waitlist decides which platforms the hosted version launches with.',
+    today: 'In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Select where you advertise in the form: the waitlist decides which platforms the hosted version launches with.',
     notYet: 'Hunter does not make image or video creatives yet. It writes search ads and manages campaigns. Image creatives are planned for the next version.',
     fits: 'Owner-led businesses that advertise without a dedicated marketer. My view: under roughly $200K a year in ad spend, an owner plus an agent that reports every week is enough.',
     noteLabel: 'Where do you advertise?', notePlaceholder: '',
@@ -70,13 +70,13 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
       ],
     },
     faqs: [
-      { q: 'Can Hunter spend more than I allow?', a: 'No. You set the budgets. Hunter moves money only inside them, and changes that affect money or strategy wait for your approval.' },
+      { q: 'Can Hunter spend more than I allow?', a: 'No. You set the budgets. Hunter moves money only within them, and changes that affect money or strategy wait for your approval.' },
       { q: 'Do I need to know how ad platforms work?', a: 'No. Hunter explains each proposal in plain language: what it wants to change, why, and what it expects. You accept or reject.' },
     ],
   },
   {
     slug: 'marco', name: 'Marco', role: 'Email outreach agent',
-    short: 'Sets up sending, finds companies with a reason to talk now, writes short emails and sorts the replies.',
+    short: 'Sets up the sending side, finds companies with a reason to talk now, writes short emails and sorts the replies.',
     title: 'An email outreach agent that starts with', titleAccent: 'deliverability.',
     lead: 'Marco sets up and watches the sending side first, then finds companies with a reason to talk now, writes a short email in your voice and sorts the replies. It runs outreach for my own companies. A hosted version launches when 10 businesses are on the list.',
     metaTitle: 'Marco: email outreach AI agent for Claude and ChatGPT — waitlist',
@@ -92,7 +92,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     fits: 'B2B companies where one new client is worth real money and the owner or a small sales team does the selling.',
     noteLabel: 'Who do you sell to? (optional)', notePlaceholder: 'Property managers in Southern California',
     faqs: [
-      { q: 'Will Marco send from my main domain?', a: 'No. Outreach goes from separate sending domains set up for it, so your main domain’s reputation is not at risk.' },
+      { q: 'Will Marco send from my main domain?', a: 'No. Outreach is sent from separate sending domains set up for it, so your main domain’s reputation is not at risk.' },
       { q: 'Does Marco answer prospects by itself?', a: 'It sorts replies and prepares answers. Anything that states a fact, a price or a promise waits for your approval.' },
     ],
   },
@@ -105,12 +105,12 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     metaDescription: 'Figaro is an AI agent that answers inquiries from Yelp, website forms, calls and texts, follows up and keeps the CRM current. Join the waitlist for the hosted version.',
     does: [
       { tag: 'RESPONSE', title: 'First answer in minutes', points: ['Yelp requests and website forms', 'Calls and text messages', 'A voice agent on the phone'] },
-      { tag: 'FOLLOW-UP', title: 'Follow-up that does not stall', points: ['Follows up with people who went quiet', 'You see every conversation in one place', 'Promises to a customer stay with you'] },
+      { tag: 'FOLLOW-UP', title: 'Follow-up that does not stall', points: ['Follows up with people who went quiet', 'You see every conversation in one place', 'Only you make promises to a customer'] },
       { tag: 'RECORD', title: 'Everything in the CRM', points: ['Each inquiry becomes a contact and a deal', 'Messages and call notes are attached', 'Tells you when a customer is ready to be invoiced'] },
       { tag: 'REVIEWS', title: 'Reviews after the job', points: ['Asks for a Google review after the job is done', 'Tells you when a new review comes in', 'No review request before the work is finished'] },
     ],
-    today: 'Figaro is in early access. Today it works on Stretch Tent’s inquiries: Yelp, website forms, calls and texts, a voice agent and the CRM, in English. Tell me in the form where your inquiries come from.',
-    notYet: 'Figaro does not set prices or send invoices. Money and promises to a customer stay with the owner.',
+    today: 'Figaro is in early access. Today it handles Stretch Tent’s inquiries from Yelp, website forms, calls and texts, with a voice agent and the CRM, in English. Tell me in the form where your inquiries come from.',
+    notYet: 'Figaro does not set prices or send invoices. Money decisions and promises to a customer stay with the owner.',
     fits: 'Local service businesses where the first company to answer usually gets the job: rentals, home services, contractors.',
     noteLabel: 'Where do your inquiries come from? (optional)', notePlaceholder: 'Yelp, website form and phone calls',
     faqs: [
@@ -127,7 +127,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     metaDescription: 'Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. Join the waitlist for the hosted version.',
     does: [
       { tag: 'STRATEGY', title: 'The content plan', points: ['Channels, topics and audiences: what, where, when and how often', 'Keeps a bank of your ideas and picks the most timely one', 'Updates the plan as results come in'] },
-      { tag: 'CONTENT', title: 'Posts in your voice', points: ['Writes posts from your ideas and notes', 'Briefs the video edit and checks the result', 'Uses what the analytics show is working'] },
+      { tag: 'CONTENT', title: 'Posts in your voice', points: ['Writes posts from your ideas and notes', 'Writes the brief for the video edit and checks the result', 'Uses what the analytics show is working'] },
       { tag: 'PUBLISHING', title: 'Publishes to your channels', points: ['YouTube, Instagram, TikTok and Facebook', 'At the times the plan sets for each channel', 'One place for every channel instead of four apps'] },
       { tag: 'ANALYTICS', title: 'Answers instead of reports', points: ['Ask how a channel or a post did, in plain language', 'Compares posts, topics and periods', 'Turns the results into changes to the plan'] },
     ],
@@ -137,7 +137,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     noteLabel: 'Which channels do you run? (optional)', notePlaceholder: 'YouTube and Instagram, two videos a week',
     faqs: [
       { q: 'Which channels does Oscar publish to?', a: 'YouTube, Instagram, TikTok and Facebook. The waitlist answers tell me which channels to support first in the hosted version.' },
-      { q: 'Does Oscar make the videos?', a: 'No. You film. Oscar plans, writes, briefs the edit, publishes and reads the results.' },
+      { q: 'Does Oscar make the videos?', a: 'No. You film. Oscar plans, writes, prepares the edit brief, publishes and reads the results.' },
     ],
   },
 ];
