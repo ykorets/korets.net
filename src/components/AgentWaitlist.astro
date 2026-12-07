@@ -7,7 +7,7 @@ const { slug, name, noteLabel, notePlaceholder, platforms, budgetSteps } = Astro
 const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
 ---
 <div class="wl" id="waitlist" data-waitlist data-agent={slug} data-endpoint={WAITLIST_ENDPOINT} data-goal={WAITLIST_GOAL}>
-  <div class="wl-count" aria-live="polite">
+  <div class="wl-count" aria-live="polite" data-wl-count hidden>
     <div class="wl-count-row">
       <span class="wl-num"><b data-wl-n>–</b> of {WAITLIST_GOAL}</span>
       <span class="wl-cap" data-wl-cap>businesses on the list</span>
@@ -61,6 +61,8 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
     var form = box.querySelector('[data-wl-form]'), err = box.querySelector('[data-wl-error]');
     function show(n) {
       if (typeof n !== 'number') return;
+      // The counter stays hidden until the first real sign-up.
+      box.querySelector('[data-wl-count]').hidden = n < 1;
       box.querySelector('[data-wl-n]').textContent = String(n);
       var bar = box.querySelector('[data-wl-bar]');
       bar.setAttribute('aria-valuenow', String(Math.min(n, goal)));
@@ -112,6 +114,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
 <style is:global>
 .wl{width:100%;max-width:640px;border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:24px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:96px}
 .wl-count{display:flex;flex-direction:column;gap:10px}
+.wl-count[hidden]{display:none}
 .wl-count-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 .wl-num{font-size:18px;color:#C9C3DE;font-variant-numeric:tabular-nums}
 .wl-num b{font-size:34px;line-height:1;letter-spacing:-.03em;color:#F4F2FF;font-weight:600}
