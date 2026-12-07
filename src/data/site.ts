@@ -1,13 +1,10 @@
 // Single place for links used across the site.
 export const CAL_ORIGIN = 'https://book.korets.net';
 // Event types on the self-hosted Cal.com (book.korets.net), in the order shown on the page.
-// Business meeting comes in two lengths; 30 minutes is preselected.
+// Only the 15-minute intro call is public (PP-913, PP-915). The 30-minute meeting and the
+// feedback loop are hidden event types Yaro sends by link.
 export const CAL_TYPES = [
-  { lengths: [
-    { min: 30, link: 'korets/business-meeting-30' },
-    { min: 60, link: 'korets/business-meeting-60' },
-  ], initial: 0 },
-  { lengths: [{ min: 15, link: 'korets/feedback-loop' }], initial: 0 },
+  { lengths: [{ min: 15, link: 'korets/15min' }], initial: 0 },
 ];
 export const CAL_EVENTS = CAL_TYPES.map((t) => t.lengths[t.initial].link);
 export const NEWSLETTER_ENDPOINT = 'https://korets-subscribe.korets.workers.dev';

@@ -10,6 +10,7 @@
 /oscar /agents/oscar/ 302
 # Link-in-bio short links, one per social profile. The address in the profile never changes;
 # change the destination here. utm_source is saved with waitlist entries.
+# Clicks are counted by the korets-go Worker (workers/go/) before these rules apply.
 /ig /ru/start/?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
 /th /ru/start/?utm_source=threads&utm_medium=social&utm_campaign=bio 302
 /yt /ru/start/?utm_source=youtube&utm_medium=social&utm_campaign=bio 302
@@ -17,3 +18,10 @@
 /fb /uk/start/?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
 /x /?utm_source=x&utm_medium=social&utm_campaign=bio 302
 /in /?utm_source=linkedin&utm_medium=social&utm_campaign=bio 302
+/ig/ /ru/start/?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
+/th/ /ru/start/?utm_source=threads&utm_medium=social&utm_campaign=bio 302
+/yt/ /ru/start/?utm_source=youtube&utm_medium=social&utm_campaign=bio 302
+/tt/ /ru/start/?utm_source=tiktok&utm_medium=social&utm_campaign=bio 302
+/fb/ /uk/start/?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
+/x/ /?utm_source=x&utm_medium=social&utm_campaign=bio 302
+/in/ /?utm_source=linkedin&utm_medium=social&utm_campaign=bio 302
