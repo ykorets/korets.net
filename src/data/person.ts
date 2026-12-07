@@ -25,7 +25,7 @@ export const person = {
     { '@type': 'Organization', name: 'Stretch Tent', url: 'https://www.stretch-tent.net/' },
   ],
   memberOf: [{ '@type': 'Organization', name: 'Ukrainian Burners Inc.', url: 'https://kurenivka.com/' }],
-  sameAs: [SOCIAL.linkedin, SOCIAL.instagram, SOCIAL.facebook, SOCIAL.x, 'https://www.producthunt.com/@yaroslav_korets'],
+  sameAs: [SOCIAL.linkedin, SOCIAL.x, SOCIAL.facebook, SOCIAL.instagram, SOCIAL.threads, SOCIAL.youtube, SOCIAL.tiktok, 'https://www.producthunt.com/@yaroslav_korets'],
 };
 
 export const website = {
