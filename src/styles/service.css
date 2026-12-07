@@ -1,5 +1,5 @@
 /* Shared styles for service, industry and agent pages (.sv-*). */
-.sv{--accent:#6D4AF6;background:#0B0A12;color:#F4F2FF;padding-bottom:96px}
+.sv{--accent:#6D4AF6;background:#0B0A12;color:#F4F2FF;padding-bottom:96px;overflow-x:clip}
 .sv *{box-sizing:border-box}
 .sv-head{position:relative;max-width:1280px;margin:0 auto;padding:72px 32px 48px}
 .sv-glow{position:absolute;right:-5%;top:-40%;width:50%;height:160%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 26%,transparent) 0%,transparent 62%);filter:blur(30px);pointer-events:none}

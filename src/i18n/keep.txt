@@ -1,4 +1,3 @@
-Yaro Korets
 Astro
 TypeScript
 JavaScript
