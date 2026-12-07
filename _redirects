@@ -1,6 +1,13 @@
 /yaroslav-korets-cv.pdf /cv/ 301
-/tax-operations /blackink/ 301
-/tax-operations/* /blackink/:splat 301
+# Retired pages (Dec 2026): old offers and a client proposal now lead to the current service page.
+/tax-operations /ai-implementation/ 301
+/tax-operations/* /ai-implementation/ 301
+/blackink /ai-implementation/ 301
+/blackink/* /ai-implementation/ 301
+/subpilot /ai-implementation/ 301
+/subpilot/* /ai-implementation/ 301
+/revenue-recovery /ai-implementation/ 301
+/revenue-recovery/* /ai-implementation/ 301
 /ai /ai-implementation/ 301
 /ai/ /ai-implementation/ 301
 /ai/* /ai-implementation/ 301
