@@ -28,7 +28,7 @@ const links = [
       <a class="sh-cta" href="/#book">Book a Call</a>
     </nav>
     <div class="sh-lang" translate="no">{langs.map((l) => <a href={l.href} data-lang={l.code} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.code === 'en' ? 'true' : undefined}>{l.label}</a>)}</div>
-    <button class="sh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sh-menu" data-burger>
+    <button class="sh-burger" type="button" aria-label="Open menu" data-close-label="Close menu" aria-expanded="false" aria-controls="sh-menu" data-burger>
       <span></span><span></span>
     </button>
   </div>
@@ -51,9 +51,11 @@ const links = [
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
   const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+  const openLabel = burger.getAttribute('aria-label') || 'Open menu';
+  const closeLabel = burger.dataset.closeLabel || 'Close menu';
   const setOpen = (open: boolean) => {
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.setAttribute('aria-label', open ? closeLabel : openLabel);
     header.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
     if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-shown')); }

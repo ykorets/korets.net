@@ -31,6 +31,10 @@
   "en": "Open menu",
   "page": "/404.html"
  },
+ "6c9fc990": {
+  "en": "Close menu",
+  "page": "/404.html"
+ },
  "3038f410": {
   "en": "Main mobile",
   "page": "/404.html"
@@ -269,6 +273,10 @@
  },
  "3bd25fe5": {
   "en": "businesses on the list",
+  "page": "/agents/figaro/"
+ },
+ "1f6df70e": {
+  "en": "a month",
   "page": "/agents/figaro/"
  },
  "d2306dd8": {

@@ -75,7 +75,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
       var steps = range.dataset.steps.split(',').map(Number), out = box.querySelector('[data-wl-budget-out]');
       var paint = function () {
         var i = Number(range.value), last = i === steps.length - 1;
-        budgetText = '$' + steps[i].toLocaleString('en-US') + (last ? '+' : '') + ' a month';
+        budgetText = '$' + steps[i].toLocaleString('en-US') + (last ? '+' : '') + ' ' + 'a month';
         out.textContent = budgetText; out.classList.add('is-set');
         range.setAttribute('aria-valuetext', budgetText);
         range.style.setProperty('--fill', (i / (steps.length - 1)) * 100 + '%');
