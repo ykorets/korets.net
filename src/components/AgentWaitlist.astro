@@ -88,6 +88,8 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
       if (picked.length) parts.push('Platforms: ' + picked.join(', '));
       if (budgetText) parts.push('Budget: ' + budgetText);
       if (form.note && form.note.value.trim()) parts.push(form.note.value.trim());
+      // Which social profile the visitor came from (set by the short links, see _redirects).
+      try { var src = (new URLSearchParams(location.search).get('utm_source') || sessionStorage.getItem('korets-src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24); if (src) parts.push('Source: ' + src); } catch (e) {}
       return parts.join(' | ');
     }
     form.addEventListener('submit', function (e) {
