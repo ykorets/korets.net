@@ -35,7 +35,6 @@
 
 ## Other
 
-- [Black Ink Tax operations pilot](https://korets.net/blackink/)
 - [Behind the Watt](https://behindthewatt.com): open evidence database for behind-the-meter power at data centers.
 - [Behind the Tax Data](https://behindthetaxdata.com): U.S. tax deadlines, disaster postponements, rates and IRS regulation for tax and accounting firms and their AI assistants, each line tied to its official source.
 - [Behind the Tax CRM](https://behindthetax.com/): client intake CRM for solo tax preparers; clients answer short questions and send documents from a phone, and the preparer gets one complete file per client.
