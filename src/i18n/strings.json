@@ -907,8 +907,8 @@
   "en": "In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Select where you advertise in the form: the waitlist decides which platforms the hosted version launches with.",
   "page": "/agents/hunter/"
  },
- "458259a1": {
-  "en": "Hunter does not make image or video creatives yet. It writes search ads and manages campaigns. Image creatives are planned for the next version.",
+ "17e1b9c3": {
+  "en": "Video creatives are not included yet: video costs more and gives you less control over the result, so it comes later. A video generation service such as Higgsfield can be connected for it. Image ads: Hunter puts your images into ads and tests them against each other, and generating the images itself is being added now.",
   "page": "/agents/hunter/"
  },
  "de13df5c": {
