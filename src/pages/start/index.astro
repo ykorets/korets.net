@@ -1,0 +1,202 @@
+---
+// Entry page for visitors from social profiles (link in bio). One screen per action, in this order:
+// agent waitlists, email updates, a call. Short links such as /ig and /fb lead here with a source tag
+// (see _redirects); the source is saved with each waitlist entry.
+import Base from '../../layouts/Base.astro';
+import { agents, WAITLIST_GOAL, PLANNED_PRICE } from '../../data/agents';
+import { NEWSLETTER_ENDPOINT, WAITLIST_ENDPOINT } from '../../data/site';
+import '../../styles/service.css';
+---
+<Base bare noindex title="Yaro Korets — AI agents that run my companies" description="I build businesses in California with AI agents and show how it works. Join an agent waitlist, get email updates or book a call." path="/start/">
+<div class="sv st">
+  <header class="st-top">
+    <a class="st-logo" href="/" aria-label="Yaro Korets, home">YK<i>.</i></a>
+    <a class="st-site" href="/">korets.net</a>
+  </header>
+
+  <section class="st-me">
+    <img class="st-face" src="/img/yaro-portrait.webp" alt="Yaro Korets" width="96" height="96" style="object-position:center 30%">
+    <div class="st-me-text">
+      <h1>I build businesses in California <span class="sv-grad">with AI agents.</span></h1>
+      <p class="sv-lead">I am Yaro Korets. My agents run the advertising, outreach, inquiries and social media of my own companies. Here I show how it works and offer the same agents to other businesses.</p>
+    </div>
+  </section>
+
+  <section class="st-box" aria-labelledby="st-agents-h" data-st-wait data-endpoint={WAITLIST_ENDPOINT}>
+    <span class="sv-eyebrow">Agent waitlists</span>
+    <h2 id="st-agents-h">Pick the agents you want.</h2>
+    <p class="st-text">You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent launches when {WAITLIST_GOAL} businesses are on its list.</p>
+    <form class="st-form" data-st-form novalidate>
+      <div class="st-picks">
+        {agents.map((a) => (
+          <label class="st-pick" style={`--sig:${a.color}`}>
+            <input type="checkbox" name="agent" value={a.slug}>
+            <span class="st-pick-body">
+              <span class="st-pick-name">{a.name}</span>
+              <span class="st-pick-role">{a.role}</span>
+              <span class="st-pick-short">{a.short}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+      <div class="st-row">
+        <label class="sr-only" for="st-wl-email">Work email</label>
+        <input class="st-input" id="st-wl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+        <button class="sv-cta st-btn" type="submit">Join the waitlist</button>
+      </div>
+      <div class="st-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="st-error" data-st-err="pick" hidden role="alert">Pick at least one agent.</p>
+      <p class="st-error" data-st-err="email" hidden role="alert">Please enter a valid email address.</p>
+      <p class="st-error" data-st-err="fail" hidden role="alert">Something went wrong. Please try again or email yaroslav@korets.net.</p>
+      <span class="st-fine">Free to join. No payment now. Planned price: about {PLANNED_PRICE} a month per business, per agent. <a href="/privacy/">Privacy</a></span>
+    </form>
+    <p class="st-done" data-st-done hidden>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+      <span>You are on the list. I will email you when your agent launches.</span>
+    </p>
+    <div class="st-more">
+      <span class="st-more-label">What each agent does:</span>
+      {agents.map((a) => <a href={`/agents/${a.slug}/`}>{a.name}</a>)}
+    </div>
+  </section>
+
+  <section class="st-box st-box-quiet" aria-labelledby="st-news-h">
+    <span class="sv-eyebrow">Email updates</span>
+    <h2 id="st-news-h">Not ready for an agent? Follow the build.</h2>
+    <p class="st-text">I email when an agent launches or a new case study is out. Rarely, and only with news.</p>
+    <form class="st-form" data-st-news data-endpoint={NEWSLETTER_ENDPOINT} novalidate>
+      <div class="st-row">
+        <label class="sr-only" for="st-nl-email">Email address</label>
+        <input class="st-input" id="st-nl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+        <button class="st-btn st-btn-ghost" type="submit">Subscribe</button>
+      </div>
+      <p class="st-error" data-st-err="email" hidden role="alert">Please enter a valid email address.</p>
+      <p class="st-error" data-st-err="fail" hidden role="alert">Something went wrong. Please try again or email yaroslav@korets.net.</p>
+      <span class="st-fine">No spam. Unsubscribe anytime.</span>
+    </form>
+    <p class="st-done" data-st-done hidden>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+      <span>Thanks, you're on the list.</span>
+    </p>
+  </section>
+
+  <section class="st-box st-box-quiet" aria-labelledby="st-call-h">
+    <span class="sv-eyebrow">A call</span>
+    <h2 id="st-call-h">Own a practice or a company, or invest?</h2>
+    <p class="st-text">Tell me about your operation. I will tell you where agents fit and where they do not.</p>
+    <a class="st-btn st-btn-ghost st-call" href="/#book" data-st-call>Book a call</a>
+  </section>
+
+  <footer class="st-foot">
+    <a href="/">About me</a>
+    <a href="/case/stretch-tent/">Case study: Stretch Tent</a>
+    <a href="/writing/">Writing</a>
+    <a href="/privacy/">Privacy</a>
+  </footer>
+</div>
+
+<script is:inline>
+  (function () {
+    // Where the visitor came from: the short link adds utm_source; keep it for this visit.
+    var src = '';
+    try {
+      src = (new URLSearchParams(location.search).get('utm_source') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+      if (src) sessionStorage.setItem('korets-src', src); else src = sessionStorage.getItem('korets-src') || '';
+    } catch (e) {}
+    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function fail(form, kind) {
+      form.querySelectorAll('[data-st-err]').forEach(function (p) { p.hidden = p.dataset.stErr !== kind; });
+    }
+    function done(form) { form.hidden = true; form.parentElement.querySelector('[data-st-done]').hidden = false; }
+
+    var box = document.querySelector('[data-st-wait]'), wl = box.querySelector('[data-st-form]');
+    wl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var picked = [].map.call(wl.querySelectorAll('input[name=agent]:checked'), function (c) { return c.value; });
+      var email = wl.email.value.trim(), btn = wl.querySelector('button');
+      if (!picked.length) return fail(wl, 'pick');
+      if (!EMAIL.test(email)) { fail(wl, 'email'); wl.email.focus(); return; }
+      fail(wl, ''); btn.disabled = true;
+      var note = 'Start page' + (src ? ' | Source: ' + src : '');
+      Promise.all(picked.map(function (agent) {
+        return fetch(box.dataset.endpoint + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, email: email, note: note, company: wl.company.value, lang: document.documentElement.lang || '' }) })
+          .then(function (r) { if (!r.ok) throw new Error(String(r.status)); });
+      })).then(function () {
+        done(wl);
+        if (window.gtag) picked.forEach(function (agent) { window.gtag('event', 'generate_lead', { waitlist: agent, lead_source: src || 'direct', page: 'start' }); });
+      }).catch(function () { btn.disabled = false; fail(wl, 'fail'); });
+    });
+
+    var nl = document.querySelector('[data-st-news]');
+    nl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = nl.email.value.trim(), btn = nl.querySelector('button');
+      if (!EMAIL.test(email)) { fail(nl, 'email'); nl.email.focus(); return; }
+      fail(nl, ''); btn.disabled = true;
+      fetch(nl.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); done(nl); if (window.gtag) window.gtag('event', 'sign_up', { method: 'newsletter', lead_source: src || 'direct', page: 'start' }); })
+        .catch(function () { btn.disabled = false; fail(nl, 'fail'); });
+    });
+
+    document.querySelector('[data-st-call]').addEventListener('click', function () {
+      if (window.gtag) window.gtag('event', 'select_content', { content_type: 'book_call', lead_source: src || 'direct', page: 'start' });
+    });
+  })();
+</script>
+
+<style is:global>
+.st{max-width:720px;margin:0 auto;padding:20px 20px 56px;display:flex;flex-direction:column;gap:20px;min-height:100vh;font-family:'Geist Variable',Inter,system-ui,sans-serif}
+.st-top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.st-logo{font-size:22px;font-weight:700;letter-spacing:-.03em;color:#F4F2FF;text-decoration:none}
+.st-logo i{font-style:normal;color:#A78BFA}
+.st-site{font-size:14px;color:#A9A3C2;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.st-me{display:flex;flex-direction:column;gap:18px;padding:8px 0 4px}
+.st-face{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(167,139,250,.5)}
+.st-me-text{display:flex;flex-direction:column;gap:14px}
+.st.sv h1{font-size:clamp(32px,8.4vw,52px);line-height:1.04;letter-spacing:-.04em}
+.st .sv-lead{font-size:17px;line-height:1.55}
+.st-box{border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:22px;display:flex;flex-direction:column;gap:14px}
+.st-box-quiet{border-color:rgba(255,255,255,.1)}
+.st.sv h2{font-size:clamp(24px,6vw,32px);line-height:1.1;letter-spacing:-.03em}
+.st-text{margin:0;font-size:16px;line-height:1.55;color:#A9A3C2}
+.st-form{display:flex;flex-direction:column;gap:12px}
+.st-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-pick{position:relative;cursor:pointer;display:block}
+.st-pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.st-pick-body{height:100%;display:flex;flex-direction:column;gap:4px;padding:14px 14px 14px 44px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);transition:border-color .2s ease,background .2s ease}
+.st-pick-body::before{content:'';position:absolute;left:14px;top:15px;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);background:transparent center/14px no-repeat}
+.st-pick input:checked+.st-pick-body{border-color:var(--sig,#A78BFA);background:rgba(124,92,250,.16)}
+.st-pick input:checked+.st-pick-body::before{border-color:#A78BFA;background-color:#6D4AF6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E")}
+.st-pick input:focus-visible+.st-pick-body{outline:2px solid #A78BFA;outline-offset:2px}
+.st-pick-name{font-size:18px;font-weight:600;color:#F4F2FF;line-height:1.2}
+.st-pick-role{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sig,#A78BFA)}
+.st-pick-short{font-size:14px;line-height:1.45;color:#A9A3C2}
+.st-row{display:flex;flex-wrap:wrap;gap:10px}
+.st-input{flex:1 1 220px;min-width:0;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#F4F2FF;font:inherit;font-size:16px}
+.st-input::placeholder{color:#7F789C}
+.st-input:focus{outline:2px solid #A78BFA;outline-offset:2px}
+.st-btn{border:0;font:inherit;font-weight:500;font-size:16px;cursor:pointer;justify-content:center;flex:0 0 auto;min-height:52px}
+.st-btn[disabled]{opacity:.6;cursor:default}
+.st-btn-ghost{display:inline-flex;align-items:center;padding:0 24px;border-radius:999px;background:transparent;color:#F4F2FF;border:1px solid rgba(167,139,250,.55);text-decoration:none}
+.st-btn-ghost:hover{background:rgba(124,92,250,.16);color:#fff}
+.st-call{align-self:flex-start}
+.st-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.st-error{margin:0;font-size:14px;color:#FCA5A5}
+.st-fine{font-size:13px;line-height:1.5;color:#8B84A8}
+.st-fine a{color:#A9A3C2}
+.st-done{margin:0;display:flex;align-items:center;gap:10px;font-size:17px;color:#F4F2FF}
+.st-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:#8B84A8;padding-top:2px}
+.st-more a{color:#C4B5FD;min-height:32px;display:inline-flex;align-items:center}
+.st-foot{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;padding:8px 2px 0}
+.st-foot a{color:#A9A3C2;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.st-foot a:hover{color:#fff}
+/* No scroll-reveal here: a heading near the end of a short page may never reach the trigger point. */
+.st h2{opacity:1!important;transform:none!important;visibility:visible!important}
+.st [hidden]{display:none!important}
+.st .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:641px){.st{padding-top:32px;gap:24px}.st-me{flex-direction:row;align-items:flex-start;gap:24px}.st-face{flex:0 0 auto}.st-box{padding:28px}}
+/* Phones: two compact tiles per row so the email field stays close; details are one tap away below. */
+@media (max-width:520px){.st-pick-short{display:none}.st-pick-body{padding:12px 10px 12px 40px}.st-pick-body::before{left:11px;top:13px}.st-pick-name{font-size:17px}.st-pick-role{font-size:10px;letter-spacing:.04em}}
+@media (max-width:640px){.st-btn{flex:1 1 100%}.st-call{align-self:stretch;justify-content:center}}
+</style>
+</Base>

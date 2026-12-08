@@ -8,7 +8,7 @@ import CookieConsent from '../components/CookieConsent.astro';
 import { person, website } from '../data/person';
 import { GA_ID } from '../data/site';
 interface Props { current?: string; bare?: boolean; title: string; description: string; path: string; image?: string; imageAlt?: string; noindex?: boolean; type?: string; jsonld?: string; graph?: object[] }
-const { current = '', bare = false, title, description, path, image = '/img/og-default.jpg', imageAlt = 'Yaro Korets — Forward Deployed Engineer, Los Angeles', noindex = false, type = 'website', jsonld, graph = [] } = Astro.props;
+const { current = '', bare = false, title, description, path, image = '/img/og-default.jpg?v=2', imageAlt = 'Yaro Korets — Forward Deployed Engineer, Los Angeles', noindex = false, type = 'website', jsonld, graph = [] } = Astro.props;
 // Every page carries the same Person and WebSite entities, plus anything page-specific.
 const siteGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [person, website, ...graph] });
 const canonical = new URL(path, Astro.site).href;
@@ -23,6 +23,10 @@ const img = new URL(image, Astro.site).href;
   <meta name="description" content={description}>
   <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'}>
   <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="en" href={canonical}>
+  <link rel="alternate" hreflang="uk" href={new URL('/uk' + new URL(canonical).pathname, Astro.site).href}>
+  <link rel="alternate" hreflang="ru" href={new URL('/ru' + new URL(canonical).pathname, Astro.site).href}>
+  <link rel="alternate" hreflang="x-default" href={canonical}>
   <link rel="alternate" type="application/rss+xml" title="Yaro Korets — Writing" href="/writing/feed.xml">
   <meta name="theme-color" content="#0B0A12">
   <meta property="og:type" content={type}>
@@ -30,6 +34,8 @@ const img = new URL(image, Astro.site).href;
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={img}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content={imageAlt}>
   <meta property="og:site_name" content="Yaro Korets">
   <meta property="og:locale" content="en_US">

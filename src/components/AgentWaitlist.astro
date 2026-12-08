@@ -7,7 +7,7 @@ const { slug, name, noteLabel, notePlaceholder, platforms, budgetSteps } = Astro
 const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
 ---
 <div class="wl" id="waitlist" data-waitlist data-agent={slug} data-endpoint={WAITLIST_ENDPOINT} data-goal={WAITLIST_GOAL}>
-  <div class="wl-count" aria-live="polite">
+  <div class="wl-count" aria-live="polite" data-wl-count hidden>
     <div class="wl-count-row">
       <span class="wl-num"><b data-wl-n>–</b> of {WAITLIST_GOAL}</span>
       <span class="wl-cap" data-wl-cap>businesses on the list</span>
@@ -51,7 +51,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
   </form>
   <p class="wl-done" data-wl-done hidden>
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
-    <span>You are on the {name} list. I will email you when it opens.</span>
+    <span>You are on the {name} list. I will email you when it launches.</span>
   </p>
 </div>
 
@@ -61,11 +61,13 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
     var form = box.querySelector('[data-wl-form]'), err = box.querySelector('[data-wl-error]');
     function show(n) {
       if (typeof n !== 'number') return;
+      // The counter stays hidden until the first real sign-up.
+      box.querySelector('[data-wl-count]').hidden = n < 1;
       box.querySelector('[data-wl-n]').textContent = String(n);
       var bar = box.querySelector('[data-wl-bar]');
       bar.setAttribute('aria-valuenow', String(Math.min(n, goal)));
       bar.firstElementChild.style.width = Math.min(100, Math.round((n / goal) * 100)) + '%';
-      box.querySelector('[data-wl-cap]').textContent = n === 0 ? 'businesses on the list. Be the first.' : n >= goal ? 'businesses on the list. Goal reached.' : (n === 1 ? 'business' : 'businesses') + ' on the list';
+      box.querySelector('[data-wl-cap]').textContent = n === 0 ? 'businesses on the list. Be the first.' : n >= goal ? 'businesses on the list. Goal reached.' : (n === 1 ? 'business on the list' : 'businesses on the list');
     }
     fetch(endpoint + '/count').then(function (r) { return r.json(); }).then(function (d) { show(d.counts && d.counts[agent]); }).catch(function () {});
     var range = form.querySelector('.wl-range'), budgetText = '';
@@ -73,7 +75,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
       var steps = range.dataset.steps.split(',').map(Number), out = box.querySelector('[data-wl-budget-out]');
       var paint = function () {
         var i = Number(range.value), last = i === steps.length - 1;
-        budgetText = '$' + steps[i].toLocaleString('en-US') + (last ? '+' : '') + ' a month';
+        budgetText = '$' + steps[i].toLocaleString('en-US') + (last ? '+' : '') + ' ' + 'a month';
         out.textContent = budgetText; out.classList.add('is-set');
         range.setAttribute('aria-valuetext', budgetText);
         range.style.setProperty('--fill', (i / (steps.length - 1)) * 100 + '%');
@@ -86,6 +88,8 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
       if (picked.length) parts.push('Platforms: ' + picked.join(', '));
       if (budgetText) parts.push('Budget: ' + budgetText);
       if (form.note && form.note.value.trim()) parts.push(form.note.value.trim());
+      // Which social profile the visitor came from (set by the short links, see _redirects).
+      try { var src = (new URLSearchParams(location.search).get('utm_source') || sessionStorage.getItem('korets-src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24); if (src) parts.push('Source: ' + src); } catch (e) {}
       return parts.join(' | ');
     }
     form.addEventListener('submit', function (e) {
@@ -112,6 +116,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
 <style is:global>
 .wl{width:100%;max-width:640px;border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:24px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:96px}
 .wl-count{display:flex;flex-direction:column;gap:10px}
+.wl-count[hidden]{display:none}
 .wl-count-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 .wl-num{font-size:18px;color:#C9C3DE;font-variant-numeric:tabular-nums}
 .wl-num b{font-size:34px;line-height:1;letter-spacing:-.03em;color:#F4F2FF;font-weight:600}

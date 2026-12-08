@@ -12,7 +12,7 @@
 - [Marco](https://korets.net/agents/marco/): email outreach agent; sender health first, signal-based prospecting, short emails, reply triage. Waitlist.
 - [Figaro](https://korets.net/agents/figaro/): lead response agent; answers Yelp, website, call and text inquiries and follows up. Waitlist.
 - [Oscar](https://korets.net/agents/oscar/): social media agent; content plan, posts in the owner's voice, publishing to YouTube, Instagram, TikTok and Facebook, analytics. Waitlist.
-- [Case study: Stretch Tent](https://korets.net/case/stretch-tent/): an event rental company whose office runs on AI agents; 100 leads in two weeks, only install crews are human (owner-reported).
+- [Case study: Stretch Tent](https://korets.net/case/stretch-tent/): an event rental company whose office runs on AI agents; 261 inquiries and $41,250 booked from August to December 6, 2026, only install crews are human (first-party CRM figures).
 - [CV](https://korets.net/cv/): deployment experience in tax and accounting, founder and operator background, technology stack, and downloadable CV.
 - [Growth Control](https://growthcontrol.app/): Yaro's product connecting advertising, inquiries, CRM, calls, quotes and follow-up, run by AI agents.
 - [Stretch Tent](https://www.stretch-tent.net/): Yaro is CTO & Co-Founder. Stretch Tent started in Ukraine in 2017 and began tent rental and sales operations in Southern California in May 2026.
@@ -35,7 +35,6 @@
 
 ## Other
 
-- [Black Ink Tax operations pilot](https://korets.net/blackink/)
 - [Behind the Watt](https://behindthewatt.com): open evidence database for behind-the-meter power at data centers.
 - [Behind the Tax Data](https://behindthetaxdata.com): U.S. tax deadlines, disaster postponements, rates and IRS regulation for tax and accounting firms and their AI assistants, each line tied to its official source.
 - [Behind the Tax CRM](https://behindthetax.com/): client intake CRM for solo tax preparers; clients answer short questions and send documents from a phone, and the preparer gets one complete file per client.

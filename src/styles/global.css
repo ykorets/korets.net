@@ -25,3 +25,12 @@ img { max-width: 100%; }
   .cm-kur > img { position: relative !important; height: 240px !important; inset: auto !important; }
   .cm-kur > div:last-child { background: #0B0A12 !important; }
 }
+
+/* Social profiles by language edition: each profile is written in one language (see SOCIAL_LINKS in data/site.ts). */
+html[lang="en"] [data-soc-lang]:not([data-soc-lang~="en"]),
+html[lang="uk"] [data-soc-lang]:not([data-soc-lang~="uk"]),
+html[lang="ru"] [data-soc-lang]:not([data-soc-lang~="ru"]){display:none!important}
+
+/* Phones: long words in headlines wrap instead of widening the page. */
+h1,h2,h3{overflow-wrap:break-word}
+@media (max-width:400px){h1{hyphens:auto;-webkit-hyphens:auto}}
