@@ -21,10 +21,12 @@ export interface Agent {
 
 export const WAITLIST_GOAL = 10;
 export const PLANNED_PRICE = '$49';
+export const OSCAR_PRICE = '$200 USD per person';
+export const OSCAR_JOIN_PATH = '/agents/oscar/join/';
 
-const shared = (name: string) => [
-  { q: `When does ${name} launch?`, a: `When ${WAITLIST_GOAL} businesses are on its waitlist. Building a hosted version takes real work, so I build it when there is clear demand. The counter on this page is the live number.` },
-  { q: 'What will it cost?', a: `The planned price is about ${PLANNED_PRICE} a month per business. Joining the waitlist costs nothing and commits you to nothing.` },
+const shared = (name: string, price: string) => [
+  { q: `When does ${name} launch?`, a: `When ${WAITLIST_GOAL} businesses are on its waitlist. Building a hosted version takes real work, so I build it when there is clear demand. ${name === 'Oscar' ? 'The signup page shows the live number.' : 'The counter on this page is the live number.'}` },
+  { q: 'What will it cost?', a: `The planned price is ${price}. Joining the waitlist costs nothing and commits you to nothing.` },
   { q: 'How do I use it?', a: `You add ${name} as a connector to your own Claude or ChatGPT and sign in to your accounts. Then you talk to it in plain language, by text or by voice. I will connect the first few businesses myself.` },
   { q: 'Who is behind it?', a: `I am Yaro Korets. ${name} is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.` },
 ];
@@ -142,8 +144,12 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
 ];
 
-export const agents: Agent[] = base.map((a) => ({
-  ...a,
-  faqs: [...shared(a.name).slice(0, 3), ...a.faqs, shared(a.name)[3]],
-  ...(portraits as Record<string, { color: string; svg: string }>)[a.slug],
-}));
+export const agents: Agent[] = base.map((a) => {
+  const price = a.slug === 'oscar' ? OSCAR_PRICE : `about ${PLANNED_PRICE} a month per business`;
+  const faqs = shared(a.name, price);
+  return {
+    ...a,
+    faqs: [...faqs.slice(0, 3), ...a.faqs, faqs[3]],
+    ...(portraits as Record<string, { color: string; svg: string }>)[a.slug],
+  };
+});

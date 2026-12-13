@@ -2,8 +2,8 @@
 // Waitlist card: live counter toward the launch goal plus the sign-up form.
 import { WAITLIST_ENDPOINT } from '../data/site';
 import { WAITLIST_GOAL, PLANNED_PRICE } from '../data/agents';
-interface Props { slug: string; name: string; noteLabel: string; notePlaceholder: string; platforms?: string[]; budgetSteps?: number[] }
-const { slug, name, noteLabel, notePlaceholder, platforms, budgetSteps } = Astro.props;
+interface Props { slug: string; name: string; noteLabel: string; notePlaceholder: string; platforms?: string[]; budgetSteps?: number[]; price?: string }
+const { slug, name, noteLabel, notePlaceholder, platforms, budgetSteps, price = `about ${PLANNED_PRICE} a month per business` } = Astro.props;
 const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
 ---
 <div class="wl" id="waitlist" data-waitlist data-agent={slug} data-endpoint={WAITLIST_ENDPOINT} data-goal={WAITLIST_GOAL}>
@@ -47,7 +47,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
     )}
     <div class="wl-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
     <p class="wl-error" data-wl-error hidden role="alert"></p>
-    <span class="wl-fine">Free to join. No payment now. Planned price: about {PLANNED_PRICE} a month per business. <a href="/privacy/">Privacy</a></span>
+    <span class="wl-fine">Free to join. No payment now. Planned price: {price}. <a href="/privacy/">Privacy</a></span>
   </form>
   <p class="wl-done" data-wl-done hidden>
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
@@ -116,6 +116,7 @@ const startStep = budgetSteps ? Math.min(3, budgetSteps.length - 1) : 0;
 <style is:global>
 .wl{width:100%;max-width:640px;border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:24px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:96px}
 .wl-count{display:flex;flex-direction:column;gap:10px}
+.wl[data-agent="oscar"] :is(.wl-form, .wl-done)[hidden]{display:none}
 .wl-count[hidden]{display:none}
 .wl-count-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 .wl-num{font-size:18px;color:#C9C3DE;font-variant-numeric:tabular-nums}

@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AgentWaitlist from '../../../components/AgentWaitlist.astro';
+import { agents, OSCAR_JOIN_PATH, OSCAR_PRICE } from '../../../data/agents';
+import '../../../styles/service.css';
+
+const { slug, name, noteLabel, notePlaceholder } = agents.find((agent) => agent.slug === 'oscar')!;
+---
+<Base title="Join the Oscar waitlist | Yaro Korets" description="Sign up to hear when Oscar, the social media agent, launches." path={OSCAR_JOIN_PATH} current="AI Agents">
+  <div class="sv">
+    <section class="sv-head">
+      <div aria-hidden="true" class="sv-glow"></div>
+      <div class="sv-head-inner">
+        <h1>Join the Oscar waitlist</h1>
+        <p class="sv-lead">Leave your email to hear when Oscar is ready to plan, write and publish your social content.</p>
+        <AgentWaitlist {slug} {name} {noteLabel} {notePlaceholder} price={OSCAR_PRICE} />
+        <a href="/agents/oscar/">About Oscar</a>
+      </div>
+    </section>
+  </div>
+</Base>

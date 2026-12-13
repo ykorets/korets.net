@@ -5602,5 +5602,45 @@
  "767ab747": {
   "en": "← RELATED SERIES",
   "page": "/writing/work-control-ai-agents-across-projects/"
+ },
+ "e0e34a3e": {
+  "en": "Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when 10 businesses are on its waitlist. Oscar is planned at $200 USD per person. For the other agents, the planned price is about $49 a month per business, per agent.",
+  "page": "/agents/"
+ },
+ "2bac712c": {
+  "en": "When 10 businesses are on its waitlist. Building a hosted version takes real work, so I build it when there is clear demand. The signup page shows the live number.",
+  "page": "/agents/oscar/"
+ },
+ "51fcefd0": {
+  "en": "The planned price is $200 USD per person. Joining the waitlist costs nothing and commits you to nothing.",
+  "page": "/agents/oscar/"
+ },
+ "12a3e882": {
+  "en": "Leave your email. It is free, and I will email you when the hosted version is ready. The planned price is $200 USD per person.",
+  "page": "/agents/oscar/"
+ },
+ "b4384370": {
+  "en": "Join the Oscar waitlist | Yaro Korets",
+  "page": "/agents/oscar/join/"
+ },
+ "e439f7d4": {
+  "en": "Sign up to hear when Oscar, the social media agent, launches.",
+  "page": "/agents/oscar/join/"
+ },
+ "25bc9e59": {
+  "en": "Leave your email to hear when Oscar is ready to plan, write and publish your social content.",
+  "page": "/agents/oscar/join/"
+ },
+ "ff34a9d9": {
+  "en": "Free to join. No payment now. Planned price: $200 USD per person. <1>Privacy</1>",
+  "page": "/agents/oscar/join/"
+ },
+ "52dfbeee": {
+  "en": "About Oscar",
+  "page": "/agents/oscar/join/"
+ },
+ "9fd29885": {
+  "en": "<1>Join the Oscar waitlist</1> Oscar is planned at $200 USD per person.",
+  "page": "/start/"
  }
 }

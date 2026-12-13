@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ServicePage from '../../components/ServicePage.astro';
 import AgentWaitlist from '../../components/AgentWaitlist.astro';
 import { PERSON_ID, SITE, breadcrumbs } from '../../data/person';
-import { agents, WAITLIST_GOAL, PLANNED_PRICE } from '../../data/agents';
+import { agents, WAITLIST_GOAL, PLANNED_PRICE, OSCAR_PRICE, OSCAR_JOIN_PATH } from '../../data/agents';
 
 export function getStaticPaths() {
   return agents.map((agent) => ({ params: { slug: agent.slug }, props: { agent } }));
@@ -11,6 +11,9 @@ export function getStaticPaths() {
 const { agent: a } = Astro.props;
 const others = agents.filter((x) => x.slug !== a.slug);
 const path = `/agents/${a.slug}/`;
+const isOscar = a.slug === 'oscar';
+const joinPath = isOscar ? OSCAR_JOIN_PATH : '#waitlist';
+const price = isOscar ? OSCAR_PRICE : `about ${PLANNED_PRICE} a month per business`;
 const graph = [
   {
     '@type': 'SoftwareApplication',
@@ -28,9 +31,13 @@ const graph = [
 ---
 <Base title={a.metaTitle} description={a.metaDescription} path={path} current="AI Agents" graph={graph}>
 <div class="ag" style={`--sig:${a.color}`}>
-<ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} launches at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will email you when the hosted version is ready. Planned price: about ${PLANNED_PRICE} a month per business.`}>
+<ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} launches at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will email you when the hosted version is ready. ${isOscar ? `The planned price is ${price}.` : `Planned price: ${price}.`}`}>
   <Fragment slot="ctas">
-    <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} platforms={a.platforms} budgetSteps={a.budgetSteps} />
+    {isOscar ? (
+      <div id="waitlist"><a class="sv-cta" href={joinPath}>Join the Oscar waitlist</a></div>
+    ) : (
+      <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} platforms={a.platforms} budgetSteps={a.budgetSteps} />
+    )}
     <div class="ag-portrait" aria-hidden="true" set:html={a.svg} />
   </Fragment>
 
@@ -110,7 +117,7 @@ const graph = [
     </div>
   </section>
 
-  <a slot="final" class="sv-cta" href="#waitlist">Join the {a.name} waitlist</a>
+  <a slot="final" class="sv-cta" href={joinPath}>Join the {a.name} waitlist</a>
 </ServicePage>
 </div>
 </Base>
