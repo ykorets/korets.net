@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE, breadcrumbs } from '../../data/person';
-import { agents, WAITLIST_GOAL, PLANNED_PRICE } from '../../data/agents';
+import { agents, WAITLIST_GOAL, PLANNED_PRICE, OSCAR_PRICE } from '../../data/agents';
 import '../../styles/service.css';
 const graph = [
   { '@type': 'ItemList', name: 'AI agents with a waitlist', itemListElement: agents.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.name} — ${a.role}`, url: `${SITE}/agents/${a.slug}/` })) },
@@ -15,7 +15,7 @@ const graph = [
     <div class="sv-head-inner">
       <span class="sv-eyebrow">AI agents · Hosted connectors · Waitlists</span>
       <h1>The agents that run my companies, <span class="sv-grad">for yours.</span></h1>
-      <p class="sv-lead">Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when {WAITLIST_GOAL} businesses are on its waitlist. Planned price: about {PLANNED_PRICE} a month per business, per agent.</p>
+      <p class="sv-lead">Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when {WAITLIST_GOAL} businesses are on its waitlist. Oscar is planned at {OSCAR_PRICE}. For the other agents, the planned price is about {PLANNED_PRICE} a month per business, per agent.</p>
     </div>
   </section>
   <section class="sv-sec" aria-label="Agents">

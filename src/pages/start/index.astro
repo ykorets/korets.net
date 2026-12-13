@@ -3,7 +3,7 @@
 // agent waitlists, email updates, a call. Short links such as /ig and /fb lead here with a source tag
 // (see _redirects); the source is saved with each waitlist entry.
 import Base from '../../layouts/Base.astro';
-import { agents, WAITLIST_GOAL, PLANNED_PRICE } from '../../data/agents';
+import { agents, WAITLIST_GOAL, PLANNED_PRICE, OSCAR_PRICE, OSCAR_JOIN_PATH } from '../../data/agents';
 import { NEWSLETTER_ENDPOINT, WAITLIST_ENDPOINT } from '../../data/site';
 import '../../styles/service.css';
 ---
@@ -28,7 +28,7 @@ import '../../styles/service.css';
     <p class="st-text">You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent launches when {WAITLIST_GOAL} businesses are on its list.</p>
     <form class="st-form" data-st-form novalidate>
       <div class="st-picks">
-        {agents.map((a) => (
+        {agents.filter((a) => a.slug !== 'oscar').map((a) => (
           <label class="st-pick" style={`--sig:${a.color}`}>
             <input type="checkbox" name="agent" value={a.slug}>
             <span class="st-pick-body">
@@ -54,6 +54,7 @@ import '../../styles/service.css';
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
       <span>You are on the list. I will email you when your agent launches.</span>
     </p>
+    <p class="st-text"><a class="sv-cta" href={OSCAR_JOIN_PATH}>Join the Oscar waitlist</a> Oscar is planned at {OSCAR_PRICE}.</p>
     <div class="st-more">
       <span class="st-more-label">What each agent does:</span>
       {agents.map((a) => <a href={`/agents/${a.slug}/`}>{a.name}</a>)}
