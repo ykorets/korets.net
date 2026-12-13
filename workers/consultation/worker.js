@@ -495,6 +495,11 @@ export function createHandler({ fetcher = fetch, now = () => Date.now() } = {}) 
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         return json(405, { error: 'method_not_allowed' });
       }
+      if (env.LIMIT) {
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+        const { success } = await env.LIMIT.limit({ key: `invite_view:${ip}` });
+        if (!success) return json(429, { error: 'rate_limited' });
+      }
       const ok = await verifyInviteToken(env?.INVITE_TOKEN, inviteRoute.key);
       if (!ok) {
         return renderInviteNotFoundResponse();

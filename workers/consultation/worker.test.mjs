@@ -318,10 +318,10 @@ test('Stripe webhook signature verification rejects tampered body and stale time
   assert.equal(laDateOf('2026-12-17T02:00:00.000Z'), '2026-12-16');
 });
 
-test('private 30-min DM invite route enforces INVITE_TOKEN and books eventTypeId 20', async () => {
+test('private 30-min DM invite route enforces INVITE_TOKEN on short /m/<code> and books eventTypeId 20', async () => {
   const db = createMockDb();
   const fixedNow = Date.parse('2026-12-15T18:00:00.000Z');
-  const inviteToken = 'mockInviteTokenForUnitTests987654';
+  const inviteToken = 'k9x4p2';
   let bookedInvitePayload = null;
 
   const mockFetch = async (url, init = {}) => {
@@ -370,21 +370,22 @@ test('private 30-min DM invite route enforces INVITE_TOKEN and books eventTypeId
   };
   const handler = createHandler({ fetcher: mockFetch, now: () => fixedNow });
 
-  // Missing or wrong key returns 404
-  const bad1 = await handler(new Request('https://korets.net/invite/'), env);
+  // Missing or wrong key returns 404 on both /m/ and /invite/
+  const bad1 = await handler(new Request('https://korets.net/m/'), env);
   assert.equal(bad1.status, 404);
-  const bad2 = await handler(new Request('https://korets.net/invite/wrongKey1234567890'), env);
+  const bad2 = await handler(new Request('https://korets.net/m/wrong9'), env);
   assert.equal(bad2.status, 404);
   const badSlots = await handler(new Request('https://korets.net/api/consultation/invite/slots'), env);
   assert.equal(badSlots.status, 404);
 
-  // Valid key renders Ukrainian branded page with strict noindex & no-referrer
-  const pageRes = await handler(new Request(`https://korets.net/uk/invite/${inviteToken}`), env);
+  // Valid short key renders Ukrainian branded page with strict noindex & no-referrer & local timezone selector
+  const pageRes = await handler(new Request(`https://korets.net/m/${inviteToken}`), env);
   assert.equal(pageRes.status, 200);
   assert.equal(pageRes.headers.get('X-Robots-Tag'), 'noindex, nofollow, noarchive');
   assert.equal(pageRes.headers.get('Referrer-Policy'), 'no-referrer');
   const html = await pageRes.text();
   assert.ok(html.includes('Зустріч із Ярославом Корцем'));
+  assert.ok(html.includes('id="tz-select"'));
 
   // Active 60m Stripe hold on 17:00-18:00 hides overlapping 30m invite slots, so let's add hold only on 17:00-17:30
   db.consultations.set('hold1', {
