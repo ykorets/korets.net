@@ -378,14 +378,39 @@ test('private 30-min DM invite route enforces INVITE_TOKEN on short /m/<code> an
   const badSlots = await handler(new Request('https://korets.net/api/consultation/invite/slots'), env);
   assert.equal(badSlots.status, 404);
 
-  // Valid short key renders Ukrainian branded page with strict noindex & no-referrer & local timezone selector
-  const pageRes = await handler(new Request(`https://korets.net/m/${inviteToken}`), env);
-  assert.equal(pageRes.status, 200);
-  assert.equal(pageRes.headers.get('X-Robots-Tag'), 'noindex, nofollow, noarchive');
-  assert.equal(pageRes.headers.get('Referrer-Policy'), 'no-referrer');
-  const html = await pageRes.text();
-  assert.ok(html.includes('Зустріч із Ярославом Корцем'));
-  assert.ok(html.includes('id="tz-select"'));
+  // System language priority: English OS (even with secondary uk) renders English
+  const enPage = await handler(
+    new Request(`https://korets.net/m/${inviteToken}`, {
+      headers: { 'Accept-Language': 'en-US,en;q=0.9,uk;q=0.8,ru;q=0.7' },
+    }),
+    env,
+  );
+  assert.equal(enPage.status, 200);
+  assert.equal(enPage.headers.get('X-Robots-Tag'), 'noindex, nofollow, noarchive');
+  assert.equal(enPage.headers.get('Referrer-Policy'), 'no-referrer');
+  const enHtml = await enPage.text();
+  assert.ok(enHtml.includes('Meeting with Yaro Korets'));
+  assert.ok(enHtml.includes('New York'));
+  assert.ok(enHtml.includes('Miami'));
+  assert.ok(enHtml.includes('id="tz-custom-box"'));
+
+  // Russian OS renders Russian
+  const ruPage = await handler(
+    new Request(`https://korets.net/m/${inviteToken}`, {
+      headers: { 'Accept-Language': 'ru-RU,ru;q=0.9,en-US;q=0.8' },
+    }),
+    env,
+  );
+  assert.ok((await ruPage.text()).includes('Встреча с Ярославом Корцем'));
+
+  // Ukrainian OS renders Ukrainian
+  const ukPage = await handler(
+    new Request(`https://korets.net/m/${inviteToken}`, {
+      headers: { 'Accept-Language': 'uk-UA,uk;q=0.9,en;q=0.7' },
+    }),
+    env,
+  );
+  assert.ok((await ukPage.text()).includes('Зустріч із Ярославом Корцем'));
 
   // Active 60m Stripe hold on 17:00-18:00 hides overlapping 30m invite slots, so let's add hold only on 17:00-17:30
   db.consultations.set('hold1', {
