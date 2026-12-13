@@ -1,0 +1,117 @@
+.oscar-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+
+.oscar-preview .oscar-sample {
+  padding: .25rem .65rem;
+  border: 1px solid var(--sig);
+  border-radius: 999px;
+  color: #e9defc;
+  background: rgba(124, 92, 250, .22);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.oscar-board {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #554c62;
+  border-radius: 1rem;
+  color: #f4f0ed;
+  background: #29252e;
+  color-scheme: dark;
+}
+
+.oscar-filters,
+.oscar-attribution {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+}
+
+.oscar-filters > div {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+  font-size: .9rem;
+}
+
+.oscar-filters select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid #81738e;
+  border-radius: .45rem;
+  background: #201d24;
+  color: inherit;
+  font: inherit;
+}
+
+.oscar-preview :is(select, .oscar-table-scroll):focus-visible {
+  outline: 2px solid var(--sig);
+  outline-offset: 3px;
+}
+
+.oscar-board .oscar-meta {
+  margin: .65rem 0;
+  color: #d3cbd8;
+  font-size: .875rem;
+}
+
+.oscar-board h3 {
+  margin: 1.4rem 0 .6rem;
+}
+
+.oscar-social table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.oscar-social :is(th, td) {
+  padding: .55rem .35rem;
+  border-bottom: 1px solid #554c62;
+  line-height: 1.3;
+}
+
+.oscar-social thead {
+  color: #d3cbd8;
+}
+
+.oscar-attribution-card {
+  padding: 1rem;
+  background: #201d24;
+  border: 1px solid #554c62;
+  border-radius: .6rem;
+}
+
+.oscar-attribution-card :is(h4, dl, dd) {
+  margin: 0;
+}
+
+.oscar-attribution-card h4 {
+  color: var(--sig);
+}
+
+.oscar-attribution-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .5rem;
+}
+
+.oscar-attribution-card dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.oscar-table-scroll {
+  overflow-x: auto;
+}
+
+.oscar-social table {
+  min-width: 36rem;
+}

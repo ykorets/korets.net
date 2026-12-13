@@ -987,8 +987,8 @@
   "en": "The agents that run my companies, <1>for yours.</1>",
   "page": "/agents/"
  },
- "ee8b3fc9": {
-  "en": "Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when 10 businesses are on its waitlist. Planned price: about $49 a month per business, per agent.",
+ "e0e34a3e": {
+  "en": "Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when 10 businesses are on its waitlist. Oscar is planned at $200 USD per person. For the other agents, the planned price is about $49 a month per business, per agent.",
   "page": "/agents/"
  },
  "b2ed2271": {
@@ -1199,14 +1199,6 @@
   "en": "Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. Join the waitlist for the hosted version.",
   "page": "/agents/oscar/"
  },
- "686c04b4": {
-  "en": "Oscar waitlist progress",
-  "page": "/agents/oscar/"
- },
- "4b72eeb8": {
-  "en": "YouTube and Instagram, two videos a week",
-  "page": "/agents/oscar/"
- },
  "7becf78c": {
   "en": "Oscar · Social media agent · Waitlist",
   "page": "/agents/oscar/"
@@ -1221,14 +1213,6 @@
  },
  "f6ad7f23": {
   "en": "Join the Oscar waitlist",
-  "page": "/agents/oscar/"
- },
- "36bf6cf0": {
-  "en": "Which channels do you run? (optional)",
-  "page": "/agents/oscar/"
- },
- "e6d90e1e": {
-  "en": "You are on the Oscar list. I will email you when it launches.",
   "page": "/agents/oscar/"
  },
  "f579759e": {
@@ -1315,6 +1299,18 @@
   "en": "Turns the results into changes to the plan",
   "page": "/agents/oscar/"
  },
+ "e9c1acd8": {
+  "en": "From social posts to product inquiries",
+  "page": "/agents/oscar/"
+ },
+ "057f604c": {
+  "en": "Sample data",
+  "page": "/agents/oscar/"
+ },
+ "3e2901ea": {
+  "en": "Explore Oscar’s analytics dashboard in development. This example follows a patio reel through to website sessions and inquiries about Shade Sail and Stretch Tent.",
+  "page": "/agents/oscar/"
+ },
  "41c927e4": {
   "en": "2. Connect Oscar",
   "page": "/agents/oscar/"
@@ -1341,6 +1337,14 @@
  },
  "531d53dc": {
   "en": "When does Oscar launch?",
+  "page": "/agents/oscar/"
+ },
+ "2bac712c": {
+  "en": "When 10 businesses are on its waitlist. Building a hosted version takes real work, so I build it when there is clear demand. The signup page shows the live number.",
+  "page": "/agents/oscar/"
+ },
+ "51fcefd0": {
+  "en": "The planned price is $200 USD per person. Joining the waitlist costs nothing and commits you to nothing.",
   "page": "/agents/oscar/"
  },
  "46128d27": {
@@ -1370,6 +1374,46 @@
  "d1c460d4": {
   "en": "Oscar launches at 10 businesses.",
   "page": "/agents/oscar/"
+ },
+ "12a3e882": {
+  "en": "Leave your email. It is free, and I will email you when the hosted version is ready. The planned price is $200 USD per person.",
+  "page": "/agents/oscar/"
+ },
+ "b4384370": {
+  "en": "Join the Oscar waitlist | Yaro Korets",
+  "page": "/agents/oscar/join/"
+ },
+ "e439f7d4": {
+  "en": "Sign up to hear when Oscar, the social media agent, launches.",
+  "page": "/agents/oscar/join/"
+ },
+ "686c04b4": {
+  "en": "Oscar waitlist progress",
+  "page": "/agents/oscar/join/"
+ },
+ "4b72eeb8": {
+  "en": "YouTube and Instagram, two videos a week",
+  "page": "/agents/oscar/join/"
+ },
+ "25bc9e59": {
+  "en": "Leave your email to hear when Oscar is ready to plan, write and publish your social content.",
+  "page": "/agents/oscar/join/"
+ },
+ "36bf6cf0": {
+  "en": "Which channels do you run? (optional)",
+  "page": "/agents/oscar/join/"
+ },
+ "ff34a9d9": {
+  "en": "Free to join. No payment now. Planned price: $200 USD per person. <1>Privacy</1>",
+  "page": "/agents/oscar/join/"
+ },
+ "e6d90e1e": {
+  "en": "You are on the Oscar list. I will email you when it launches.",
+  "page": "/agents/oscar/join/"
+ },
+ "52dfbeee": {
+  "en": "About Oscar",
+  "page": "/agents/oscar/join/"
  },
  "6a48a4ae": {
   "en": "AI for Event Rental Companies — Yaro Korets",
@@ -2607,6 +2651,10 @@
   "en": "How the system connects your operation",
   "page": "/"
  },
+ "c96ee613": {
+  "en": "Pause animation",
+  "page": "/"
+ },
  "3f1c9682": {
   "en": "Illustration of the current step",
   "page": "/"
@@ -2691,12 +2739,12 @@
   "en": "CRM · calls · quotes",
   "page": "/"
  },
- "1b48d3f0": {
-  "en": "Finance",
+ "b84a7060": {
+  "en": "Client communication",
   "page": "/"
  },
- "140afbcc": {
-  "en": "margins · cash flow",
+ "2d30bdb0": {
+  "en": "calls · texts · email",
   "page": "/"
  },
  "a1fdaa6b": {
@@ -2705,6 +2753,30 @@
  },
  "e66a35f3": {
   "en": "delivery · team",
+  "page": "/"
+ },
+ "298dff72": {
+  "en": "Warehouse",
+  "page": "/"
+ },
+ "d1ab154e": {
+  "en": "stock · returns",
+  "page": "/"
+ },
+ "7a2c34cb": {
+  "en": "Logistics",
+  "page": "/"
+ },
+ "49cc1bca": {
+  "en": "routes · dispatch",
+  "page": "/"
+ },
+ "1b48d3f0": {
+  "en": "Finance",
+  "page": "/"
+ },
+ "140afbcc": {
+  "en": "margins · cash flow",
   "page": "/"
  },
  "38a8c44e": {
@@ -3711,10 +3783,6 @@
   "en": "Lead response agent",
   "page": "/start/"
  },
- "e683d8b4": {
-  "en": "Social media agent",
-  "page": "/start/"
- },
  "939951e5": {
   "en": "Join the waitlist",
   "page": "/start/"
@@ -3729,6 +3797,10 @@
  },
  "04fcbcdf": {
   "en": "You are on the list. I will email you when your agent launches.",
+  "page": "/start/"
+ },
+ "9fd29885": {
+  "en": "<1>Join the Oscar waitlist</1> Oscar is planned at $200 USD per person.",
   "page": "/start/"
  },
  "2b7543fd": {
@@ -3770,6 +3842,1414 @@
  "cf01481f": {
   "en": "Privacy",
   "page": "/start/"
+ },
+ "41f6df65": {
+  "en": "Ярослав Корець — Forward Deployed Engineer, Лос-Анджелес",
+  "page": "/uk/404.html"
+ },
+ "2069daff": {
+  "en": "Повідомлення про файли cookie",
+  "page": "/uk/404.html"
+ },
+ "cc91be07": {
+  "en": "Щось пішло не так. Напишіть, будь ласка, на <1>yaroslav@korets.net</1>.",
+  "page": "/uk/404.html"
+ },
+ "73bbc5da": {
+  "en": "Кейс: Stretch Tent",
+  "page": "/uk/404.html"
+ },
+ "55ea9f75": {
+  "en": "Повне CV →",
+  "page": "/uk/404.html"
+ },
+ "7f95fef1": {
+  "en": "© 2026 ЯРОСЛАВ КОРЕЦЬ · <1>КОНФІДЕНЦІЙНІСТЬ</1> · <2>НАЛАШТУВАННЯ COOKIE</2>",
+  "page": "/uk/404.html"
+ },
+ "aaecd322": {
+  "en": "Без реклами. З вашої згоди файли cookie допомагають мені бачити, які сторінки корисні (Google Analytics).<1>Конфіденційність</1>",
+  "page": "/uk/404.html"
+ },
+ "e5e3b718": {
+  "en": "Figaro: ШІ-агент з обробки звернень для Claude і ChatGPT",
+  "page": "/uk/agents/figaro/"
+ },
+ "783a496c": {
+  "en": "Figaro — ШІ-агент, який відповідає на звернення з Yelp, форм сайту, дзвінків і повідомлень, нагадує про себе і веде CRM. Список очікування хмарної версії.",
+  "page": "/uk/agents/figaro/"
+ },
+ "31dc8dfc": {
+  "en": "Заповнення списку очікування Figaro",
+  "page": "/uk/agents/figaro/"
+ },
+ "9b1263fb": {
+  "en": "Yelp, форма на сайті та телефонні дзвінки",
+  "page": "/uk/agents/figaro/"
+ },
+ "d8a7ad5b": {
+  "en": "Figaro · Агент з обробки звернень · Список очікування",
+  "page": "/uk/agents/figaro/"
+ },
+ "42217ef2": {
+  "en": "Figaro за лічені хвилини відповідає на нові звернення з Yelp, вашого сайту, дзвінків і повідомлень, не дає розмові обірватися і записує все в CRM. Він обробляє звернення моєї власної компанії. Хмарна версія відкриється, коли у списку збереться 10 компаній.",
+  "page": "/uk/agents/figaro/"
+ },
+ "a2836f4d": {
+  "en": "Записатися до списку Figaro",
+  "page": "/uk/agents/figaro/"
+ },
+ "5b9179ce": {
+  "en": "Ви у списку Figaro. Я напишу вам, коли він відкриється.",
+  "page": "/uk/agents/figaro/"
+ },
+ "9a9e5600": {
+  "en": "Що робить Figaro",
+  "page": "/uk/agents/figaro/"
+ },
+ "14830b2e": {
+  "en": "Звернення з Yelp і форм сайту",
+  "page": "/uk/agents/figaro/"
+ },
+ "b46f2be7": {
+  "en": "Усе в CRM",
+  "page": "/uk/agents/figaro/"
+ },
+ "2ca34c4f": {
+  "en": "Просить залишити відгук у Google, коли роботу виконано",
+  "page": "/uk/agents/figaro/"
+ },
+ "97f10c1a": {
+  "en": "2. Підключіть Figaro",
+  "page": "/uk/agents/figaro/"
+ },
+ "8065f1a4": {
+  "en": "Додайте його як конектор до свого Claude або ChatGPT і увійдіть у свої акаунти.",
+  "page": "/uk/agents/figaro/"
+ },
+ "4eb78fa3": {
+  "en": "Ви погоджуєте план і ліміти. Figaro працює в їхніх межах.",
+  "page": "/uk/agents/figaro/"
+ },
+ "55ec1dcf": {
+  "en": "Figaro зараз у ранньому доступі. Сьогодні він обробляє звернення Stretch Tent: Yelp, форми сайту, дзвінки та повідомлення, голосовий агент і CRM — усе англійською. Напишіть у формі, звідки надходять ваші звернення.",
+  "page": "/uk/agents/figaro/"
+ },
+ "17c95c61": {
+  "en": "Figaro не встановлює ціни і не надсилає рахунки. Гроші та обіцянки клієнтові залишаються за власником.",
+  "page": "/uk/agents/figaro/"
+ },
+ "c505b5b9": {
+  "en": "Список очікування Hunter →",
+  "page": "/uk/agents/figaro/"
+ },
+ "e65cd027": {
+  "en": "Список очікування Marco →",
+  "page": "/uk/agents/figaro/"
+ },
+ "5be865e4": {
+  "en": "Список очікування Oscar →",
+  "page": "/uk/agents/figaro/"
+ },
+ "19f3fabe": {
+  "en": "Запитання про Figaro",
+  "page": "/uk/agents/figaro/"
+ },
+ "762c5096": {
+  "en": "Коли відкриється Figaro?",
+  "page": "/uk/agents/figaro/"
+ },
+ "914cbae4": {
+  "en": "Ви додаєте Figaro як конектор до свого Claude або ChatGPT і входите у свої акаунти. Далі спілкуєтеся з ним простими словами — текстом чи голосом. Перші кілька компаній я підключу особисто.",
+  "page": "/uk/agents/figaro/"
+ },
+ "fdc05641": {
+  "en": "Якими мовами спілкується Figaro?",
+  "page": "/uk/agents/figaro/"
+ },
+ "d7b57873": {
+  "en": "Я Ярослав Корець. Figaro — один з агентів, на яких працюють мої власні компанії; цих самих агентів я продаю клієнтам через Growth Control.",
+  "page": "/uk/agents/figaro/"
+ },
+ "7ee2ed49": {
+  "en": "Figaro відкриється, коли збереться 10 компаній.",
+  "page": "/uk/agents/figaro/"
+ },
+ "9e731ac8": {
+  "en": "Hunter: ШІ-агент платної реклами для Claude і ChatGPT",
+  "page": "/uk/agents/hunter/"
+ },
+ "4375e62a": {
+  "en": "Hunter — ШІ-агент, який досліджує ринок, створює і веде платну рекламу в межах ваших бюджетів. Список очікування хмарної версії для Claude або ChatGPT.",
+  "page": "/uk/agents/hunter/"
+ },
+ "728d87a9": {
+  "en": "Заповнення списку очікування Hunter",
+  "page": "/uk/agents/hunter/"
+ },
+ "8351992a": {
+  "en": "Демо дашборда Hunter на синтетичних даних",
+  "page": "/uk/agents/hunter/"
+ },
+ "f055ff39": {
+  "en": "Ілюстрація чату з Hunter",
+  "page": "/uk/agents/hunter/"
+ },
+ "d20a0d3f": {
+  "en": "Hunter · Агент платної реклами · Список очікування",
+  "page": "/uk/agents/hunter/"
+ },
+ "dc862f81": {
+  "en": "Агент платної реклами, яким ви керуєте з <1>Claude або ChatGPT.</1>",
+  "page": "/uk/agents/hunter/"
+ },
+ "550b0f81": {
+  "en": "Hunter досліджує ваш ринок, пропонує стратегію, а потім створює і веде рекламні кампанії в межах бюджетів, які ви задали. Він веде рекламу моїх власних компаній. Хмарна версія відкриється, коли у списку збереться 10 компаній.",
+  "page": "/uk/agents/hunter/"
+ },
+ "4f6f36fe": {
+  "en": "Записатися до списку Hunter",
+  "page": "/uk/agents/hunter/"
+ },
+ "4ac61089": {
+  "en": "Реклама в ChatGPT (OpenAI)",
+  "page": "/uk/agents/hunter/"
+ },
+ "1eb3a906": {
+  "en": "Ви у списку Hunter. Я напишу вам, коли він відкриється.",
+  "page": "/uk/agents/hunter/"
+ },
+ "155612e1": {
+  "en": "Що робить Hunter",
+  "page": "/uk/agents/hunter/"
+ },
+ "3f76ce01": {
+  "en": "Це справжній дашборд Hunter, який тут працює на синтетичних даних. Поклацайте: погодьте рішення, відкрийте кампанію, перейдіть до розділу Activity («Журнал дій»).",
+  "page": "/uk/agents/hunter/"
+ },
+ "eaaca5f5": {
+  "en": "Дашборд Hunter · демо-дані",
+  "page": "/uk/agents/hunter/"
+ },
+ "96863f65": {
+  "en": "Needs you («Чекає на вас»): рішення, які має ухвалити ваша команда, — кожне з рекомендацією Hunter і поясненням, що воно змінює",
+  "page": "/uk/agents/hunter/"
+ },
+ "ecae8660": {
+  "en": "Experiments («Експерименти»): гіпотеза, ціль, поточний стан і те, куди хилиться результат",
+  "page": "/uk/agents/hunter/"
+ },
+ "191e49f7": {
+  "en": "Activity: кожна зміна в рекламних акаунтах — хто попросив і хто погодив",
+  "page": "/uk/agents/hunter/"
+ },
+ "66c8b4ed": {
+  "en": "Hunter підключається до ШІ-чату, яким ви вже користуєтеся. Ви питаєте простими словами — текстом чи голосом; він читає рекламні акаунти і відповідає. Ті самі рішення з’являються в дашборді.",
+  "page": "/uk/agents/hunter/"
+ },
+ "3551fdbf": {
+  "en": "Hunter підключено",
+  "page": "/uk/agents/hunter/"
+ },
+ "86e6d9c0": {
+  "en": "<1/>Hunter · тижневий звіт",
+  "page": "/uk/agents/hunter/"
+ },
+ "9c770fc3": {
+  "en": "Витрати були близькі до плану. Emergency Repair (термінові ремонти) досі ваше найдешевше джерело лідів, і в більшість днів бюджет кампанії закінчувався до 15:00.",
+  "page": "/uk/agents/hunter/"
+ },
+ "36e9b7da": {
+  "en": "Додав 14 мінус-слів до Emergency Repair: пошук роботи, «зроби сам», опт",
+  "page": "/uk/agents/hunter/"
+ },
+ "0579decd": {
+  "en": "Призупинив 2 ключові слова в Microsoft: за 30 днів витрати були, а лідів — жодного",
+  "page": "/uk/agents/hunter/"
+ },
+ "3543f400": {
+  "en": "На вас чекає одне рішення: перенести $15 на день із Drain Cleaning (прочищення каналізації) на Emergency Repair. Воно в розділі Needs you в дашборді.",
+  "page": "/uk/agents/hunter/"
+ },
+ "51e67150": {
+  "en": "Чому Drain Cleaning така дорога?",
+  "page": "/uk/agents/hunter/"
+ },
+ "09e0a91a": {
+  "en": "<1/>Hunter · огляд пошукових запитів",
+  "page": "/uk/agents/hunter/"
+ },
+ "4d5884d5": {
+  "en": "Можу додати їх як мінус-слова. Скажіть — і я це зроблю, а зміна з’явиться в Activity.",
+  "page": "/uk/agents/hunter/"
+ },
+ "3057be95": {
+  "en": "Запитайте Hunter будь-що про вашу рекламу…",
+  "page": "/uk/agents/hunter/"
+ },
+ "f464cae6": {
+  "en": "Ілюстрація на умовних даних. Hunter працює як конектор у Claude і в ChatGPT; чат виглядає так само, як застосунок, яким ви користуєтеся.",
+  "page": "/uk/agents/hunter/"
+ },
+ "66f64dc3": {
+  "en": "2. Підключіть Hunter",
+  "page": "/uk/agents/hunter/"
+ },
+ "6f0e5663": {
+  "en": "Ви погоджуєте план і ліміти. Hunter працює в їхніх межах.",
+  "page": "/uk/agents/hunter/"
+ },
+ "b15e30f9": {
+  "en": "У моїх компаніях Hunter працює з Google Ads, Microsoft Ads, Meta, рекламою в ChatGPT, Pinterest і Yelp. Позначте у формі, де ви розміщуєте рекламу: за списком очікування я визначу, з якими платформами відкриється хмарна версія.",
+  "page": "/uk/agents/hunter/"
+ },
+ "576964fb": {
+  "en": "Відеокреативи поки недоступні: відео коштує дорожче, а результат важче контролювати, тому цю можливість додамо пізніше. Для цього можна підключити сервіс генерації відео, наприклад Higgsfield. В оголошеннях із зображеннями Hunter вже використовує ваші зображення й порівнює їхню ефективність. Генерацію зображень ми зараз додаємо.",
+  "page": "/uk/agents/hunter/"
+ },
+ "8ab4bbb5": {
+  "en": "Відповідає на нові звернення з Yelp, форм сайту, дзвінків і повідомлень і нагадує про себе, доки не отримає відповіді.",
+  "page": "/uk/agents/hunter/"
+ },
+ "dbe1aadc": {
+  "en": "Список очікування Figaro →",
+  "page": "/uk/agents/hunter/"
+ },
+ "2579a08e": {
+  "en": "Запитання про Hunter",
+  "page": "/uk/agents/hunter/"
+ },
+ "8f8447c4": {
+  "en": "Коли відкриється Hunter?",
+  "page": "/uk/agents/hunter/"
+ },
+ "2747226b": {
+  "en": "Ви додаєте Hunter як конектор до свого Claude або ChatGPT і входите у свої акаунти. Далі спілкуєтеся з ним простими словами — текстом чи голосом. Перші кілька компаній я підключу особисто.",
+  "page": "/uk/agents/hunter/"
+ },
+ "b144c025": {
+  "en": "Чи може Hunter витратити більше, ніж я дозволю?",
+  "page": "/uk/agents/hunter/"
+ },
+ "b8169605": {
+  "en": "Ні. Бюджети задаєте ви. Hunter переміщує гроші лише в їхніх межах, а зміни, що впливають на гроші або стратегію, чекають на ваше погодження.",
+  "page": "/uk/agents/hunter/"
+ },
+ "5be24b77": {
+  "en": "Ні. Hunter пояснює кожну пропозицію простими словами: що він хоче змінити, чому і чого очікує. Ви приймаєте або відхиляєте.",
+  "page": "/uk/agents/hunter/"
+ },
+ "1e9b0d27": {
+  "en": "Я Ярослав Корець. Hunter — один з агентів, на яких працюють мої власні компанії; цих самих агентів я продаю клієнтам через Growth Control.",
+  "page": "/uk/agents/hunter/"
+ },
+ "79ead653": {
+  "en": "Hunter відкриється, коли збереться 10 компаній.",
+  "page": "/uk/agents/hunter/"
+ },
+ "88159444": {
+  "en": "ШІ-агенти для Claude і ChatGPT — списки очікування | Ярослав Корець",
+  "page": "/uk/agents/"
+ },
+ "898bfdc3": {
+  "en": "Hunter, Marco, Figaro та Oscar працюють у моїх компаніях. Запишіться до списку очікування: агент відкриється як хмарний конектор, коли збереться 10 компаній.",
+  "page": "/uk/agents/"
+ },
+ "0fbeea08": {
+  "en": "У кожного агента одне завдання. Ви підключаєте його до свого Claude або ChatGPT і спілкуєтеся з ним простими словами. Я відкриваю агента, коли в його списку очікування набирається 10 компаній. Планована ціна Oscar — 200 доларів США за людину. Для інших агентів планована ціна — близько 49 доларів на місяць за компанію за кожного агента.",
+  "page": "/uk/agents/"
+ },
+ "4424601d": {
+  "en": "Список очікування Hunter",
+  "page": "/uk/agents/"
+ },
+ "37f5ef8e": {
+  "en": "Список очікування Marco",
+  "page": "/uk/agents/"
+ },
+ "beac9698": {
+  "en": "Список очікування Figaro",
+  "page": "/uk/agents/"
+ },
+ "99df7a87": {
+  "en": "Список очікування Oscar",
+  "page": "/uk/agents/"
+ },
+ "73232a9c": {
+  "en": "Спершу ці агенти працюють у моїх власних компаніях. Уся команда — на <1>growthcontrol.app</1>.",
+  "page": "/uk/agents/"
+ },
+ "e963e893": {
+  "en": "Marco: ШІ-агент холодних листів для Claude і ChatGPT",
+  "page": "/uk/agents/marco/"
+ },
+ "f3a3fe48": {
+  "en": "Marco — ШІ-агент холодних B2B-листів: репутація відправника, пошук за сигналами, листи у вашому стилі, розбір відповідей. Список очікування хмарної версії.",
+  "page": "/uk/agents/marco/"
+ },
+ "55e72fe5": {
+  "en": "Заповнення списку очікування Marco",
+  "page": "/uk/agents/marco/"
+ },
+ "bbb651be": {
+  "en": "Marco · Агент холодних листів · Список очікування",
+  "page": "/uk/agents/marco/"
+ },
+ "435949ae": {
+  "en": "Marco спершу налаштовує надсилання і стежить за ним, потім знаходить компанії, з якими є привід поговорити саме зараз, пише короткий лист у вашому стилі і сортує відповіді. Через нього йдуть холодні листи моїх власних компаній. Хмарна версія відкриється, коли у списку збереться 10 компаній.",
+  "page": "/uk/agents/marco/"
+ },
+ "e7079944": {
+  "en": "Записатися до списку Marco",
+  "page": "/uk/agents/marco/"
+ },
+ "591f7c5b": {
+  "en": "Ви у списку Marco. Я напишу вам, коли він відкриється.",
+  "page": "/uk/agents/marco/"
+ },
+ "a4e9960e": {
+  "en": "Що робить Marco",
+  "page": "/uk/agents/marco/"
+ },
+ "eaa9cfa7": {
+  "en": "Домени для надсилання, SPF, DKIM, DMARC і поштові скриньки",
+  "page": "/uk/agents/marco/"
+ },
+ "43095d13": {
+  "en": "2. Підключіть Marco",
+  "page": "/uk/agents/marco/"
+ },
+ "f176d65b": {
+  "en": "Ви погоджуєте план і ліміти. Marco працює в їхніх межах.",
+  "page": "/uk/agents/marco/"
+ },
+ "2a298811": {
+  "en": "Сьогодні Marco пише холодні листи для моїх власних компаній. Напишіть у формі, кому ви продаєте, щоб я знав, які списки й сигнали важливі насамперед.",
+  "page": "/uk/agents/marco/"
+ },
+ "377be019": {
+  "en": "Marco — не інструмент для масових розсилок. Він надсилає з кожної скриньки небагато листів на день, а недійсні та невідомі адреси прибирає до надсилання.",
+  "page": "/uk/agents/marco/"
+ },
+ "95b6316a": {
+  "en": "Запитання про Marco",
+  "page": "/uk/agents/marco/"
+ },
+ "4951151c": {
+  "en": "Коли відкриється Marco?",
+  "page": "/uk/agents/marco/"
+ },
+ "007651b1": {
+  "en": "Ви додаєте Marco як конектор до свого Claude або ChatGPT і входите у свої акаунти. Далі спілкуєтеся з ним простими словами — текстом чи голосом. Перші кілька компаній я підключу особисто.",
+  "page": "/uk/agents/marco/"
+ },
+ "5389f9c9": {
+  "en": "Чи надсилатиме Marco листи з мого основного домену?",
+  "page": "/uk/agents/marco/"
+ },
+ "6b62fc44": {
+  "en": "Чи відповідає Marco потенційним клієнтам сам?",
+  "page": "/uk/agents/marco/"
+ },
+ "ee23dcc9": {
+  "en": "Я Ярослав Корець. Marco — один з агентів, на яких працюють мої власні компанії; цих самих агентів я продаю клієнтам через Growth Control.",
+  "page": "/uk/agents/marco/"
+ },
+ "55b33fb0": {
+  "en": "Marco відкриється, коли збереться 10 компаній.",
+  "page": "/uk/agents/marco/"
+ },
+ "dd00456c": {
+  "en": "Oscar: ШІ-агент соцмереж для Claude і ChatGPT",
+  "page": "/uk/agents/oscar/"
+ },
+ "c3c10367": {
+  "en": "Oscar — ШІ-агент, який планує контент для соцмереж, пише пости у вашому стилі, публікує у ваших каналах і читає аналітику. Список очікування хмарної версії.",
+  "page": "/uk/agents/oscar/"
+ },
+ "24ef60eb": {
+  "en": "Oscar · Агент соцмереж · Список очікування",
+  "page": "/uk/agents/oscar/"
+ },
+ "211d8510": {
+  "en": "Oscar веде контент-план, пише пости у вашому стилі, публікує їх у ваших каналах і за результатами вирішує, що робити далі. Через нього я веду власні канали. Хмарна версія відкриється, коли у списку збереться 10 компаній.",
+  "page": "/uk/agents/oscar/"
+ },
+ "e198b471": {
+  "en": "Записатися до списку Oscar",
+  "page": "/uk/agents/oscar/"
+ },
+ "cbcb258e": {
+  "en": "Що робить Oscar",
+  "page": "/uk/agents/oscar/"
+ },
+ "83997d52": {
+  "en": "YouTube, Instagram, TikTok і Facebook",
+  "page": "/uk/agents/oscar/"
+ },
+ "e1d77845": {
+  "en": "2. Підключіть Oscar",
+  "page": "/uk/agents/oscar/"
+ },
+ "12061dc0": {
+  "en": "Ви погоджуєте план і ліміти. Oscar працює в їхніх межах.",
+  "page": "/uk/agents/oscar/"
+ },
+ "58fa24a5": {
+  "en": "Через Oscar я веду власні канали: YouTube, Instagram, TikTok і Facebook. Інструменти для YouTube сьогодні найповніші. Напишіть у формі, які канали ви ведете, щоб я знав, які відкривати першими.",
+  "page": "/uk/agents/oscar/"
+ },
+ "cc19a8a2": {
+  "en": "Oscar не знімає за вас, а відповіді на коментарі не входять до першої версії.",
+  "page": "/uk/agents/oscar/"
+ },
+ "967ade01": {
+  "en": "Власники та невеликі команди, які хочуть публікуватися регулярно без SMM-менеджера.",
+  "page": "/uk/agents/oscar/"
+ },
+ "234a5ee8": {
+  "en": "Запитання про Oscar",
+  "page": "/uk/agents/oscar/"
+ },
+ "b60f13c9": {
+  "en": "Коли відкриється Oscar?",
+  "page": "/uk/agents/oscar/"
+ },
+ "8c47a838": {
+  "en": "Ви додаєте Oscar як конектор до свого Claude або ChatGPT і входите у свої акаунти. Далі спілкуєтеся з ним простими словами — текстом чи голосом. Перші кілька компаній я підключу особисто.",
+  "page": "/uk/agents/oscar/"
+ },
+ "75386953": {
+  "en": "У яких каналах публікує Oscar?",
+  "page": "/uk/agents/oscar/"
+ },
+ "5c0fd91e": {
+  "en": "YouTube, Instagram, TikTok і Facebook. З відповідей у списку очікування я зрозумію, які канали відкривати першими в хмарній версії.",
+  "page": "/uk/agents/oscar/"
+ },
+ "e08748cb": {
+  "en": "Чи створює Oscar відео?",
+  "page": "/uk/agents/oscar/"
+ },
+ "7ede7345": {
+  "en": "Ні. Знімаєте ви. Oscar планує, пише, дає завдання на монтаж, публікує й аналізує результати.",
+  "page": "/uk/agents/oscar/"
+ },
+ "4a397ca1": {
+  "en": "Я Ярослав Корець. Oscar — один з агентів, на яких працюють мої власні компанії; цих самих агентів я продаю клієнтам через Growth Control.",
+  "page": "/uk/agents/oscar/"
+ },
+ "42173cc8": {
+  "en": "Oscar відкриється, коли збереться 10 компаній.",
+  "page": "/uk/agents/oscar/"
+ },
+ "678eeae2": {
+  "en": "Записатися до списку Oscar | Ярослав Корець",
+  "page": "/uk/agents/oscar/join/"
+ },
+ "1dd3e04a": {
+  "en": "Запишіться, щоб дізнатися про запуск Oscar, агента для соцмереж.",
+  "page": "/uk/agents/oscar/join/"
+ },
+ "e21cc1b8": {
+  "en": "Заповнення списку очікування Oscar",
+  "page": "/uk/agents/oscar/join/"
+ },
+ "a5c710fd": {
+  "en": "YouTube та Instagram, два відео на тиждень",
+  "page": "/uk/agents/oscar/join/"
+ },
+ "4fb4aaea": {
+  "en": "Залиште електронну адресу, щоб дізнатися, коли Oscar буде готовий планувати, писати й публікувати ваш контент у соцмережах.",
+  "page": "/uk/agents/oscar/join/"
+ },
+ "5427941e": {
+  "en": "Ви у списку Oscar. Я напишу вам, коли він відкриється.",
+  "page": "/uk/agents/oscar/join/"
+ },
+ "6291bc78": {
+  "en": "Про Oscar",
+  "page": "/uk/agents/oscar/join/"
+ },
+ "c0b18843": {
+  "en": "ШІ-агенти для прокату тентів, обладнання і всього для свят: відповідь за хвилини, розрахунки й рахунки погоджує власник. Перевірено на Stretch Tent.",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "334cdd3f": {
+  "en": "У прокаті для подій усе вирішує швидкість: дату зазвичай отримує компанія, яка першою відповіла з чітким розрахунком вартості. Я створюю ШІ-системи, що беруть на себе офісну роботу, щоб власник і бригади могли зосередитися на самій події. Створено і перевірено на Stretch Tent.",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "e7e76a34": {
+  "en": "Звернення з Yelp, сайту, дзвінків і повідомлень отримують першу відповідь за лічені хвилини.",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "538558ba": {
+  "en": "Готується за даними CRM, погоджує власник.",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "e09efa91": {
+  "en": "Що це дало Stretch Tent",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "a516425a": {
+  "en": "звернення зафіксовано в CRM із серпня 2026 року, з них 157 — лише за жовтень",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "def24615": {
+  "en": "За даними CRM Stretch Tent, 12 серпня — 6 грудня 2026 року. Це власні дані компанії, а не незалежний аудит. Час відповіді — зі зрізу CRM станом на 2 листопада 2026 року.",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "8741973d": {
+  "en": "Перша відповідь на Yelp, у формах сайту, на дзвінки та повідомлення",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "269f6b11": {
+  "en": "Чи може ШІ відповідати на звернення щодо прокату на Yelp і на сайті?",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "8a8cbded": {
+  "en": "Так. У Stretch Tent кожне звернення з Yelp, сайту, дзвінків і повідомлень отримує першу відповідь за лічені хвилини (ввічливу відмову теж), а деталі події одразу потрапляють у CRM.",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "e7972457": {
+  "en": "Підключається до CRM, телефонії та повідомлень, пошти, Yelp, Google Ads і вашого календаря. Система Stretch Tent працює на Growth Control.",
+  "page": "/uk/ai-for-event-rental-companies/"
+ },
+ "9121f323": {
+  "en": "Практичне впровадження ШІ для малого й середнього бізнесу в Лос-Анджелесі: ліди, розрахунки, CRM, рахунки, процеси — з порівнянням із початковими показниками.",
+  "page": "/uk/ai-implementation/"
+ },
+ "e9fd060d": {
+  "en": "Я Ярослав Корець, Forward Deployed Engineer у Лос-Анджелесі. Я з’єдную ваші процеси, інструменти та дані в ШІ-системи, якими ваша команда справді користується, і починаю з того одного процесу, від якого залежить прибуток.",
+  "page": "/uk/ai-implementation/"
+ },
+ "825fb9df": {
+  "en": "Ці системи спершу працюють у моїх власних компаніях і лише потім — у чиїхось інших. Кожна підключається до інструментів, які у вас уже є: CRM, телефонії, пошти, рекламних акаунтів і бухгалтерії.",
+  "page": "/uk/ai-implementation/"
+ },
+ "b44048ed": {
+  "en": "Перша відповідь на звернення із сайту, Yelp, дзвінків і повідомлень — за лічені хвилини",
+  "page": "/uk/ai-implementation/"
+ },
+ "2fcc8db4": {
+  "en": "Брифи до дзвінків і нотатки, записані в CRM",
+  "page": "/uk/ai-implementation/"
+ },
+ "ef2f4cd9": {
+  "en": "У Stretch Tent, компанії з прокату обладнання для подій у Південній Каліфорнії, де я CTO та співзасновник, маркетинг, продажі, приймання звернень і бек-офіс працюють на ШІ-агентах. Люди — лише монтажні бригади.",
+  "page": "/uk/ai-implementation/"
+ },
+ "a3d59652": {
+  "en": "<1>У роботі:</1> зараз я впроваджую ШІ-системи для CPA-фірми в Лос-Анджелесі під брендом <2>Growth Control</2>. Кейси буде опубліковано після податкового сезону 2027 року, у квітні 2027-го.",
+  "page": "/uk/ai-implementation/"
+ },
+ "b64d97a3": {
+  "en": "Читати кейс Stretch Tent →",
+  "page": "/uk/ai-implementation/"
+ },
+ "b2c28c1b": {
+  "en": "Податкові, CPA- та бухгалтерські фірми",
+  "page": "/uk/ai-implementation/"
+ },
+ "8638d393": {
+  "en": "Обсяг робіт визначаємо наперед, після того як розберемо процес. Оформлення — через моє LLC (1099) або W-2.",
+  "page": "/uk/ai-implementation/"
+ },
+ "7760cc8f": {
+  "en": "Що робить Forward Deployed Engineer?",
+  "page": "/uk/ai-implementation/"
+ },
+ "a53ffaf0": {
+  "en": "З процесів, де є обсяг, повторюваність і гроші: відповіді на звернення та повторні дотики, підготовка розрахунків вартості, нотатки з дзвінків і оновлення CRM, рахунки та відстеження оплат, планування, ведення пошукової реклами та звітність.",
+  "page": "/uk/ai-implementation/"
+ },
+ "91e3df5a": {
+  "en": "Кейс: офіс на ШІ у Stretch Tent — Ярослав Корець",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "56b51c2b": {
+  "en": "Офіс Stretch Tent, прокату обладнання для подій у Південній Каліфорнії, працює на ШІ-агентах: 261 звернення, замовлень на $41 250, люди — лише монтажні бригади.",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "2a18e23a": {
+  "en": "<1></1>КЕЙС · STRETCH TENT · ЛОС-АНДЖЕЛЕС",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "fa46e9a7": {
+  "en": "У Stretch Tent маркетинг, продажі, приймання звернень, бек-офіс і щоденна операційна робота тримаються на агентах Growth Control. Люди тут — лише власник, який погоджує важливе, і бригади, що монтують тенти.",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "46c865b9": {
+  "en": "Перше впровадження Growth Control",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "e9f47245": {
+  "en": "Atticus · у планах",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "0c09a8f0": {
+  "en": "звернення зафіксовано в CRM",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "f3e1aae5": {
+  "en": "За даними CRM Stretch Tent, 12 серпня — 6 грудня 2026 року; час відповіді — зі зрізу CRM станом на 2 листопада 2026 року. Це власне впровадження, а не незалежний відгук. Жодних показників конверсії «до і після» чи ROI я не заявляю.",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "950a9d48": {
+  "en": "CRM + власник",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "83a15cf4": {
+  "en": "Перейти на сайт Stretch Tent",
+  "page": "/uk/case/stretch-tent/"
+ },
+ "d2e353aa": {
+  "en": "Ярослав Корець (Yaro Korets) — CV, Forward Deployed Engineer",
+  "page": "/uk/cv/"
+ },
+ "6ed65732": {
+  "en": "CV Ярослава Корця (Yaro Korets), Forward Deployed Engineer і засновника Growth Control. Практичне впровадження ШІ для податкових, CPA- та бухгалтерських фірм.",
+  "page": "/uk/cv/"
+ },
+ "7461c327": {
+  "en": "CV · ЯРОСЛАВ КОРЕЦЬ · ЛОС-АНДЖЕЛЕС",
+  "page": "/uk/cv/"
+ },
+ "eaab4392": {
+  "en": "Forward Deployed Engineer. Засновник Growth Control, CTO та співзасновник Stretch Tent. Я веду практичне впровадження ШІ для податкових, CPA- та бухгалтерських фірм і спираюся на двадцять років досвіду засновника й керівника.",
+  "page": "/uk/cv/"
+ },
+ "1c157ba3": {
+  "en": "Завантажити CV (PDF)",
+  "page": "/uk/cv/"
+ },
+ "326553f4": {
+  "en": "Я працюю з CPA-фірмою в Лос-Анджелесі над клієнтськими процесами, зокрема власноруч налаштовую роботу з Canopy Smart Intake і Smart Delivery. Також налаштовував процеси в TaxDome.",
+  "page": "/uk/cv/"
+ },
+ "84cec052": {
+  "en": "людей в IT-холдингу, де я був COO",
+  "page": "/uk/cv/"
+ },
+ "290c469f": {
+  "en": "ШІ-агентів у Growth Control",
+  "page": "/uk/cv/"
+ },
+ "c5b11635": {
+  "en": "Засновник — Growth Control",
+  "page": "/uk/cv/"
+ },
+ "bd6e7bd7": {
+  "en": "Створюю і впроваджую ШІ-процеси для операційної роботи клієнтів: з’єдную рекламу, звернення, CRM, дзвінки, розрахунки вартості та повторні дотики.",
+  "page": "/uk/cv/"
+ },
+ "16371a08": {
+  "en": "CTO та співзасновник — Stretch Tent",
+  "page": "/uk/cv/"
+ },
+ "3c6b5297": {
+  "en": "Stretch Tent почав роботу в Україні у 2017 році, а в травні 2026-го — у Південній Каліфорнії. Growth Control створено і перевірено в каліфорнійській компанії.",
+  "page": "/uk/cv/"
+ },
+ "7d545f6f": {
+  "en": "Співзасновник і CEO — KPI Creatives",
+  "page": "/uk/cv/"
+ },
+ "0dee1f7b": {
+  "en": "Співзасновник — ADUscale",
+  "page": "/uk/cv/"
+ },
+ "0beacb5f": {
+  "en": "Із січня 2026 року — CEO. Створив продукт і перевірив попит. ADUscale припинив діяльність у червні 2026 року.",
+  "page": "/uk/cv/"
+ },
+ "be44f6e3": {
+  "en": "COO — Govitall (IT-холдинг)",
+  "page": "/uk/cv/"
+ },
+ "641cb997": {
+  "en": "Операційний директор IT-холдингу на 400+ людей із багатомільйонним ARR; відповідав за операційну роботу всіх компаній портфеля.",
+  "page": "/uk/cv/"
+ },
+ "6137ee09": {
+  "en": "Віцепрезидент, управління нерухомістю — Zezman",
+  "page": "/uk/cv/"
+ },
+ "6dda61b7": {
+  "en": "Засновник і CEO — Ebola Communications",
+  "page": "/uk/cv/"
+ },
+ "c5c00976": {
+  "en": "Вивів агенцію вірусного маркетингу до трійки найкращих digital-агенцій України і продав її рекламному холдингу. Очолював об’єднану компанію приблизно на 100 людей і повністю відповідав за P&L.",
+  "page": "/uk/cv/"
+ },
+ "8a2abc2f": {
+  "en": "Робочий простір на Markdown на власному сервері, що замінив Basecamp",
+  "page": "/uk/cv/"
+ },
+ "05ed1a24": {
+  "en": "PPC-агент, що працює безперервно; кожну зміну погоджує людина",
+  "page": "/uk/cv/"
+ },
+ "e8571e9f": {
+  "en": "Агент для керування YouTube-каналом на власному сервері",
+  "page": "/uk/cv/"
+ },
+ "4574cee2": {
+  "en": "SaaS → власний сервер",
+  "page": "/uk/cv/"
+ },
+ "53a56e8e": {
+  "en": "Frame.io, DocuSign, Calendly та CRM перенесено на власну інфраструктуру",
+  "page": "/uk/cv/"
+ },
+ "28f63051": {
+  "en": "Президент Ukrainian Burners Inc., організації зі статусом 501(c)(3). Засновник Kurenivka, першого українського табору на Burning Man. Під час війни перевіз родину через три країни.",
+  "page": "/uk/cv/"
+ },
+ "5e6866fc": {
+  "en": "Через моє LLC (1099) або W-2",
+  "page": "/uk/cv/"
+ },
+ "706a759e": {
+  "en": "Один сервер, один периметр (edge), один логін: кожен застосунок стоїть за Cloudflare Access із біометричним другим фактором. Я сам собі DevOps — від DNS і TLS до контейнерів, баз даних і резервних копій.",
+  "page": "/uk/cv/"
+ },
+ "a5f91acf": {
+  "en": "Хмара та edge",
+  "page": "/uk/cv/"
+ },
+ "a6201f0d": {
+  "en": "Zero Trust Access + біометрія",
+  "page": "/uk/cv/"
+ },
+ "6b425555": {
+  "en": "MCP-шлюз",
+  "page": "/uk/cv/"
+ },
+ "d5cc1f16": {
+  "en": "Telegram-боти",
+  "page": "/uk/cv/"
+ },
+ "9e2545c6": {
+  "en": "Ярослав Корець (Yaro Korets) — Forward Deployed Engineer",
+  "page": "/uk/"
+ },
+ "2d0d71e7": {
+  "en": "Ярослав Корець — Forward Deployed Engineer у Лос-Анджелесі, засновник Growth Control. Впроваджує ШІ-процеси для податкових, CPA- та бухгалтерських фірм.",
+  "page": "/uk/"
+ },
+ "e9944897": {
+  "en": "Stretch-тент над фестивальною сценою вночі, перед нею натовп",
+  "page": "/uk/"
+ },
+ "464aebaa": {
+  "en": "Табір Kurenivka згори: білі гексаюрти навколо спільної площі в Блек-Рок-Сіті",
+  "page": "/uk/"
+ },
+ "b7c0200e": {
+  "en": "Арт-кар Blue Bull на плаї під нічним небом",
+  "page": "/uk/"
+ },
+ "6c041606": {
+  "en": "Я створюю і впроваджую ШІ-процеси для податкових, CPA- та бухгалтерських фірм.",
+  "page": "/uk/"
+ },
+ "f5871b6c": {
+  "en": "Докладніше про Growth Control<1/>",
+  "page": "/uk/"
+ },
+ "0a7c4cb8": {
+  "en": "ЗАСНОВНИК GROWTH CONTROL · CTO ТА СПІВЗАСНОВНИК STRETCH TENT",
+  "page": "/uk/"
+ },
+ "f981ad26": {
+  "en": "CRM · дзвінки · розрахунки",
+  "page": "/uk/"
+ },
+ "bd84c064": {
+  "en": "дзвінки · SMS · пошта",
+  "page": "/uk/"
+ },
+ "abff244a": {
+  "en": "З’єднуємо рекламу, CRM, дзвінки та розрахунки",
+  "page": "/uk/"
+ },
+ "4812b3b9": {
+  "en": "Перш ніж потрапити до клієнта, Growth Control проходить розробку і перевірку в реальній компанії, що працює щодня.",
+  "page": "/uk/"
+ },
+ "1fad3d05": {
+  "en": "З’єднує рекламу, звернення, CRM, дзвінки, розрахунки вартості та повторні дотики в один налагоджений процес продажів.",
+  "page": "/uk/"
+ },
+ "4b402b82": {
+  "en": "Як працює Growth Control<1/>",
+  "page": "/uk/"
+ },
+ "f127716c": {
+  "en": "CTO ТА СПІВЗАСНОВНИК",
+  "page": "/uk/"
+ },
+ "f455997b": {
+  "en": "Stretch Tent почав роботу в Україні у 2017 році, а в травні 2026-го запустив прокат і продаж тентів у Південній Каліфорнії. Саме тут створено і перевірено Growth Control.",
+  "page": "/uk/"
+ },
+ "0d791f1a": {
+  "en": "GROWTH CONTROL · КОМАНДА ШІ-АГЕНТІВ",
+  "page": "/uk/"
+ },
+ "c34f7d04": {
+  "en": "У кожного агента одне завдання на шляху від пошуку клієнта до оплати, і він передає роботу наступному. Спершу все створено і перевірено на Stretch Tent. Усе, що стосується грошей або зобов’язань перед клієнтом, чекає на погодження власника.",
+  "page": "/uk/"
+ },
+ "cf9cdd97": {
+  "en": "Код на GitHub<1/>",
+  "page": "/uk/"
+ },
+ "048ad1c1": {
+  "en": "Податкові дедлайни США, відстрочки через стихійні лиха, ставки та нормативні акти IRS — для податкових, CPA- та бухгалтерських фірм і їхніх ШІ-асистентів. ШІ щодня стежить за офіційними джерелами; кожен рядок веде до документа, з якого його взято.",
+  "page": "/uk/"
+ },
+ "36ec5c39": {
+  "en": "Відстрочка через стихійне лихо · IRS / FEMA",
+  "page": "/uk/"
+ },
+ "1c5b4c5c": {
+  "en": "Інфляційні коригування · Rev. Proc.",
+  "page": "/uk/"
+ },
+ "27e07448": {
+  "en": "Остаточні та запропоновані правила · Federal Register",
+  "page": "/uk/"
+ },
+ "851b53fa": {
+  "en": "<1></1>CRM · САМОСТІЙНІ ПОДАТКОВІ ФАХІВЦІ",
+  "page": "/uk/"
+ },
+ "9ab6b47c": {
+  "en": "Behind the Tax CRM для самостійних фахівців<1/>",
+  "page": "/uk/"
+ },
+ "29058950": {
+  "en": "Сторінка технології Behind the Tax Engine<1/>",
+  "page": "/uk/"
+ },
+ "30296a28": {
+  "en": "Від журналістики до агенцій, будівництва та Burning Man: кожен розділ додав щось до того, як я сьогодні створюю системи.",
+  "page": "/uk/"
+ },
+ "99346c30": {
+  "en": "Повне CV<1/>",
+  "page": "/uk/"
+ },
+ "aa81715e": {
+  "en": "Заснував агенцію вірусного маркетингу і вивів її до трійки найкращих digital-агенцій України. Продав її рекламному холдингу — це був перший екзит — і залишився працювати за контрактом.",
+  "page": "/uk/"
+ },
+ "905e4707": {
+  "en": "Burning Man і спільнота",
+  "page": "/uk/"
+ },
+ "75bfd413": {
+  "en": "Заснував Ukrainian Burners Community та громадську організацію в Україні. Зараз я президент Ukrainian Burners Inc., організації зі статусом 501(c)(3). Керую табором Kurenivka, заснував арт-кар Blue Bull і виступаю як діджей.",
+  "page": "/uk/"
+ },
+ "6f4bd9fd": {
+  "en": "Стартапи, консалтинг і керівні посади в IT. Девелопмент нерухомості на посаді віцепрезидента будівельного холдингу. Організація подій.",
+  "page": "/uk/"
+ },
+ "95a84529": {
+  "en": "Керівні посади в IT",
+  "page": "/uk/"
+ },
+ "997fde47": {
+  "en": "Закрив KPI Creatives, прибуткову агенцію, щоб повністю зосередитися на бізнесі, побудованому на ШІ. Заснував Growth Control і залишаюся CTO та співзасновником Stretch Tent.",
+  "page": "/uk/"
+ },
+ "d0a8f4f9": {
+  "en": "КУЛЬТУРА І СПІЛЬНОТА · BURNING MAN",
+  "page": "/uk/"
+ },
+ "f256bed2": {
+  "en": "Перший офіційний український табір на Burning Man. Його заснували у 2017 році вісімдесят українців, більшість із яких їхали туди вперше. <1>Курінь</1> — це козацький табір, дім, який носиш із собою; так само й наші гексаюрти стоять довкола спільної площі.",
+  "page": "/uk/"
+ },
+ "a3623822": {
+  "en": "2027-й — десятий рік і поки що останній берн: фінальний табір на 60 людей навколо Blue Bull.",
+  "page": "/uk/"
+ },
+ "06f7e60a": {
+  "en": "Бик Марії Примаченко, що став двоповерховим арт-каром і рухомою сценою. Понад 20 виступів, серед них — Benny Benassi. Останній виїзд — у 2027-му.",
+  "page": "/uk/"
+ },
+ "ec2e56fd": {
+  "en": "Того року пустелі не було. Спільнота організувала Ukrainian Refugee Support Initiative та безкоштовний Kurenivka Kids Camp у Карпатах для 70 дітей, які постраждали від війни.",
+  "page": "/uk/"
+ },
+ "33918dd0": {
+  "en": "людей, для яких Kurenivka була домом",
+  "page": "/uk/"
+ },
+ "1b67ade6": {
+  "en": "дітей у Kurenivka Kids Camp",
+  "page": "/uk/"
+ },
+ "7de657e7": {
+  "en": "Знято на плаї Burning Man 2025: історія про те, як картина Марії Примаченко стала двоповерховим арт-каром, і про людей, які привезли його туди. Дату прем’єри оголосимо пізніше.",
+  "page": "/uk/"
+ },
+ "c93166b6": {
+  "en": "Організація зі статусом 501(c)(3), що стоїть за Kurenivka та Blue Bull. Виросла з Ukrainian Burners Community, заснованої у 2013 році, і працюватиме й тоді, коли табір піде на паузу.",
+  "page": "/uk/"
+ },
+ "f090f1dd": {
+  "en": "Forward Deployed Engineer · Лос-Анджелес",
+  "page": "/uk/"
+ },
+ "31b43373": {
+  "en": "Докладніше про Growth Control",
+  "page": "/uk/"
+ },
+ "19e37a66": {
+  "en": "Конфіденційність і файли cookie — Ярослав Корець",
+  "page": "/uk/privacy/"
+ },
+ "b49198e0": {
+  "en": "Які дані збирає korets.net, які файли cookie використовує і як написати мені щодо ваших даних.",
+  "page": "/uk/privacy/"
+ },
+ "66165b55": {
+  "en": "КОНФІДЕНЦІЙНІСТЬ І COOKIE",
+  "page": "/uk/privacy/"
+ },
+ "c84d58f0": {
+  "en": "<1>Запис на дзвінок.</1> Календар працює на моєму власному Cal.com за адресою book.korets.net. Коли ви записуєтеся, він отримує ваше ім’я, електронну адресу і нотатку, якщо ви її додали, та створює запрошення в календарі з посиланням на відеодзвінок.",
+  "page": "/uk/privacy/"
+ },
+ "1b24e02c": {
+  "en": "<1>Аналітика.</1> Google Analytics рахує відвідування і те, які сторінки читають. Його файли cookie встановлюються лише після вашої згоди; до того він отримує тільки анонімні сигнали без cookie. Google Analytics 4 не зберігає IP-адреси.",
+  "page": "/uk/privacy/"
+ },
+ "b633de17": {
+  "en": "<1>Журнали хостингу.</1> Сайт обслуговує Cloudflare, який обробляє стандартні дані запитів, як-от IP-адресу і тип браузера, щоб сайт працював і був захищений.",
+  "page": "/uk/privacy/"
+ },
+ "8ef3716e": {
+  "en": "Файли cookie",
+  "page": "/uk/privacy/"
+ },
+ "68a39a31": {
+  "en": "З вашої згоди Google Analytics встановлює файли cookie (наприклад, _ga), щоб відрізняти нові відвідування від повторних. Без згоди аналітичні cookie не встановлюються. Сам ваш вибір щодо cookie зберігається в локальному сховищі браузера.",
+  "page": "/uk/privacy/"
+ },
+ "c2374a23": {
+  "en": "Вбудований календар запису з book.korets.net використовує файли cookie, потрібні йому, щоб показати вільний час і зберегти ваш запис. Це функціональні cookie лише для запису, а не для відстеження, тому календар завантажується, не чекаючи на ваш вибір щодо cookie. Не хочете завантажувати його тут? Запишіться на самій сторінці запису.",
+  "page": "/uk/privacy/"
+ },
+ "e2c31e40": {
+  "en": "Змінити вибір щодо cookie",
+  "page": "/uk/privacy/"
+ },
+ "e2966343": {
+  "en": "Ви можете попросити показати, виправити або видалити дані, які я зберігаю про вас, або будь-коли відписатися. Напишіть на <1>yaroslav@korets.net</1> — я відповім протягом 30 днів.",
+  "page": "/uk/privacy/"
+ },
+ "97dc32d0": {
+  "en": "Ви підключаєте агента до свого Claude або ChatGPT і спілкуєтеся з ним простими словами. Кожен агент відкриється, коли в його списку збереться 10 компаній.",
+  "page": "/uk/start/"
+ },
+ "8e4af514": {
+  "en": "Щось пішло не так. Спробуйте ще раз або напишіть на yaroslav@korets.net.",
+  "page": "/uk/start/"
+ },
+ "2cc39c63": {
+  "en": "<1>Записатися до списку Oscar</1> Планована ціна Oscar — 200 доларів США за людину.",
+  "page": "/uk/start/"
+ },
+ "631fc864": {
+  "en": "Польова нотатка про заміну окремих SaaS-інструментів системами на власному сервері: де власна система економить гроші, а де створює нові операційні витрати.",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "65f04e34": {
+  "en": "Поділитися в LinkedIn",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "d0b1368f": {
+  "en": "Шляхи міграції із SaaS",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "34ab7f2a": {
+  "en": "ПІДТВЕРДЖЕННЯ · 4 конкретні шляхи міграції · Git як джерело істини · один MCP-шлюз · журнали витрат на рівні інструментів",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "a6ee780c": {
+  "en": "Я замінив шість SaaS-продуктів системами, які обслуговую сам",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "9fb394fc": {
+  "en": "Я замінив Basecamp, Frame.io, DocuSign, Attio, GoHighLevel і Calendly програмами, які обслуговую сам.",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "56724115": {
+  "en": "Frame.io",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "923f117f": {
+  "en": "DocuSign",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "ff31f452": {
+  "en": "Attio / GoHighLevel",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "0d7a676c": {
+  "en": "Calendly",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "3b7ec761": {
+  "en": "Замість Basecamp — робочий простір на Markdown із ШІ: Git як джерело істини, редактор у браузері та ШІ-агент для коду в кожного члена команди.",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "75962e24": {
+  "en": "Раніше компанії купували SaaS, бо власна розробка забирала забагато інженерного часу. ШІ здешевив написання інтеграцій, адаптацію інтерфейсів, документування систем і підтримку невеликих внутрішніх інструментів.",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "749b2b26": {
+  "en": "Розгортання на власному сервері повертає роботу всередину компанії. Хтось має обслуговувати Docker, зворотні проксі, TLS, резервні копії, моніторинг, оновлення та відновлення. Інтеграції так само ламаються. Сховище так само росте. За безпеку так само хтось має відповідати.",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "d0829e7f": {
+  "en": "У моїй внутрішній системі керування роботою один MCP-шлюз керує доступом, маршрутизує внутрішні ШІ-інструменти і записує в журнал аудиту кожен виклик інструменту, щоб розподіляти витрати. Такий контроль цінний, але разом із ним з’являється система, за роботу якої відповідаю я.",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "7ba56569": {
+  "en": "InspectPilot: репутація підрядника проти офіційних даних",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "5ae5de4b": {
+  "en": "Behind the Watt: як використовувати ШІ й нікого не просити йому довіряти",
+  "page": "/uk/writing/ai-build-vs-buy-line/"
+ },
+ "7329a303": {
+  "en": "Marco стежить за відправниками та відповідями. Hunter наглядає за рекламними акаунтами. Oscar поєднує аналітичні інструменти. InspectPilot упорядковує записи про інспекції. Behind the Watt перевіряє публічні документи.",
+  "page": "/uk/writing/ai-operating-principle/"
+ },
+ "e97a4d6c": {
+  "en": "Marco: чому ШІ-агент холодних листів починає з інфраструктури",
+  "page": "/uk/writing/ai-operational-last-mile/"
+ },
+ "49ae9829": {
+  "en": "Behind the Watt: ШІ з підтвердженнями — Ярослав Корець",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "17e57ff4": {
+  "en": "Behind the Watt — відкрита база доказів: ШІ виокремлює твердження з офіційних документів, а походження кожного з них і погодження людиною зберігаються.",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "24590ae7": {
+  "en": "Behind the Watt — відкрита база доказів, яку я створив, щоб відстежувати власну генерацію при дата-центрах. Її початковий набір даних — три об’єкти загальною потужністю 1,03 ГВт, робота яких підтверджена.",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "52ba4d33": {
+  "en": "Дані доступні за ліцензією CC BY 4.0 у форматах CSV, JSON, OpenAPI та через MCP лише для читання. Сенс не лише в тому, щоб опублікувати число, а й у тому, щоб доказами могли користуватися і люди, і машини.",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "af0959ed": {
+  "en": "За Behind the Watt не стоїть жодна лійка продажів. Я створив його, щоб публічно випробувати метод і щоб мої власні твердження про ШІ залишалися чесними.",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "82a07c99": {
+  "en": "<1>Перегляньте відкриту базу на behindthewatt.com</1>.",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "187b6113": {
+  "en": "Що таке Behind the Watt?",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "f450a385": {
+  "en": "Behind the Watt — відкрита база доказів про власну генерацію при дата-центрах. Вона відокремлює заявлені проєкти від об’єктів, робота яких підтверджена.",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "97354ebe": {
+  "en": "Behind the Watt публікує дані за ліцензією CC BY 4.0 у форматах CSV, JSON, OpenAPI та через MCP-інтерфейс лише для читання.",
+  "page": "/uk/writing/behind-the-watt-ai-with-receipts/"
+ },
+ "ae07d1f5": {
+  "en": "Marco: спершу інфраструктура, потім текст",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "725cc15b": {
+  "en": "Marco — ШІ-агент холодних листів: він починає з репутації відправника, перевірок доставлюваності та сигналів і лише потім пише повідомлення.",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "f8c0956f": {
+  "en": "ПІДТВЕРДЖЕННЯ · SPF/DKIM/DMARC · тести потрапляння у «Вхідні» · розбір відповідей кожні 15 хвилин · точки погодження",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "a5ae159c": {
+  "en": "Hunter: спершу правила, потім автономія",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "366e5368": {
+  "en": "Hunter безперервно веде PPC-рекламу в Google Ads і Microsoft Ads, але суттєві зміни підпорядковані письмовим правилам і потребують погодження людини.",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "5445cfa3": {
+  "en": "ПІДТВЕРДЖЕННЯ · Google Ads + Microsoft Ads · правила на основі CRM · погодження в Telegram · журнали дій",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "9389d728": {
+  "en": "Oscar: дашборд — неправильний інтерфейс",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "3975f531": {
+  "en": "Oscar — агент для керування YouTube-каналом на власному сервері: аналітика, SEO, субтитри й інструменти каналу доступні простими словами.",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "599da48d": {
+  "en": "ПІДТВЕРДЖЕННЯ · Власний сервер · кілька каналів · десятки інструментів · аналітика, SEO, субтитри, звітність",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "6f473123": {
+  "en": "InspectPilot: репутація проти офіційних даних",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "05c0ab27": {
+  "en": "InspectPilot поєднує планування інспекцій із рушієм перевірки відповідності на основі приблизно 11 млн записів про інспекції в Лос-Анджелесі за 13 років.",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "5f278352": {
+  "en": "ПІДТВЕРДЖЕННЯ · ~11 млн публічних записів · 13 років · інспекції LADBS · історія порушень та інспекцій, пройдених із першого разу",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "442dbad7": {
+  "en": "Behind the Watt: ШІ з підтвердженнями",
+  "page": "/uk/writing/built-shipped-running/"
+ },
+ "419910dc": {
+  "en": "Hunter: спершу правила, потім автономія ШІ — Ярослав Корець",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "dd25b289": {
+  "en": "Hunter: ШІ потрібні правила, точки погодження і журнали",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "f8742f53": {
+  "en": "Найскладніше завдання мого PPC-агента — не створювати кампанії, а захищати акаунт від автоматичних рішень самих платформ.",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "773e34c5": {
+  "en": "Hunter працює з Google Ads і Microsoft Ads. Він створює кампанії, стежить за результатами, знаходить проблеми і пропонує, як їх виправити. А ще пильнує рекомендації, які платформи застосовують автоматично.",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "86597553": {
+  "en": "Платформи оптимізують рекламу під власне уявлення про успіх. Hunter спирається на результати з CRM і чіткі письмові правила. Різниця суттєва, бо найдешевший клік, найвища конверсія у звіті та найкращий результат для компанії — не завжди одне й те саме.",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "71eff645": {
+  "en": "Правила Hunter записані. Тому вони доступні агентові, а людина може їх перечитати й перевірити.",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "bb433fb5": {
+  "en": "Коли Hunter бачить потребу в суттєвій зміні, він надсилає пропозицію в Telegram, де її погоджують одним дотиком. Людина погоджує кожну дію, що впливає на гроші, рекламні обіцянки або стратегію.",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "91270212": {
+  "en": "Кожна дія Hunter записується в журнал. Так зберігається історія: що агент побачив, що запропонував, хто це погодив і що сталося далі.",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "32b43fb7": {
+  "en": "Що таке Hunter?",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "5dc84f2b": {
+  "en": "Hunter — ШІ-агент, що веде PPC-рекламу в Google Ads і Microsoft Ads. Він стежить за акаунтами, пропонує зміни і передає суттєві дії людині на погодження.",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "642f090a": {
+  "en": "Oscar: чому дашборд стає неправильним інтерфейсом",
+  "page": "/uk/writing/hunter-rules-before-autonomy/"
+ },
+ "861445ff": {
+  "en": "<1/>RSS",
+  "page": "/uk/writing/"
+ },
+ "27a86333": {
+  "en": "Work Control: запущений чат — ще не виконана робота",
+  "page": "/uk/writing/"
+ },
+ "71b83fee": {
+  "en": "Шар, який я створив над Claude Code і Codex: паспорти проєктів, черга, де вирішує код, і незалежний тестувальник, без якого робота не вважається зробленою.",
+  "page": "/uk/writing/"
+ },
+ "108be9ff": {
+  "en": "InspectPilot: репутація проти офіційних даних — Ярослав Корець",
+  "page": "/uk/writing/inspectpilot-reputation-vs-record/"
+ },
+ "bfb11824": {
+  "en": "InspectPilot розв’язує обидві проблеми. Зовні це агент-консьєрж, який подає заявки і планує будівельні інспекції в Департаменті будівництва і безпеки Лос-Анджелеса. Усередині — рушій перевірки відповідності, який оцінює підрядників за тим, як вони працюють насправді.",
+  "page": "/uk/writing/inspectpilot-reputation-vs-record/"
+ },
+ "67a9547d": {
+  "en": "Багато ШІ-проєктів зупиняються, щойно документ створено. InspectPilot використовує історію документів як робочий набір даних.",
+  "page": "/uk/writing/inspectpilot-reputation-vs-record/"
+ },
+ "c1a73a60": {
+  "en": "InspectPilot не просить користувача довіряти згенерованому абзацу. Він показує дані, що стоять за сигналом.",
+  "page": "/uk/writing/inspectpilot-reputation-vs-record/"
+ },
+ "190add75": {
+  "en": "Що робить InspectPilot?",
+  "page": "/uk/writing/inspectpilot-reputation-vs-record/"
+ },
+ "63a7d336": {
+  "en": "InspectPilot подає заявки і планує інспекції LADBS, допомагає працювати із зауваженнями та документами щодо відповідності і показує сигнали про роботу підрядників на основі офіційних даних.",
+  "page": "/uk/writing/inspectpilot-reputation-vs-record/"
+ },
+ "d357d5ad": {
+  "en": "Marco: спершу інфраструктура, потім текст — Ярослав Корець",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "3f711989": {
+  "en": "Усі створюють ШІ, який пише листи. Marco починає із шару, що вирішує, чи варто цьому повідомленню взагалі з’являтися і чи воно дійде до адресата.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "6ff73a5a": {
+  "en": "Marco — мій автономний агент холодних листів. Назовні видно персоналізований текст, але текст система створює чи не в останню чергу.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "d32db15b": {
+  "en": "Спершу Marco створює і контролює шар надсилання: додаткові домени, SPF, DKIM, DMARC, поштові скриньки, прогрів, тести потрапляння у «Вхідні», ліміти на кожну скриньку та перевірки репутації. Жодна кампанія не стартує, доки відправники не пройдуть усі ці перевірки.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "018cd6bf": {
+  "en": "Більшість систем для холодних листів починає зі списку посад. Marco шукає зміну в компанії: перестановки в керівництві, найм, залучене фінансування, ознаки зацікавленості на сайті, нові дозволи чи іншу подію, яка дає привід поговорити саме зараз.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "62fdc193": {
+  "en": "Потенційних клієнтів він збирає з комерційних баз, LinkedIn, сайтів компаній, сайтів вакансій, галузевих каталогів, а також із публічних і власних даних. Він оцінює їх і прибирає дублікати ще до початку дослідження.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "7755ca44": {
+  "en": "Ця послідовність важлива. Дослідження коштує дорого. Персоналізація марна, якщо адресат не той або момент невдалий. Marco заглиблюється лише тоді, коли сигнал цього вартий.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "cb8fba83": {
+  "en": "Marco досліджує компанію, пише коротке повідомлення у стилі відправника і веде ланцюжки листів та повідомлень у LinkedIn. Кожні 15 хвилин він розбирає відповіді й позначає в Telegram ті, де є зацікавленість.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "96c27c79": {
+  "en": "Що робить Marco?",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "5f8f4813": {
+  "en": "Marco створює і контролює інфраструктуру для холодних листів, знаходить потенційних клієнтів за сигналами слушного моменту, досліджує кожну компанію, готує листи, веде ланцюжки листів і розбирає відповіді.",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "d77005f1": {
+  "en": "Чого можуть навчитися в Marco команди, які працюють із документами?",
+  "page": "/uk/writing/marco-infrastructure-before-ai-copy/"
+ },
+ "10b5191e": {
+  "en": "Oscar: чому дашборд — неправильний інтерфейс — Ярослав Корець",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "89edfee2": {
+  "en": "Я перестав відкривати YouTube Studio",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "268ae1b5": {
+  "en": "Oscar — мій агент для керування YouTube-каналом, розгорнутий на власному сервері. Він відкриває доступ до десятків інструментів: аналітика, пошук і SEO, керування каналом, субтитри та масова звітність.",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "4d12a330": {
+  "en": "Oscar так само потребує чітко визначених джерел даних, стабільних контрактів інструментів, дозволів на канали і точного визначення кожної метрики. Прості слова — це інтерфейс, а не база даних.",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "f3374b6c": {
+  "en": "Що таке Oscar?",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "0974f854": {
+  "en": "Oscar — агент для керування YouTube-каналом на власному сервері: він дає змогу простими словами звертатися до аналітики, SEO, керування каналом, субтитрів та інструментів масової звітності.",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "41f05519": {
+  "en": "Команді потрібні чітко визначені власники джерел, визначення метрик, дозволи і стабільні інструменти або API. Природна мова не виправить модель даних, якої ніхто не визначив.",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "f37836a5": {
+  "en": "Чим це корисно за межами YouTube?",
+  "page": "/uk/writing/oscar-dashboard-wrong-interface/"
+ },
+ "29c97b2f": {
+  "en": "Work Control: ШІ-агенти в багатьох проєктах — Ярослав Корець",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "11c27629": {
+  "en": "Work Control — шар над Claude Code і Codex: паспорти проєктів, черга, де вирішує код, і незалежний тестувальник, без якого робота не вважається зробленою.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "c2a982a0": {
+  "en": "Схема: Work Control розташований між власником і ШІ-агентами. Інструкції йдуть униз, докази повертаються нагору.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "47ab9c74": {
+  "en": "СИСТЕМНА НОТАТКА · WORK CONTROL",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "2ff3ebe5": {
+  "en": "Я веду дванадцять проєктів із ШІ-агентами в кількох інструментах. Work Control — це шар, який показує мені, що зроблено, що чекає на мене і що може рухатися без мене.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "f716fa2d": {
+  "en": "Я веду дванадцять проєктів, і чималу частину практичної роботи в них виконують ШІ-агенти: Claude Code, Codex, ChatGPT. Кожен із цих інструментів добре працює в межах власної розмови. Але жоден не знає, що роблять інші.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "5ff4a4dc": {
+  "en": "Вузьким місцем були не моделі, а я. Work Control — система, яку я створив, щоб це змінити.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "00855f08": {
+  "en": "Work Control не замінює ні Claude Code, ні Codex. Він стоїть над ними і робить три речі: пам’ятає, що вирішено в кожному проєкті, визначає, що можна запускати просто зараз, і фіксує, що доведено.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "f522b4e8": {
+  "en": "WORK CONTROL",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "ded29857": {
+  "en": "GitHub → продакшен",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "77aa9d05": {
+  "en": "Кожну сесію агент починає з реєстрації у Work Control. У відповідь він отримує паспорт проєкту, перелік іншої роботи, яка триває в цьому проєкті, і попередження, якщо збирається щось продублювати.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "d4551970": {
+  "en": "Work Control — це один Cloudflare Worker із базою даних SQLite. Агенти звертаються до нього через 41 інструмент за протоколом Model Context Protocol. Невеликі хуки звітують із мого Mac, а спостерігач читає GitHub. Екранів лише два: дашборд і дайджест у Telegram.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "f17d0032": {
+  "en": "Агенти працюють на підписках, за які я й так плачу. API-ключі моделей не потрібні.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "907d92a7": {
+  "en": "Що таке Work Control?",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "9a9efbec": {
+  "en": "Work Control — шар керування над ШІ-агентами для коду. Він веде єдиний реєстр усієї роботи агентів у всіх проєктах, версіонований паспорт рішень для кожного проєкту і чергу, яка проводить кожен робочий пакет від брифу до результату, перевіреного на продакшені.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "d5ad4a3d": {
+  "en": "Чи замінює він Claude Code або Codex?",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
+ },
+ "49e0868e": {
+  "en": "У нинішньому вигляді — ні. Work Control — система для одного власника. Але ідеї можна перенести на команду: письмові рішення з номерами, черга, де вирішує код, і приймання роботи не автором, а кимось іншим.",
+  "page": "/uk/writing/work-control-ai-agents-across-projects/"
  },
  "9c44ead0": {
   "en": "AI Changed the Build-vs.-Buy Line — Yaro Korets",
@@ -3871,32 +5351,16 @@
   "en": "Primary reason",
   "page": "/writing/ai-build-vs-buy-line/"
  },
- "56724115": {
-  "en": "Frame.io",
-  "page": "/writing/ai-build-vs-buy-line/"
- },
  "91c797e1": {
   "en": "Own the workflow and storage layer",
-  "page": "/writing/ai-build-vs-buy-line/"
- },
- "923f117f": {
-  "en": "DocuSign",
   "page": "/writing/ai-build-vs-buy-line/"
  },
  "fa7f7343": {
   "en": "Control the signing infrastructure",
   "page": "/writing/ai-build-vs-buy-line/"
  },
- "ff31f452": {
-  "en": "Attio / GoHighLevel",
-  "page": "/writing/ai-build-vs-buy-line/"
- },
  "27e35ee8": {
   "en": "One self-hosted customer record",
-  "page": "/writing/ai-build-vs-buy-line/"
- },
- "0d7a676c": {
-  "en": "Calendly",
   "page": "/writing/ai-build-vs-buy-line/"
  },
  "e2a10364": {
@@ -4751,10 +6215,6 @@
   "en": "Field notes on the part after the demo: source data, operational workflows, approval gates, audit logs, employee adoption, and the cost of delivering the product or service.",
   "page": "/writing/"
  },
- "861445ff": {
-  "en": "<1/>RSS",
-  "page": "/writing/"
- },
  "42724eed": {
   "en": "FEATURED SERIES · 8 FIELD NOTES",
   "page": "/writing/"
@@ -5287,10 +6747,6 @@
   "en": "decision feed · morning digest",
   "page": "/writing/work-control-ai-agents-across-projects/"
  },
- "f522b4e8": {
-  "en": "WORK CONTROL",
-  "page": "/writing/work-control-ai-agents-across-projects/"
- },
  "0104e8a1": {
   "en": "Passports",
   "page": "/writing/work-control-ai-agents-across-projects/"
@@ -5602,73 +7058,5 @@
  "767ab747": {
   "en": "← RELATED SERIES",
   "page": "/writing/work-control-ai-agents-across-projects/"
- },
- "e0e34a3e": {
-  "en": "Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when 10 businesses are on its waitlist. Oscar is planned at $200 USD per person. For the other agents, the planned price is about $49 a month per business, per agent.",
-  "page": "/agents/"
- },
- "2bac712c": {
-  "en": "When 10 businesses are on its waitlist. Building a hosted version takes real work, so I build it when there is clear demand. The signup page shows the live number.",
-  "page": "/agents/oscar/"
- },
- "51fcefd0": {
-  "en": "The planned price is $200 USD per person. Joining the waitlist costs nothing and commits you to nothing.",
-  "page": "/agents/oscar/"
- },
- "12a3e882": {
-  "en": "Leave your email. It is free, and I will email you when the hosted version is ready. The planned price is $200 USD per person.",
-  "page": "/agents/oscar/"
- },
- "b4384370": {
-  "en": "Join the Oscar waitlist | Yaro Korets",
-  "page": "/agents/oscar/join/"
- },
- "e439f7d4": {
-  "en": "Sign up to hear when Oscar, the social media agent, launches.",
-  "page": "/agents/oscar/join/"
- },
- "25bc9e59": {
-  "en": "Leave your email to hear when Oscar is ready to plan, write and publish your social content.",
-  "page": "/agents/oscar/join/"
- },
- "ff34a9d9": {
-  "en": "Free to join. No payment now. Planned price: $200 USD per person. <1>Privacy</1>",
-  "page": "/agents/oscar/join/"
- },
- "52dfbeee": {
-  "en": "About Oscar",
-  "page": "/agents/oscar/join/"
- },
- "9fd29885": {
-  "en": "<1>Join the Oscar waitlist</1> Oscar is planned at $200 USD per person.",
-  "page": "/start/"
- },
- "c96ee613": {
-  "en": "Pause animation",
-  "page": "/"
- },
- "b84a7060": {
-  "en": "Client communication",
-  "page": "/"
- },
- "2d30bdb0": {
-  "en": "calls · texts · email",
-  "page": "/"
- },
- "298dff72": {
-  "en": "Warehouse",
-  "page": "/"
- },
- "d1ab154e": {
-  "en": "stock · returns",
-  "page": "/"
- },
- "7a2c34cb": {
-  "en": "Logistics",
-  "page": "/"
- },
- "49cc1bca": {
-  "en": "routes · dispatch",
-  "page": "/"
  }
 }
