@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { createHandler, verifyStripeSignature, laDateOf } from './worker.js';
+import { createHandler, verifyStripeSignature, verifyCalcomSignature, laDateOf } from './worker.js';
 
 // Minimal in-memory D1 mock supporting consultations & stripe_events queries.
 function createMockDb() {
@@ -75,7 +75,38 @@ function createMockDb() {
               consultations.delete(bound[0]);
               return { meta: { changes: 1 } };
             }
-            return { meta: { changes: 0 } };
+            if (sql.includes("SET status = 'cancelled'")) {
+            let changes = 0;
+            for (const r of consultations.values()) {
+              if (
+                (r.cal_booking_uid === bound[1] || (bound[3] !== '' && r.id === bound[2])) &&
+                ['booked', 'paid_booking', 'paid_manual_confirm'].includes(r.status)
+              ) {
+                r.status = 'cancelled';
+                r.updated_at = bound[0];
+                changes++;
+              }
+            }
+            return { meta: { changes } };
+          }
+          if (sql.includes('UPDATE consultations SET la_day = ?, start_utc = ?, end_utc = ?, cal_booking_uid = ?')) {
+            let changes = 0;
+            for (const r of consultations.values()) {
+              if (
+                (r.cal_booking_uid === bound[5] || r.cal_booking_uid === bound[6] || (bound[8] !== '' && r.id === bound[7])) &&
+                ['booked', 'paid_booking', 'paid_manual_confirm'].includes(r.status)
+              ) {
+                r.la_day = bound[0];
+                r.start_utc = bound[1];
+                r.end_utc = bound[2];
+                r.cal_booking_uid = bound[3];
+                r.updated_at = bound[4];
+                changes++;
+              }
+            }
+            return { meta: { changes } };
+          }
+          return { meta: { changes: 0 } };
           }
           if (sql.includes('INSERT INTO consultations')) {
             const [id, la_day, start_utc, end_utc, time_zone, lang, name, email, company, notes, hold_expires_at, created_at, updated_at, checkDay, nowSec] = bound;
@@ -132,6 +163,37 @@ function createMockDb() {
             }
             return { meta: { changes } };
           }
+          if (sql.includes("SET status = 'cancelled'")) {
+            let changes = 0;
+            for (const r of consultations.values()) {
+              if (
+                (r.cal_booking_uid === bound[1] || (bound[3] !== '' && r.id === bound[2])) &&
+                ['booked', 'paid_booking', 'paid_manual_confirm'].includes(r.status)
+              ) {
+                r.status = 'cancelled';
+                r.updated_at = bound[0];
+                changes++;
+              }
+            }
+            return { meta: { changes } };
+          }
+          if (sql.includes('UPDATE consultations SET la_day = ?, start_utc = ?, end_utc = ?, cal_booking_uid = ?')) {
+            let changes = 0;
+            for (const r of consultations.values()) {
+              if (
+                (r.cal_booking_uid === bound[5] || r.cal_booking_uid === bound[6] || (bound[8] !== '' && r.id === bound[7])) &&
+                ['booked', 'paid_booking', 'paid_manual_confirm'].includes(r.status)
+              ) {
+                r.la_day = bound[0];
+                r.start_utc = bound[1];
+                r.end_utc = bound[2];
+                r.cal_booking_uid = bound[3];
+                r.updated_at = bound[4];
+                changes++;
+              }
+            }
+            return { meta: { changes } };
+          }
           return { meta: { changes: 0 } };
         },
       };
@@ -149,6 +211,8 @@ test('full lifecycle: 60m slots from 15m schedule -> 1/day checkout hold -> sign
   const fixedNow = Date.parse('2026-12-14T14:00:00.000Z'); // Mon 06:00 LA
   const db = createMockDb();
   let calBookedPayload = null;
+
+  let stripeFormBody = '';
 
   const mockFetch = async (url, init = {}) => {
     if (url.includes('/api/trpc/slots/getSchedule')) {
@@ -175,6 +239,7 @@ test('full lifecycle: 60m slots from 15m schedule -> 1/day checkout hold -> sign
       );
     }
     if (url.includes('api.stripe.com/v1/checkout/sessions')) {
+      stripeFormBody = String(init.body || '');
       return new Response(
         JSON.stringify({
           id: 'cs_live_a1B2c3D4e5F6g7H8i9J0',
@@ -240,6 +305,10 @@ test('full lifecycle: 60m slots from 15m schedule -> 1/day checkout hold -> sign
   assert.equal(checkoutRes.status, 200);
   const checkoutBody = await checkoutRes.json();
   assert.equal(checkoutBody.sessionId, 'cs_live_a1B2c3D4e5F6g7H8i9J0');
+  const stripeParams = new URLSearchParams(stripeFormBody);
+  assert.equal(stripeParams.get('payment_intent_data[receipt_email]'), 'alex@company.ua');
+  assert.equal(stripeParams.get('line_items[0][price_data][product_data][images][0]'), 'https://korets.net/img/yaro-portrait.webp');
+  assert.ok((stripeParams.get('custom_text[submit][message]') || '').includes('HutFlex LLC · korets.net'));
 
   // 3. Second checkout attempt on the same LA day is rejected with 409 day_taken (max 1 slot/day!)
   const secondReq = new Request('https://korets.net/api/consultation/checkout', {
@@ -259,9 +328,12 @@ test('full lifecycle: 60m slots from 15m schedule -> 1/day checkout hold -> sign
   assert.equal(secondRes.status, 409);
   assert.equal((await secondRes.json()).error, 'day_taken');
 
-  // 4. Signed Stripe webhook fulfills booking in book.korets.net
-  env.CALCOM_PAID_EVENT_ID = '99';
-  env.CALCOM_PAID_EVENT_SLUG = 'paid-ai-consultation-private';
+  // 4. Signed Stripe webhook fulfills booking in book.korets.net (routing UK order to UK paid eventTypeId)
+  env.CALCOM_PAID_EVENT_ID = '19';
+  env.CALCOM_PAID_EVENT_SLUG = 'biz-ai-60m-p9x4';
+  env.CALCOM_PAID_EVENT_ID_UK = '21';
+  env.CALCOM_PAID_EVENT_SLUG_UK = 'biz-ai-60m-uk-p9x4';
+  env.CALCOM_WEBHOOK_SECRET = 'mockCalcomWebhookSecret0123456789abcdef';
   const row = [...db.consultations.values()][0];
   const eventPayload = JSON.stringify({
     id: 'evt_1PaidConsultTest12345',
@@ -290,10 +362,12 @@ test('full lifecycle: 60m slots from 15m schedule -> 1/day checkout hold -> sign
   assert.equal(whRes.status, 200);
   const whBody = await whRes.json();
   assert.equal(whBody.booked, true);
-  assert.equal(calBookedPayload.eventTypeId, 99);
+  assert.equal(calBookedPayload.eventTypeId, 21);
+  assert.equal(calBookedPayload.language, 'uk');
   assert.equal(calBookedPayload.responses.email, 'alex@company.ua');
+  assert.ok(!calBookedPayload.responses.notes.includes('Компания'));
 
-  // 5. Status endpoint confirms booked state without leaking PII
+  // 5. Status endpoint confirms booked state without leaking raw email PII
   const stRes = await handler(
     new Request('https://korets.net/api/consultation/status?session_id=cs_live_a1B2c3D4e5F6g7H8i9J0'),
     env,
@@ -303,6 +377,52 @@ test('full lifecycle: 60m slots from 15m schedule -> 1/day checkout hold -> sign
   assert.equal(stBody.status, 'booked');
   assert.equal(stBody.paid, true);
   assert.equal(stBody.email, undefined);
+  assert.equal(stBody.maskedEmail, 'al***@company.ua');
+
+  // 6. Signed Cal.com BOOKING_RESCHEDULED webhook frees 2026-12-16 and locks 2026-12-17 in D1
+  const reschedBody = JSON.stringify({
+    triggerEvent: 'BOOKING_RESCHEDULED',
+    payload: {
+      uid: 'calUidRescheduled777',
+      rescheduleUid: 'calUidPaidConsult12345',
+      startTime: '2026-12-17T18:00:00.000Z',
+      endTime: '2026-12-17T19:00:00.000Z',
+      metadata: { consultationId: row.id },
+    },
+  });
+  const calSig = createHmac('sha256', env.CALCOM_WEBHOOK_SECRET).update(reschedBody).digest('hex');
+  assert.equal(await verifyCalcomSignature(env.CALCOM_WEBHOOK_SECRET, calSig, reschedBody), true);
+  const calWhRes = await handler(
+    new Request('https://korets.net/api/consultation/webhook/calcom', {
+      method: 'POST',
+      headers: { 'X-Cal-Signature-256': calSig },
+      body: reschedBody,
+    }),
+    env,
+  );
+  assert.equal(calWhRes.status, 200);
+  assert.equal((await calWhRes.json()).laDay, '2026-12-17');
+  assert.equal(row.la_day, '2026-12-17');
+  assert.equal(row.cal_booking_uid, 'calUidRescheduled777');
+
+  // 7. Signed Cal.com BOOKING_CANCELLED webhook marks row cancelled so day reopens
+  const cancelBody = JSON.stringify({
+    triggerEvent: 'BOOKING_CANCELLED',
+    payload: {
+      uid: 'calUidRescheduled777',
+    },
+  });
+  const cancelSig = createHmac('sha256', env.CALCOM_WEBHOOK_SECRET).update(cancelBody).digest('hex');
+  const cancelRes = await handler(
+    new Request('https://korets.net/api/consultation/webhook/calcom', {
+      method: 'POST',
+      headers: { 'X-Cal-Signature-256': cancelSig },
+      body: cancelBody,
+    }),
+    env,
+  );
+  assert.equal(cancelRes.status, 200);
+  assert.equal(row.status, 'cancelled');
 });
 
 test('Stripe webhook signature verification rejects tampered body and stale timestamp', async () => {
@@ -367,6 +487,10 @@ test('private 30-min DM invite route enforces INVITE_TOKEN on short /m/<code> an
     CALCOM_USER: 'korets',
     CALCOM_INVITE_EVENT_ID: '20',
     CALCOM_INVITE_EVENT_SLUG: 'private-dm-30m-k7v2',
+    CALCOM_INVITE_EVENT_ID_RU: '22',
+    CALCOM_INVITE_EVENT_SLUG_RU: 'private-dm-30m-ru-k7v2',
+    CALCOM_INVITE_EVENT_ID_UK: '23',
+    CALCOM_INVITE_EVENT_SLUG_UK: 'private-dm-30m-uk-k7v2',
   };
   const handler = createHandler({ fetcher: mockFetch, now: () => fixedNow });
 
@@ -389,10 +513,12 @@ test('private 30-min DM invite route enforces INVITE_TOKEN on short /m/<code> an
   assert.equal(enPage.headers.get('X-Robots-Tag'), 'noindex, nofollow, noarchive');
   assert.equal(enPage.headers.get('Referrer-Policy'), 'no-referrer');
   const enHtml = await enPage.text();
-  assert.ok(enHtml.includes('Meeting with Yaro Korets'));
+  assert.ok(enHtml.includes('Call with Yaro Korets'));
+  assert.ok(enHtml.includes('Personal invitation · 30 min'));
   assert.ok(enHtml.includes('New York'));
   assert.ok(enHtml.includes('Miami'));
   assert.ok(enHtml.includes('id="tz-custom-box"'));
+  assert.ok(enHtml.includes('id="done-ics-btn"'));
 
   // Russian OS renders Russian
   const ruPage = await handler(
@@ -456,6 +582,8 @@ test('private 30-min DM invite route enforces INVITE_TOKEN on short /m/<code> an
   assert.equal(bookRes.status, 200);
   const bookJson = await bookRes.json();
   assert.equal(bookJson.booked, true);
-  assert.equal(bookedInvitePayload.eventTypeId, 20);
+  assert.equal(bookedInvitePayload.eventTypeId, 23);
+  assert.equal(bookedInvitePayload.language, 'uk');
+  assert.equal(bookedInvitePayload.responses.notes, 'Партнерство');
   assert.equal(bookedInvitePayload.end, '2026-12-16T18:00:00.000Z');
 });

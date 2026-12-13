@@ -2139,6 +2139,14 @@
   "en": "Yaro Korets",
   "page": "/consultation/"
  },
+ "c4f1f036": {
+  "en": "Search any city worldwide (Toronto, Lisbon, Tokyo…)",
+  "page": "/consultation/"
+ },
+ "bbfa773e": {
+  "en": "Close",
+  "page": "/consultation/"
+ },
  "351783e8": {
   "en": "Alexandr",
   "page": "/consultation/"
@@ -2503,44 +2511,52 @@
   "en": "<1>Full deduction</1> — if after the consultation we agree on implementation, I deduct the full $200 from the project fee",
   "page": "/consultation/"
  },
- "7d53a7a5": {
-  "en": "book.korets.net · 1 slot per day",
+ "29f8013e": {
+  "en": "Google Meet · 60 minutes",
   "page": "/consultation/"
  },
- "268056a5": {
-  "en": "Personal Business Consultation · 60 min",
+ "f2424d52": {
+  "en": "Personal Business Consultation",
   "page": "/consultation/"
  },
- "7e8cf098": {
-  "en": "Payment was cancelled — nothing was charged. You can pick a time and try again.",
+ "c0618a57": {
+  "en": "Payment cancelled — nothing was charged. Pick a convenient time whenever you are ready to continue.",
   "page": "/consultation/"
  },
- "c50454cc": {
-  "en": "That day or time was just taken. Please pick another open slot.",
+ "14e0fc29": {
+  "en": "That time was just booked. Please choose another available slot.",
   "page": "/consultation/"
  },
- "15a62f24": {
-  "en": "Could not connect to the payment service. Please try again or email yaroslav@korets.net.",
+ "b4894118": {
+  "en": "Could not open the payment page. Please try again or email yaroslav@korets.net.",
   "page": "/consultation/"
  },
  "69c0258f": {
   "en": "Online payment is being activated. Please email yaroslav@korets.net with your chosen date and I will send a direct payment and calendar link.",
   "page": "/consultation/"
  },
- "b2f55b44": {
-  "en": "1. Choose an open date (<1>times in Los Angeles / Kyiv</1>):",
+ "cf1b2b72": {
+  "en": "Choose an available date",
+  "page": "/consultation/"
+ },
+ "ff6468a0": {
+  "en": "Time zone:",
+  "page": "/consultation/"
+ },
+ "d6554ee6": {
+  "en": "Change ▾",
   "page": "/consultation/"
  },
  "be3cacf9": {
   "en": "Loading live calendar availability…",
   "page": "/consultation/"
  },
- "088fb7a6": {
-  "en": "2. Choose a start time:",
+ "92a40112": {
+  "en": "Choose a start time",
   "page": "/consultation/"
  },
- "d2dc5794": {
-  "en": "Selected time:",
+ "839adf3b": {
+  "en": "Selected time",
   "page": "/consultation/"
  },
  "cf9b7706": {
@@ -2551,8 +2567,8 @@
   "en": "Booked",
   "page": "/consultation/"
  },
- "55375b57": {
-  "en": "Redirecting to Stripe Checkout…",
+ "8e3072d6": {
+  "en": "Opening payment page…",
   "page": "/consultation/"
  },
  "ab42293e": {
@@ -2571,20 +2587,44 @@
   "en": "Proceed to payment — $200",
   "page": "/consultation/"
  },
- "e5a54f2d": {
-  "en": "Secure payment via Stripe (card, Apple Pay, Google Pay) · HutFlex LLC",
+ "bb274199": {
+  "en": "Pay by card, Apple Pay, or Google Pay via Stripe · HutFlex LLC",
   "page": "/consultation/"
  },
- "2f6d6026": {
-  "en": "✓ PAYMENT CONFIRMED · $200",
+ "3b62031a": {
+  "en": "✓ $200 PAYMENT RECEIVED · MEETING SCHEDULED",
   "page": "/consultation/"
  },
- "4280e910": {
-  "en": "Your consultation is booked",
+ "2e6b6d9d": {
+  "en": "Consultation booked",
   "page": "/consultation/"
  },
- "f1ef4757": {
-  "en": "Your Stripe receipt and Google Meet calendar invite are on their way to your email. That day is now closed for other consultation bookings.",
+ "63fc632d": {
+  "en": "Before our call I will review your website and task description.",
+  "page": "/consultation/"
+ },
+ "7eb29d35": {
+  "en": "Date & time",
+  "page": "/consultation/"
+ },
+ "27463c26": {
+  "en": "Add to calendar (.ics)",
+  "page": "/consultation/"
+ },
+ "c67ea1a3": {
+  "en": "Sent to your email:",
+  "page": "/consultation/"
+ },
+ "e36b64ac": {
+  "en": "Official $200.00 receipt from Stripe (HutFlex LLC).",
+  "page": "/consultation/"
+ },
+ "c53ba976": {
+  "en": "Calendar invitation with your Google Meet link and reschedule button.",
+  "page": "/consultation/"
+ },
+ "aeab5267": {
+  "en": "If you want to send extra links or figures before the meeting, simply reply to the invitation email. If we proceed to implementation after the consultation, the full $200 is credited toward the project budget.",
   "page": "/consultation/"
  },
  "ca5031e8": {

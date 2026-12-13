@@ -71,76 +71,91 @@ const SSR_COPY = {
     htmlLang: 'uk',
     title: 'Особиста зустріч (30 хв) — Ярослав Корець',
     desc: 'Закрите запрошення на 30-хвилинну онлайн-зустріч у Google Meet із Ярославом Корцем.',
-    brandSub: 'Особисте запрошення',
-    badge: 'Персональне посилання · безкоштовно',
+    brandSub: 'korets.net',
+    badge: 'Персональне запрошення · 30 хв',
     heading: 'Зустріч із Ярославом Корцем',
-    sub: 'Оберіть зручний день і час — запрошення в календар із посиланням на Google Meet прийде автоматично на вашу пошту.',
+    sub: 'Оберіть зручний час — запрошення з посиланням на Google Meet одразу надійде на пошту.',
     pillDur: '30 хвилин',
-    stepDay: '1. Оберіть день:',
-    tzLabel: 'Ваш час:',
+    stepDay: 'Оберіть день',
+    tzLabel: 'Часовий пояс:',
     loading: 'Завантажую вільні вікна з календаря…',
-    stepTime: '2. Оберіть зручний час:',
-    pickedLabel: 'Обраний час:',
+    stepTime: 'Оберіть час',
+    pickedLabel: 'Обраний час',
     lblName: 'Ваше ім’я',
     phName: 'Олександр',
     lblEmail: 'Email (для запрошення)',
     lblNotes: 'Про що поговоримо? (необов’язково)',
     phNotes: 'Коротко напишіть тему або посилання, щоб я міг підготуватися.',
-    submit: 'Підтвердити зустріч (30 хв)',
-    fine: 'У листі з підтвердженням буде посилання на Google Meet і можливість перенести або скасувати зустріч.',
-    doneTag: '✓ Зустріч заплановано · 30 хв',
-    doneTitle: 'Запрошення надіслано на вашу пошту',
-    doneNote: 'Перевірте вхідні листи — календарне запрошення з посиланням на Google Meet уже відправлено.',
+    submit: 'Призначити зустріч',
+    fine: 'У листі з підтвердженням буде посилання на Google Meet і можливість перенести зустріч в один клік.',
+    doneTag: '✓ Зустріч у календарі',
+    doneTitle: 'Запрошення надіслано на пошту',
+    doneSub: 'Посилання на Google Meet уже в листі та події календаря.',
+    doneLblWhen: 'Дата і час',
+    doneLblFmt: 'Формат',
+    doneFmtVal: 'Google Meet · 30 хвилин',
+    doneIcsBtn: 'Додати в календар (.ics)',
+    doneNote: 'Якщо плани зміняться, у листі є посилання для перенесення в один клік. Щоб надіслати матеріали заздалегідь — просто дайте відповідь на лист.',
   },
   ru: {
     htmlLang: 'ru',
     title: 'Личная встреча (30 мин) — Ярослав Корец',
     desc: 'Закрытое приглашение на 30-минутную онлайн-встречу в Google Meet с Ярославом Корцем.',
-    brandSub: 'Личное приглашение',
-    badge: 'Персональная ссылка · бесплатно',
+    brandSub: 'korets.net',
+    badge: 'Персональное приглашение · 30 мин',
     heading: 'Встреча с Ярославом Корцем',
-    sub: 'Выберите удобный день и время — приглашение в календарь со ссылкой на Google Meet автоматически придёт на вашу почту.',
+    sub: 'Выберите удобное время — приглашение со ссылкой на Google Meet сразу придёт на почту.',
     pillDur: '30 минут',
-    stepDay: '1. Выберите день:',
-    tzLabel: 'Ваше время:',
+    stepDay: 'Выберите день',
+    tzLabel: 'Часовой пояс:',
     loading: 'Загружаю свободные окна из календаря…',
-    stepTime: '2. Выберите удобное время:',
-    pickedLabel: 'Выбранное время:',
+    stepTime: 'Выберите время',
+    pickedLabel: 'Выбранное время',
     lblName: 'Ваше имя',
     phName: 'Александр',
     lblEmail: 'Email (для приглашения)',
     lblNotes: 'О чём поговорим? (необязательно)',
     phNotes: 'Коротко напишите тему или ссылку, чтобы я мог подготовиться.',
-    submit: 'Подтвердить встречу (30 мин)',
-    fine: 'В письме с подтверждением будет ссылка на Google Meet и возможность перенести или отменить встречу.',
-    doneTag: '✓ Встреча запланирована · 30 мин',
-    doneTitle: 'Приглашение отправлено на вашу почту',
-    doneNote: 'Проверьте входящие — календарное приглашение со ссылкой на Google Meet уже отправлено.',
+    submit: 'Назначить встречу',
+    fine: 'В письме с подтверждением будет ссылка на Google Meet и возможность перенести встречу в один клик.',
+    doneTag: '✓ Встреча в календаре',
+    doneTitle: 'Приглашение отправлено на почту',
+    doneSub: 'Ссылка на Google Meet уже внутри письма и события в календаре.',
+    doneLblWhen: 'Дата и время',
+    doneLblFmt: 'Формат',
+    doneFmtVal: 'Google Meet · 30 минут',
+    doneIcsBtn: 'Добавить в календарь (.ics)',
+    doneNote: 'Если понадобится поменять время, в письме есть ссылка для переноса в один клик. Чтобы прислать материалы заранее — просто ответьте на письмо.',
   },
   en: {
     htmlLang: 'en',
-    title: 'Personal Meeting (30 min) — Yaro Korets',
+    title: 'Call with Yaro Korets (30 min)',
     desc: 'Private invitation to a 30-minute Google Meet call with Yaro Korets.',
-    brandSub: 'Private invitation',
-    badge: 'Personal invite link · complimentary',
-    heading: 'Meeting with Yaro Korets',
-    sub: 'Pick a day and time that works for you — a Google Calendar invite with a Google Meet link will be emailed right away.',
+    brandSub: 'korets.net',
+    badge: 'Personal invitation · 30 min',
+    heading: 'Call with Yaro Korets',
+    sub: 'Pick a time that works for you — a calendar invite with a Google Meet link will arrive right away.',
     pillDur: '30 minutes',
-    stepDay: '1. Select a day:',
-    tzLabel: 'Your time:',
+    stepDay: 'Select a day',
+    tzLabel: 'Time zone:',
     loading: 'Loading live availability…',
-    stepTime: '2. Select a time:',
-    pickedLabel: 'Selected time:',
+    stepTime: 'Select a time',
+    pickedLabel: 'Selected time',
     lblName: 'Your name',
     phName: 'Alex',
     lblEmail: 'Email (for calendar invite)',
     lblNotes: 'What would you like to discuss? (optional)',
     phNotes: 'A quick note or link so I have context before we talk.',
-    submit: 'Confirm 30-min meeting',
-    fine: 'Your confirmation email includes the Google Meet link plus one-click reschedule or cancel.',
-    doneTag: '✓ Meeting confirmed · 30 min',
-    doneTitle: 'Calendar invite sent to your email',
-    doneNote: 'Check your inbox for the Google Calendar invitation and Google Meet link.',
+    submit: 'Schedule meeting',
+    fine: 'Your confirmation email includes the Google Meet link plus one-click reschedule.',
+    doneTag: '✓ Meeting scheduled',
+    doneTitle: 'Invite sent to your email',
+    doneSub: 'Your Google Meet link is in the email and calendar invite.',
+    doneLblWhen: 'Date & time',
+    doneLblFmt: 'Format',
+    doneFmtVal: 'Google Meet · 30 minutes',
+    doneIcsBtn: 'Add to calendar (.ics)',
+    doneNote: 'Need a different time later? Use the one-click reschedule link in the email, or simply reply to share anything beforehand.',
   },
 };
 
@@ -325,9 +340,9 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'en', forced
       font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--ok);
-      background: rgba(52,211,153,0.1);
-      border: 1px solid rgba(52,211,153,0.28);
+      color: #C4B5FD;
+      background: rgba(139,92,246,0.14);
+      border: 1px solid rgba(167,139,250,0.34);
       border-radius: 999px;
       padding: 4px 10px;
       margin-bottom: 8px;
@@ -663,34 +678,81 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'en', forced
       font-size: 13.5px;
     }
     .done-box {
-      padding: 26px 22px;
-      border-radius: 16px;
-      background: rgba(52,211,153,0.08);
-      border: 1px solid rgba(52,211,153,0.34);
-      text-align: center;
+      padding: 26px 24px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(16,185,129,0.08), rgba(16,14,24,0.96) 58%);
+      border: 1px solid rgba(52,211,153,0.36);
+      text-align: left;
     }
     .done-tag {
-      display: inline-block;
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ok);
-      margin-bottom: 8px;
+      background: rgba(52,211,153,0.11);
+      border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
     }
     .done-box h2 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-size: 22px;
+      line-height: 1.25;
+      word-break: break-word;
     }
-    .done-when {
-      font-size: 15.5px;
-      font-weight: 600;
+    .done-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #B8B4CC;
+      line-height: 1.5;
+    }
+    .done-grid {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 9px 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 480px) {
+      .done-grid { grid-template-columns: 1fr; gap: 4px; }
+    }
+    .done-lbl {
+      color: var(--muted);
+    }
+    .done-val {
       color: #fff;
-      margin: 12px 0;
+      font-weight: 600;
+    }
+    .done-ics-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: rgba(139,92,246,0.2);
+      border: 1px solid rgba(167,139,250,0.44);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: background .15s ease;
+    }
+    .done-ics-btn:hover {
+      background: rgba(139,92,246,0.32);
     }
     .done-note {
       margin: 0;
-      font-size: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
       color: var(--muted);
       line-height: 1.55;
     }
@@ -780,8 +842,15 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'en', forced
 
       <div id="done-box" class="done-box" hidden>
         <div id="done-tag" class="done-tag" data-t="doneTag">${escAttr(meta.doneTag)}</div>
-        <h2 data-t="doneTitle">${escAttr(meta.doneTitle)}</h2>
-        <div id="done-when" class="done-when"></div>
+        <h2 id="done-title" data-t="doneTitle">${escAttr(meta.doneTitle)}</h2>
+        <p class="done-sub" data-t="doneSub">${escAttr(meta.doneSub)}</p>
+        <div class="done-grid">
+          <span class="done-lbl" data-t="doneLblWhen">${escAttr(meta.doneLblWhen)}</span>
+          <span id="done-when" class="done-val"></span>
+          <span class="done-lbl" data-t="doneLblFmt">${escAttr(meta.doneLblFmt)}</span>
+          <span class="done-val" data-t="doneFmtVal">${escAttr(meta.doneFmtVal)}</span>
+        </div>
+        <button type="button" id="done-ics-btn" class="done-ics-btn" data-t="doneIcsBtn">${escAttr(meta.doneIcsBtn)}</button>
         <p class="done-note" data-t="doneNote">${escAttr(meta.doneNote)}</p>
       </div>
     </main>
@@ -793,107 +862,128 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'en', forced
         uk: {
           locale: 'uk-UA',
           title: 'Особиста зустріч (30 хв) — Ярослав Корець',
-          brandSub: 'Особисте запрошення',
-          badge: 'Персональне посилання · безкоштовно',
+          brandSub: 'korets.net',
+          badge: 'Персональне запрошення · 30 хв',
           heading: 'Зустріч із Ярославом Корцем',
-          sub: 'Оберіть зручний день і час — запрошення в календар із посиланням на Google Meet прийде автоматично на вашу пошту.',
+          sub: 'Оберіть зручний час — запрошення з посиланням на Google Meet одразу надійде на пошту.',
           pillDur: '30 хвилин',
-          stepDay: '1. Оберіть день:',
-          stepTime: '2. Оберіть зручний час:',
+          stepDay: 'Оберіть день',
+          stepTime: 'Оберіть час',
           loading: 'Завантажую вільні вікна з календаря…',
           noSlots: 'Зараз немає вільних вікон на найближчі дні. Напишіть мені в особисті — підберемо час.',
           loadErr: 'Не вдалося завантажити календар. Оновіть сторінку за кілька секунд.',
           slotsCount: function (n) { return n + ' вільно'; },
-          pickedLabel: 'Обраний час:',
+          pickedLabel: 'Обраний час',
           lblName: 'Ваше ім’я',
           phName: 'Олександр',
           lblEmail: 'Email (для запрошення)',
           lblNotes: 'Про що поговоримо? (необов’язково)',
           phNotes: 'Коротко напишіть тему або посилання, щоб я міг підготуватися.',
-          submit: 'Підтвердити зустріч (30 хв)',
+          submit: 'Призначити зустріч',
           submitting: 'Бронюю зустріч у календарі…',
-          fine: 'У листі з підтвердженням буде посилання на Google Meet і можливість перенести або скасувати зустріч.',
+          fine: 'У листі з підтвердженням буде посилання на Google Meet і можливість перенести зустріч в один клік.',
           errFill: 'Будь ласка, вкажіть ваше ім’я та коректний email.',
           errTaken: 'Цей час щойно зайняли. Будь ласка, оберіть інший вільний слот.',
           errGeneric: 'Не вдалося завершити бронювання. Спробуйте ще раз або напишіть мені в особисті.',
-          doneTag: '✓ Зустріч заплановано · 30 хв',
-          doneTitle: 'Запрошення надіслано на вашу пошту',
-          doneNote: 'Перевірте вхідні листи — календарне запрошення з посиланням на Google Meet уже відправлено.',
-          tzLabel: 'Ваш час:',
-          tzAutoPrefix: 'Визначено:',
+          doneTag: '✓ Зустріч у календарі',
+          doneTitle: 'Запрошення надіслано на пошту',
+          doneTitleTo: function (em) { return 'Запрошення надіслано на ' + em; },
+          doneSub: 'Посилання на Google Meet уже в листі та події календаря.',
+          doneLblWhen: 'Дата і час',
+          doneLblFmt: 'Формат',
+          doneFmtVal: 'Google Meet · 30 хвилин',
+          doneIcsBtn: 'Додати в календар (.ics)',
+          doneNote: 'Якщо плани зміняться, у листі є посилання для перенесення в один клік. Щоб надіслати матеріали заздалегідь — просто дайте відповідь на лист.',
+          icsSummary: 'Ярослав Корець',
+          tzLabel: 'Часовий пояс:',
+          tzAutoPrefix: 'Часовий пояс:',
           tzManualPrefix: 'Часовий пояс:',
           tzChangeBtn: 'Змінити ▾',
-          tzSearchPh: 'Або введіть будь-яке місто світу (Toronto, Lisbon, Tokyo…)'
+          tzSearchPh: 'Пошук будь-якого міста світу (Toronto, Lisbon, Tokyo…)'
         },
         ru: {
           locale: 'ru-RU',
           title: 'Личная встреча (30 мин) — Ярослав Корец',
-          brandSub: 'Личное приглашение',
-          badge: 'Персональная ссылка · бесплатно',
+          brandSub: 'korets.net',
+          badge: 'Персональное приглашение · 30 мин',
           heading: 'Встреча с Ярославом Корцем',
-          sub: 'Выберите удобный день и время — приглашение в календарь со ссылкой на Google Meet автоматически придёт на вашу почту.',
+          sub: 'Выберите удобное время — приглашение со ссылкой на Google Meet сразу придёт на почту.',
           pillDur: '30 минут',
-          stepDay: '1. Выберите день:',
-          stepTime: '2. Выберите удобное время:',
+          stepDay: 'Выберите день',
+          stepTime: 'Выберите время',
           loading: 'Загружаю свободные окна из календаря…',
           noSlots: 'На ближайшие дни свободных окон нет. Напишите мне в личные — подберём время.',
           loadErr: 'Не удалось загрузить календарь. Обновите страницу через пару секунд.',
           slotsCount: function (n) { return n + ' свободно'; },
-          pickedLabel: 'Выбранное время:',
+          pickedLabel: 'Выбранное время',
           lblName: 'Ваше имя',
           phName: 'Александр',
           lblEmail: 'Email (для приглашения)',
           lblNotes: 'О чём поговорим? (необязательно)',
           phNotes: 'Коротко напишите тему или ссылку, чтобы я мог подготовиться.',
-          submit: 'Подтвердить встречу (30 мин)',
+          submit: 'Назначить встречу',
           submitting: 'Бронирую встречу в календаре…',
-          fine: 'В письме с подтверждением будет ссылка на Google Meet и возможность перенести или отменить встречу.',
+          fine: 'В письме с подтверждением будет ссылка на Google Meet и возможность перенести встречу в один клик.',
           errFill: 'Пожалуйста, укажите ваше имя и корректный email.',
           errTaken: 'Это время только что заняли. Пожалуйста, выберите другой свободный слот.',
           errGeneric: 'Не удалось завершить бронирование. Попробуйте ещё раз или напишите мне в личные.',
-          doneTag: '✓ Встреча запланирована · 30 мин',
-          doneTitle: 'Приглашение отправлено на вашу почту',
-          doneNote: 'Проверьте входящие — календарное приглашение со ссылкой на Google Meet уже отправлено.',
-          tzLabel: 'Ваше время:',
-          tzAutoPrefix: 'Определён:',
+          doneTag: '✓ Встреча в календаре',
+          doneTitle: 'Приглашение отправлено на почту',
+          doneTitleTo: function (em) { return 'Приглашение отправлено на ' + em; },
+          doneSub: 'Ссылка на Google Meet уже внутри письма и события в календаре.',
+          doneLblWhen: 'Дата и время',
+          doneLblFmt: 'Формат',
+          doneFmtVal: 'Google Meet · 30 минут',
+          doneIcsBtn: 'Добавить в календарь (.ics)',
+          doneNote: 'Если понадобится поменять время, в письме есть ссылка для переноса в один клик. Чтобы прислать материалы заранее — просто ответьте на письмо.',
+          icsSummary: 'Ярослав Корец',
+          tzLabel: 'Часовой пояс:',
+          tzAutoPrefix: 'Часовой пояс:',
           tzManualPrefix: 'Часовой пояс:',
           tzChangeBtn: 'Изменить ▾',
-          tzSearchPh: 'Или введите любой город мира (Toronto, Lisbon, Tokyo…)'
+          tzSearchPh: 'Поиск любого города мира (Toronto, Lisbon, Tokyo…)'
         },
         en: {
           locale: 'en-US',
-          title: 'Personal Meeting (30 min) — Yaro Korets',
-          brandSub: 'Private invitation',
-          badge: 'Personal invite link · complimentary',
-          heading: 'Meeting with Yaro Korets',
-          sub: 'Pick a day and time that works for you — a Google Calendar invite with a Google Meet link will be emailed right away.',
+          title: 'Call with Yaro Korets (30 min)',
+          brandSub: 'korets.net',
+          badge: 'Personal invitation · 30 min',
+          heading: 'Call with Yaro Korets',
+          sub: 'Pick a time that works for you — a calendar invite with a Google Meet link will arrive right away.',
           pillDur: '30 minutes',
-          stepDay: '1. Select a day:',
-          stepTime: '2. Select a time:',
+          stepDay: 'Select a day',
+          stepTime: 'Select a time',
           loading: 'Loading live availability…',
           noSlots: 'No open windows in the next few days. Message me directly and we will find a time.',
           loadErr: 'Could not load calendar availability. Please refresh in a moment.',
-          slotsCount: function (n) { return n + ' open'; },
-          pickedLabel: 'Selected time:',
+          slotsCount: function (n) { return n + ' times'; },
+          pickedLabel: 'Selected time',
           lblName: 'Your name',
           phName: 'Alex',
           lblEmail: 'Email (for calendar invite)',
           lblNotes: 'What would you like to discuss? (optional)',
           phNotes: 'A quick note or link so I have context before we talk.',
-          submit: 'Confirm 30-min meeting',
+          submit: 'Schedule meeting',
           submitting: 'Scheduling your meeting…',
-          fine: 'Your confirmation email includes the Google Meet link plus one-click reschedule or cancel.',
+          fine: 'Your confirmation email includes the Google Meet link plus one-click reschedule.',
           errFill: 'Please enter your name and a valid email address.',
           errTaken: 'That slot was just taken. Please pick another available time.',
           errGeneric: 'Could not complete booking. Please try again or reply to my message.',
-          doneTag: '✓ Meeting confirmed · 30 min',
-          doneTitle: 'Calendar invite sent to your email',
-          doneNote: 'Check your inbox for the Google Calendar invitation and Google Meet link.',
-          tzLabel: 'Your time:',
-          tzAutoPrefix: 'Auto-detected:',
-          tzManualPrefix: 'Timezone:',
+          doneTag: '✓ Meeting scheduled',
+          doneTitle: 'Invite sent to your email',
+          doneTitleTo: function (em) { return 'Invite sent to ' + em; },
+          doneSub: 'Your Google Meet link is in the email and calendar invite.',
+          doneLblWhen: 'Date & time',
+          doneLblFmt: 'Format',
+          doneFmtVal: 'Google Meet · 30 minutes',
+          doneIcsBtn: 'Add to calendar (.ics)',
+          doneNote: 'Need a different time later? Use the one-click reschedule link in the email, or simply reply to share anything beforehand.',
+          icsSummary: 'Yaro Korets',
+          tzLabel: 'Time zone:',
+          tzAutoPrefix: 'Time zone:',
+          tzManualPrefix: 'Time zone:',
           tzChangeBtn: 'Change ▾',
-          tzSearchPh: 'Or search any city / timezone worldwide (Toronto, Lisbon, Tokyo…)'
+          tzSearchPh: 'Search any city worldwide (Toronto, Lisbon, Tokyo…)'
         }
       };
 
@@ -970,7 +1060,46 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'en', forced
       var elErr = document.getElementById('form-err');
       var elFlow = document.getElementById('booking-flow');
       var elDone = document.getElementById('done-box');
+      var elDoneTitle = document.getElementById('done-title');
       var elDoneWhen = document.getElementById('done-when');
+      var elDoneIcs = document.getElementById('done-ics-btn');
+      var bookedStartIso = '';
+      var bookedEndIso = '';
+      var bookedGuestName = '';
+
+      function toIcsUtc(iso) {
+        return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      }
+
+      if (elDoneIcs) {
+        elDoneIcs.addEventListener('click', function () {
+          if (!bookedStartIso) return;
+          var c = COPY[lang];
+          var endIso = bookedEndIso || new Date(Date.parse(bookedStartIso) + 30 * 60000).toISOString();
+          var title = bookedGuestName ? c.icsSummary + ' × ' + bookedGuestName : c.icsSummary;
+          var lines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//korets.net//Booking//EN',
+            'BEGIN:VEVENT',
+            'UID:' + Date.now() + '@korets.net',
+            'DTSTAMP:' + toIcsUtc(new Date().toISOString()),
+            'DTSTART:' + toIcsUtc(bookedStartIso),
+            'DTEND:' + toIcsUtc(endIso),
+            'SUMMARY:' + title.replace(/[\r\n]/g, ' '),
+            'DESCRIPTION:Google Meet · korets.net',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+          var blob = new Blob([lines], { type: 'text/calendar;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'yaro-korets-call.ics';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+        });
+      }
 
       function tzOffsetLabel(tzName) {
         try {
@@ -1348,8 +1477,14 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'en', forced
           .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
           .then(function (res) {
             if (res.status === 200 && res.body && res.body.booked) {
+              bookedStartIso = res.body.startUtc || selectedIso;
+              bookedEndIso = res.body.endUtc || new Date(Date.parse(bookedStartIso) + 30 * 60000).toISOString();
+              bookedGuestName = name;
               elFlow.hidden = true;
-              elDoneWhen.textContent = fmtFullChosen(res.body.startUtc || selectedIso);
+              if (elDoneTitle && typeof c.doneTitleTo === 'function') {
+                elDoneTitle.textContent = c.doneTitleTo(email);
+              }
+              elDoneWhen.textContent = fmtFullChosen(bookedStartIso);
               elDone.hidden = false;
               window.scrollTo({ top: 0, behavior: 'smooth' });
               return;
