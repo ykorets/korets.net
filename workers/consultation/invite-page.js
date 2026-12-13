@@ -1,11 +1,11 @@
-// Private 30-minute DM invite page & token verification for korets.net/invite/<key>
+// Private 30-minute DM invite page & token verification for korets.net/m/<key> (and /invite/<key>)
 // Security:
 // - INVITE_TOKEN lives exclusively in Cloudflare Worker secrets (via korets-secret), never in Git.
 // - Constant-time SHA-256 comparison rejects missing/invalid keys with 404 Not Found.
 // - Strict noindex/nofollow/noarchive + Referrer-Policy: no-referrer + Cache-Control: no-store
 //   prevent search indexing and HTTP Referer leakage of the private URL.
 
-const INVITE_KEY_RE = /^[A-Za-z0-9_-]{12,128}$/;
+const INVITE_KEY_RE = /^[A-Za-z0-9_-]{5,128}$/;
 const encoder = new TextEncoder();
 
 export async function verifyInviteToken(expected, candidate) {
@@ -23,7 +23,7 @@ export async function verifyInviteToken(expected, candidate) {
 }
 
 export function parseInviteRoute(pathname) {
-  const m = /^\/(?:(uk|ru|en)\/)?invite(?:\/([^/]*))?\/?$/.exec(pathname);
+  const m = /^\/(?:(uk|ru|en)\/)?(?:m|invite)(?:\/([^/]*))?\/?$/.exec(pathname);
   if (!m) return null;
   return {
     routeLang: m[1] || null,
@@ -295,10 +295,28 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       gap: 8px;
       flex-wrap: wrap;
     }
-    .tz-note {
+    .tz-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
       font-weight: 400;
       color: var(--muted);
+    }
+    .tz-select {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #DDD9F3;
+      font-size: 12px;
+      font-family: inherit;
+      padding: 4px 8px;
+      cursor: pointer;
+      max-width: 220px;
+    }
+    .tz-select:focus {
+      outline: none;
+      border-color: var(--accent-2);
     }
     .days-grid {
       display: grid;
@@ -343,7 +361,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
     }
     .slots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
       gap: 8px;
       margin-bottom: 22px;
     }
@@ -351,10 +369,10 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px 11px;
+      padding: 11px 12px;
       color: var(--text);
       cursor: pointer;
-      text-align: left;
+      text-align: center;
       transition: border-color .15s ease, background .15s ease;
     }
     .slot-btn:hover { border-color: rgba(167,139,250,0.38); }
@@ -367,12 +385,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       display: block;
       font-size: 14.5px;
       font-weight: 650;
-    }
-    .slot-sub {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
+      white-space: nowrap;
     }
     .loading-box {
       padding: 18px;
@@ -389,6 +402,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       grid-template-columns: 1fr 1fr;
       gap: 14px;
       margin-bottom: 14px;
+      align-items: end;
     }
     @media (max-width: 560px) {
       .form-grid { grid-template-columns: 1fr; }
@@ -396,6 +410,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
     .field {
       display: flex;
       flex-direction: column;
+      justify-content: flex-end;
       gap: 6px;
     }
     .field label {
@@ -433,7 +448,8 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 12px;
       padding: 11px 14px;
       border-radius: 11px;
       background: rgba(139,92,246,0.12);
@@ -533,13 +549,15 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       <div class="pills">
         <span class="pill">⏱ <span data-t="pillDur">30 хвилин</span></span>
         <span class="pill">📹 <span>Google Meet</span></span>
-        <span class="pill">🌎 <span data-t="pillRole">Лос-Анджелес · Каліфорнія</span></span>
       </div>
 
       <div id="booking-flow">
         <div class="step-label">
           <span data-t="stepDay">1. Оберіть день:</span>
-          <span class="tz-note" id="tz-caption"></span>
+          <label class="tz-picker">
+            <span data-t="tzLabel">Ваш час:</span>
+            <select id="tz-select" class="tz-select" aria-label="Timezone"></select>
+          </label>
         </div>
 
         <div id="loading" class="loading-box" data-t="loading">Завантажую вільні вікна з календаря…</div>
@@ -583,7 +601,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       </div>
 
       <div id="done-box" class="done-box" hidden>
-        <div class="done-tag" data-t="doneTag">✓ Зустріч заплановано · 30 хв</div>
+        <div id="done-tag" class="done-tag" data-t="doneTag">✓ Зустріч заплановано · 30 хв</div>
         <h2 data-t="doneTitle">Запрошення надіслано на вашу пошту</h2>
         <div id="done-when" class="done-when"></div>
         <p class="done-note" data-t="doneNote">Перевірте вхідні листи — календарне запрошення з посиланням на Google Meet уже відправлено.</p>
@@ -602,7 +620,6 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           heading: 'Зустріч із Ярославом Корцем',
           sub: 'Оберіть зручний день і час — запрошення в календар із посиланням на Google Meet прийде автоматично на вашу пошту.',
           pillDur: '30 хвилин',
-          pillRole: 'Лос-Анджелес · Каліфорнія',
           stepDay: '1. Оберіть день:',
           stepTime: '2. Оберіть зручний час:',
           loading: 'Завантажую вільні вікна з календаря…',
@@ -624,9 +641,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           doneTag: '✓ Зустріч заплановано · 30 хв',
           doneTitle: 'Запрошення надіслано на вашу пошту',
           doneNote: 'Перевірте вхідні листи — календарне запрошення з посиланням на Google Meet уже відправлено.',
-          tzLabel: 'Час: ',
-          laShort: 'Лос-Анджелес',
-          kyivShort: 'Київ'
+          tzLabel: 'Ваш час:'
         },
         ru: {
           locale: 'ru-RU',
@@ -636,7 +651,6 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           heading: 'Встреча с Ярославом Корцем',
           sub: 'Выберите удобный день и время — приглашение в календарь со ссылкой на Google Meet автоматически придёт на вашу почту.',
           pillDur: '30 минут',
-          pillRole: 'Лос-Анджелес · Калифорния',
           stepDay: '1. Выберите день:',
           stepTime: '2. Выберите удобное время:',
           loading: 'Загружаю свободные окна из календаря…',
@@ -653,14 +667,12 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           submitting: 'Бронирую встречу в календаре…',
           fine: 'В письме с подтверждением будет ссылка на Google Meet и возможность перенести или отменить встречу.',
           errFill: 'Пожалуйста, укажите ваше имя и корректный email.',
-          errTaken: ' Это время только что заняли. Пожалуйста, выберите другой свободный слот.',
+          errTaken: 'Это время только что заняли. Пожалуйста, выберите другой свободный слот.',
           errGeneric: 'Не удалось завершить бронирование. Попробуйте ещё раз или напишите мне в личные.',
           doneTag: '✓ Встреча запланирована · 30 мин',
           doneTitle: 'Приглашение отправлено на вашу почту',
           doneNote: 'Проверьте входящие — календарное приглашение со ссылкой на Google Meet уже отправлено.',
-          tzLabel: 'Время: ',
-          laShort: 'Лос-Анджелес',
-          kyivShort: 'Киев'
+          tzLabel: ' Ваше время:'
         },
         en: {
           locale: 'en-US',
@@ -670,7 +682,6 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           heading: 'Meeting with Yaro Korets',
           sub: 'Pick a day and time that works for you — a Google Calendar invite with a Google Meet link will be emailed right away.',
           pillDur: '30 minutes',
-          pillRole: 'Los Angeles · California',
           stepDay: '1. Select a day:',
           stepTime: '2. Select a time:',
           loading: 'Loading live availability…',
@@ -692,11 +703,20 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           doneTag: '✓ Meeting confirmed · 30 min',
           doneTitle: 'Calendar invite sent to your email',
           doneNote: 'Check your inbox for the Google Calendar invitation and Google Meet link.',
-          tzLabel: 'Timezone: ',
-          laShort: 'Los Angeles',
-          kyivShort: 'Kyiv'
+          tzLabel: 'Your time:'
         }
       };
+
+      var COMMON_TZS = [
+        'America/Los_Angeles',
+        'America/Denver',
+        'America/Chicago',
+        'America/New_York',
+        'Europe/London',
+        'Europe/Berlin',
+        'Europe/Warsaw',
+        'Europe/Kyiv'
+      ];
 
       var body = document.body;
       var inviteKey = body.getAttribute('data-invite-key') || '';
@@ -708,6 +728,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
         userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Los_Angeles';
       } catch (e) {}
 
+      var rawAllSlots = [];
       var daysData = [];
       var selectedDayIdx = 0;
       var selectedIso = '';
@@ -718,12 +739,63 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       var elSlots = document.getElementById('slots');
       var elForm = document.getElementById('book-form');
       var elPicked = document.getElementById('picked-text');
-      var elTzCaption = document.getElementById('tz-caption');
+      var elTzSelect = document.getElementById('tz-select');
       var elSubmit = document.getElementById('submit-btn');
       var elErr = document.getElementById('form-err');
       var elFlow = document.getElementById('booking-flow');
       var elDone = document.getElementById('done-box');
       var elDoneWhen = document.getElementById('done-when');
+
+      function initTzSelect() {
+        var list = COMMON_TZS.slice();
+        if (list.indexOf(userTz) === -1) list.unshift(userTz);
+        elTzSelect.innerHTML = '';
+        list.forEach(function (tzName) {
+          var opt = document.createElement('option');
+          opt.value = tzName;
+          opt.textContent = tzName.replace(/_/g, ' ');
+          if (tzName === userTz) opt.selected = true;
+          elTzSelect.appendChild(opt);
+        });
+      }
+
+      function localDateKey(iso, tz) {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: tz,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date(iso));
+      }
+
+      function regroupSlotsForTz() {
+        var map = {};
+        var order = [];
+        rawAllSlots.forEach(function (iso) {
+          var dk = localDateKey(iso, userTz);
+          if (!map[dk]) {
+            map[dk] = [];
+            order.push(dk);
+          }
+          map[dk].push(iso);
+        });
+        order.sort();
+        daysData = order.map(function (dk) {
+          return { date: dk, slots: map[dk] };
+        });
+        if (selectedIso) {
+          var foundIdx = -1;
+          for (var i = 0; i < daysData.length; i++) {
+            if (daysData[i].slots.indexOf(selectedIso) !== -1) {
+              foundIdx = i;
+              break;
+            }
+          }
+          selectedDayIdx = foundIdx >= 0 ? foundIdx : 0;
+        } else {
+          selectedDayIdx = 0;
+        }
+      }
 
       function fmtTime(iso, tz) {
         return new Intl.DateTimeFormat(COPY[lang].locale, {
@@ -734,24 +806,43 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
         }).format(new Date(iso));
       }
 
-      function fmtDateShort(laDateStr) {
-        var d = new Date(laDateStr + 'T19:00:00Z');
-        var wk = new Intl.DateTimeFormat(COPY[lang].locale, { timeZone: 'America/Los_Angeles', weekday: 'short' }).format(d);
-        var dt = new Intl.DateTimeFormat(COPY[lang].locale, { timeZone: 'America/Los_Angeles', day: 'numeric', month: 'short' }).format(d);
+      function fmtRange30(iso, tz) {
+        var endIso = new Date(Date.parse(iso) + 30 * 60000).toISOString();
+        return fmtTime(iso, tz) + ' – ' + fmtTime(endIso, tz);
+      }
+
+      function fmtDatePartsFromIso(anchorIso) {
+        var d = new Date(anchorIso);
+        var wk = new Intl.DateTimeFormat(COPY[lang].locale, { timeZone: userTz, weekday: 'short' }).format(d);
+        var dt = new Intl.DateTimeFormat(COPY[lang].locale, { timeZone: userTz, day: 'numeric', month: 'short' }).format(d);
         return { wk: wk, dt: dt };
       }
 
       function fmtFullChosen(iso) {
         var c = COPY[lang];
         var d = new Date(iso);
-        var localDay = new Intl.DateTimeFormat(c.locale, { timeZone: userTz, weekday: 'short', day: 'numeric', month: 'long' }).format(d);
-        var localT = fmtTime(iso, userTz);
-        if (userTz === 'America/Los_Angeles') {
-          var kyivT = fmtTime(iso, 'Europe/Kyiv');
-          return localDay + ' · ' + localT + ' (' + c.laShort + ') / ' + kyivT + ' (' + c.kyivShort + ')';
-        }
-        var laT = fmtTime(iso, 'America/Los_Angeles');
-        return localDay + ' · ' + localT + ' (' + userTz + ') · ' + laT + ' (' + c.laShort + ')';
+        var localDay = new Intl.DateTimeFormat(c.locale, {
+          timeZone: userTz,
+          weekday: 'short',
+          day: 'numeric',
+          month: 'long'
+        }).format(d);
+        var tzShort = '';
+        try {
+          var parts = new Intl.DateTimeFormat(c.locale, {
+            timeZone: userTz,
+            timeZoneName: 'short'
+          }).formatToParts(d);
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === 'timeZoneName') {
+              tzShort = parts[i].value;
+              break;
+            }
+          }
+        } catch (e) {}
+        var city = userTz.split('/').pop().replace(/_/g, ' ');
+        var suffix = tzShort ? city + ', ' + tzShort : city;
+        return localDay + ' · ' + fmtRange30(iso, userTz) + ' (' + suffix + ')';
       }
 
       function applyLang() {
@@ -765,14 +856,13 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
         var nodes = document.querySelectorAll('[data-t]');
         for (var j = 0; j < nodes.length; j++) {
           var k = nodes[j].getAttribute('data-t');
-          if (typeof c[k] === 'string') nodes[j].textContent = c[k];
+          if (typeof c[k] === 'string') nodes[j].textContent = c[k].trim();
         }
         var phs = document.querySelectorAll('[data-ph]');
         for (var p = 0; p < phs.length; p++) {
           var pk = phs[p].getAttribute('data-ph');
           if (typeof c[pk] === 'string') phs[p].setAttribute('placeholder', c[pk]);
         }
-        elTzCaption.textContent = c.tzLabel + userTz + (userTz === 'America/Los_Angeles' ? ' / ' + c.kyivShort : ' + ' + c.laShort);
         if (daysData.length) {
           renderDays();
           renderSlots();
@@ -787,7 +877,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           btn.type = 'button';
           btn.className = 'day-btn';
           btn.setAttribute('aria-selected', idx === selectedDayIdx ? 'true' : 'false');
-          var parts = fmtDateShort(day.date);
+          var parts = fmtDatePartsFromIso(day.slots[0]);
           var wk = document.createElement('span');
           wk.className = 'day-wk';
           wk.textContent = parts.wk;
@@ -811,7 +901,6 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       }
 
       function renderSlots() {
-        var c = COPY[lang];
         var day = daysData[selectedDayIdx];
         elSlots.innerHTML = '';
         if (!day || !day.slots.length) {
@@ -829,16 +918,8 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           btn.setAttribute('aria-selected', iso === selectedIso ? 'true' : 'false');
           var main = document.createElement('span');
           main.className = 'slot-main';
-          main.textContent = fmtTime(iso, userTz);
-          var sub = document.createElement('span');
-          sub.className = 'slot-sub';
-          if (userTz === 'America/Los_Angeles') {
-            sub.textContent = fmtTime(iso, 'Europe/Kyiv') + ' ' + c.kyivShort;
-          } else {
-            sub.textContent = fmtTime(iso, 'America/Los_Angeles') + ' LA';
-          }
+          main.textContent = fmtRange30(iso, userTz);
           btn.appendChild(main);
-          btn.appendChild(sub);
           btn.addEventListener('click', function () {
             selectedIso = iso;
             renderSlots();
@@ -858,7 +939,16 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
         })
           .then(function (r) { if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
           .then(function (data) {
-            daysData = (data && Array.isArray(data.days)) ? data.days : [];
+            var days = (data && Array.isArray(data.days)) ? data.days : [];
+            var flat = [];
+            days.forEach(function (d) {
+              if (Array.isArray(d.slots)) {
+                d.slots.forEach(function (s) { flat.push(s); });
+              }
+            });
+            flat.sort();
+            rawAllSlots = flat;
+            regroupSlotsForTz();
             if (!daysData.length) {
               elLoading.textContent = COPY[lang].noSlots;
               elDays.hidden = true;
@@ -877,6 +967,15 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
             elLoading.textContent = COPY[lang].loadErr;
           });
       }
+
+      elTzSelect.addEventListener('change', function () {
+        userTz = elTzSelect.value || userTz;
+        regroupSlotsForTz();
+        if (daysData.length) {
+          renderDays();
+          renderSlots();
+        }
+      });
 
       var langBtns = document.querySelectorAll('[data-set-lang]');
       for (var i = 0; i < langBtns.length; i++) {
@@ -949,6 +1048,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           });
       });
 
+      initTzSelect();
       applyLang();
       loadSlots();
     })();
