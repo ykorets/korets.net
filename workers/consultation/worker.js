@@ -504,12 +504,17 @@ export function createHandler({ fetcher = fetch, now = () => Date.now() } = {}) 
       if (!ok) {
         return renderInviteNotFoundResponse();
       }
+      const qLang = (url.searchParams.get('lang') || '').toLowerCase();
+      const forcedLang = Boolean(
+        inviteRoute.routeLang || qLang === 'uk' || qLang === 'ru' || qLang === 'en',
+      );
       const initialLang = detectInviteLang(
         inviteRoute.routeLang,
         url.searchParams,
         request.headers.get('Accept-Language') || '',
       );
-      return renderInvitePageResponse({ inviteKey: inviteRoute.key, initialLang });
+      const cfCity = tidy(String(request.cf?.city || ''), 64);
+      return renderInvitePageResponse({ inviteKey: inviteRoute.key, initialLang, forcedLang, cfCity });
     }
 
     if (request.method === 'GET' && path === '/api/consultation/invite/slots') {

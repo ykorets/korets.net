@@ -33,31 +33,114 @@ export function parseInviteRoute(pathname) {
 
 export function detectInviteLang(routeLang, searchParams, acceptLanguage = '') {
   if (routeLang === 'uk' || routeLang === 'ru' || routeLang === 'en') return routeLang;
-  const q = (searchParams?.get('lang') || '').toLowerCase();
-  if (q === 'uk' || q === 'ru' || q === 'en') return q;
-  const al = String(acceptLanguage || '').toLowerCase();
-  const ukIdx = al.indexOf('uk');
-  const ruIdx = al.indexOf('ru');
-  if (ukIdx !== -1 && (ruIdx === -1 || ukIdx < ruIdx)) return 'uk';
-  if (ruIdx !== -1) return 'ru';
-  return 'uk';
+  const qParam = (searchParams?.get('lang') || '').toLowerCase();
+  if (qParam === 'uk' || qParam === 'ru' || qParam === 'en') return qParam;
+
+  const raw = String(acceptLanguage || '').trim();
+  if (!raw) return 'en';
+
+  const parsed = raw
+    .split(',')
+    .map((part, idx) => {
+      const pieces = part.trim().split(';');
+      const tag = (pieces[0] || '').trim().toLowerCase();
+      const base = tag.split('-')[0];
+      let q = 1;
+      for (let i = 1; i < pieces.length; i++) {
+        const m = /^q\s*=\s*([0-9.]+)$/i.exec(pieces[i].trim());
+        if (m) {
+          const v = Number(m[1]);
+          if (Number.isFinite(v)) q = v;
+        }
+      }
+      return { base, q, idx };
+    })
+    .filter((x) => x.base && x.q > 0)
+    .sort((a, b) => (b.q !== a.q ? b.q - a.q : a.idx - b.idx));
+
+  for (const item of parsed) {
+    if (item.base === 'uk' || item.base === 'ua') return 'uk';
+    if (item.base === 'ru') return 'ru';
+    if (item.base === 'en') return 'en';
+  }
+  return 'en';
 }
 
-const META_COPY = {
+const SSR_COPY = {
   uk: {
     htmlLang: 'uk',
     title: 'Особиста зустріч (30 хв) — Ярослав Корець',
     desc: 'Закрите запрошення на 30-хвилинну онлайн-зустріч у Google Meet із Ярославом Корцем.',
+    brandSub: 'Особисте запрошення',
+    badge: 'Персональне посилання · безкоштовно',
+    heading: 'Зустріч із Ярославом Корцем',
+    sub: 'Оберіть зручний день і час — запрошення в календар із посиланням на Google Meet прийде автоматично на вашу пошту.',
+    pillDur: '30 хвилин',
+    stepDay: '1. Оберіть день:',
+    tzLabel: 'Ваш час:',
+    loading: 'Завантажую вільні вікна з календаря…',
+    stepTime: '2. Оберіть зручний час:',
+    pickedLabel: 'Обраний час:',
+    lblName: 'Ваше ім’я',
+    phName: 'Олександр',
+    lblEmail: 'Email (для запрошення)',
+    lblNotes: 'Про що поговоримо? (необов’язково)',
+    phNotes: 'Коротко напишіть тему або посилання, щоб я міг підготуватися.',
+    submit: 'Підтвердити зустріч (30 хв)',
+    fine: 'У листі з підтвердженням буде посилання на Google Meet і можливість перенести або скасувати зустріч.',
+    doneTag: '✓ Зустріч заплановано · 30 хв',
+    doneTitle: 'Запрошення надіслано на вашу пошту',
+    doneNote: 'Перевірте вхідні листи — календарне запрошення з посиланням на Google Meet уже відправлено.',
   },
   ru: {
     htmlLang: 'ru',
     title: 'Личная встреча (30 мин) — Ярослав Корец',
     desc: 'Закрытое приглашение на 30-минутную онлайн-встречу в Google Meet с Ярославом Корцем.',
+    brandSub: 'Личное приглашение',
+    badge: 'Персональная ссылка · бесплатно',
+    heading: 'Встреча с Ярославом Корцем',
+    sub: 'Выберите удобный день и время — приглашение в календарь со ссылкой на Google Meet автоматически придёт на вашу почту.',
+    pillDur: '30 минут',
+    stepDay: '1. Выберите день:',
+    tzLabel: 'Ваше время:',
+    loading: 'Загружаю свободные окна из календаря…',
+    stepTime: '2. Выберите удобное время:',
+    pickedLabel: 'Выбранное время:',
+    lblName: 'Ваше имя',
+    phName: 'Александр',
+    lblEmail: 'Email (для приглашения)',
+    lblNotes: 'О чём поговорим? (необязательно)',
+    phNotes: 'Коротко напишите тему или ссылку, чтобы я мог подготовиться.',
+    submit: 'Подтвердить встречу (30 мин)',
+    fine: 'В письме с подтверждением будет ссылка на Google Meet и возможность перенести или отменить встречу.',
+    doneTag: '✓ Встреча запланирована · 30 мин',
+    doneTitle: 'Приглашение отправлено на вашу почту',
+    doneNote: 'Проверьте входящие — календарное приглашение со ссылкой на Google Meet уже отправлено.',
   },
   en: {
     htmlLang: 'en',
     title: 'Personal Meeting (30 min) — Yaro Korets',
     desc: 'Private invitation to a 30-minute Google Meet call with Yaro Korets.',
+    brandSub: 'Private invitation',
+    badge: 'Personal invite link · complimentary',
+    heading: 'Meeting with Yaro Korets',
+    sub: 'Pick a day and time that works for you — a Google Calendar invite with a Google Meet link will be emailed right away.',
+    pillDur: '30 minutes',
+    stepDay: '1. Select a day:',
+    tzLabel: 'Your time:',
+    loading: 'Loading live availability…',
+    stepTime: '2. Select a time:',
+    pickedLabel: 'Selected time:',
+    lblName: 'Your name',
+    phName: 'Alex',
+    lblEmail: 'Email (for calendar invite)',
+    lblNotes: 'What would you like to discuss? (optional)',
+    phNotes: 'A quick note or link so I have context before we talk.',
+    submit: 'Confirm 30-min meeting',
+    fine: 'Your confirmation email includes the Google Meet link plus one-click reschedule or cancel.',
+    doneTag: '✓ Meeting confirmed · 30 min',
+    doneTitle: 'Calendar invite sent to your email',
+    doneNote: 'Check your inbox for the Google Calendar invitation and Google Meet link.',
   },
 };
 
@@ -111,9 +194,9 @@ function escAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
-  const lang = META_COPY[initialLang] ? initialLang : 'uk';
-  const meta = META_COPY[lang];
+export function renderInvitePageResponse({ inviteKey, initialLang = 'en', forcedLang = false, cfCity = '' }) {
+  const lang = SSR_COPY[initialLang] ? initialLang : 'en';
+  const meta = SSR_COPY[lang];
 
   const html = `<!doctype html>
 <html lang="${meta.htmlLang}">
@@ -295,28 +378,119 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       gap: 8px;
       flex-wrap: wrap;
     }
-    .tz-picker {
+    .tz-bar {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 12.5px;
       font-weight: 400;
       color: var(--muted);
-    }
-    .tz-select {
-      background: var(--card-2);
+      background: rgba(255,255,255,0.03);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 999px;
+      padding: 4px 6px 4px 11px;
+    }
+    .tz-current {
+      color: #EDEBF8;
+      font-weight: 550;
+    }
+    .tz-change-btn {
+      background: rgba(139,92,246,0.2);
+      border: 1px solid rgba(167,139,250,0.42);
+      border-radius: 999px;
+      color: #DDD6FE;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .tz-change-btn:hover {
+      background: rgba(139,92,246,0.34);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+    .tz-custom-box {
+      margin: 2px 0 16px;
+      padding: 13px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+    }
+    .tz-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tz-chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
       color: #DDD9F3;
       font-size: 12px;
       font-family: inherit;
-      padding: 4px 8px;
+      padding: 5px 11px;
       cursor: pointer;
-      max-width: 220px;
+      transition: all .14s ease;
     }
-    .tz-select:focus {
-      outline: none;
+    .tz-chip:hover {
+      border-color: rgba(167,139,250,0.45);
+      background: rgba(139,92,246,0.14);
+    }
+    .tz-chip[aria-pressed="true"] {
+      background: rgba(139,92,246,0.28);
       border-color: var(--accent-2);
+      color: #fff;
+      font-weight: 600;
+    }
+    .tz-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tz-search-input {
+      flex: 1;
+      background: #0B0912;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .tz-search-input:focus { border-color: var(--accent-2); }
+    .tz-close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 11px;
+      cursor: pointer;
+    }
+    .tz-results {
+      max-height: 176px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tz-res-btn {
+      text-align: left;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    .tz-res-btn:hover {
+      background: rgba(139,92,246,0.18);
+      border-color: rgba(167,139,250,0.34);
     }
     .days-grid {
       display: grid;
@@ -522,89 +696,93 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
     }
   </style>
 </head>
-<body data-invite-key="${escAttr(inviteKey)}" data-init-lang="${escAttr(lang)}">
+<body data-invite-key="${escAttr(inviteKey)}" data-init-lang="${escAttr(lang)}" data-forced-lang="${forcedLang ? '1' : '0'}" data-cf-city="${escAttr(cfCity)}">
   <div class="wrap">
     <header class="top">
       <a class="brand" href="https://korets.net/">
         <span>YK<i>.</i></span>
-        <span class="brand-sub" data-t="brandSub">Особисте запрошення</span>
+        <span class="brand-sub" data-t="brandSub">${escAttr(meta.brandSub)}</span>
       </a>
-      <div class="langs" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-set-lang="uk" aria-pressed="${lang === 'uk'}">UA</button>
-        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="${lang === 'ru'}">RU</button>
-        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="${lang === 'en'}">EN</button>
-      </div>
     </header>
 
     <main class="card">
       <div class="host">
         <img class="avatar" src="https://korets.net/img/yaro-portrait.webp" alt="Yaro Korets" width="64" height="64">
         <div>
-          <div class="badge"><span class="badge-dot"></span><span data-t="badge">Персональне посилання · безкоштовно</span></div>
-          <h1 data-t="heading">Зустріч із Ярославом Корцем</h1>
-          <p class="sub" data-t="sub">Оберіть зручний день і час — запрошення в календар із посиланням на Google Meet прийде автоматично на вашу пошту.</p>
+          <div class="badge"><span class="badge-dot"></span><span data-t="badge">${escAttr(meta.badge)}</span></div>
+          <h1 data-t="heading">${escAttr(meta.heading)}</h1>
+          <p class="sub" data-t="sub">${escAttr(meta.sub)}</p>
         </div>
       </div>
 
       <div class="pills">
-        <span class="pill">⏱ <span data-t="pillDur">30 хвилин</span></span>
+        <span class="pill">⏱ <span data-t="pillDur">${escAttr(meta.pillDur)}</span></span>
         <span class="pill">📹 <span>Google Meet</span></span>
       </div>
 
       <div id="booking-flow">
         <div class="step-label">
-          <span data-t="stepDay">1. Оберіть день:</span>
-          <label class="tz-picker">
-            <span data-t="tzLabel">Ваш час:</span>
-            <select id="tz-select" class="tz-select" aria-label="Timezone"></select>
-          </label>
+          <span data-t="stepDay">${escAttr(meta.stepDay)}</span>
+          <div class="tz-bar" id="tz-bar">
+            <span>🌐 <span id="tz-status-prefix"></span> <strong class="tz-current" id="tz-current-label">…</strong></span>
+            <button type="button" id="tz-toggle-btn" class="tz-change-btn" aria-expanded="false">Change ▾</button>
+          </div>
         </div>
 
-        <div id="loading" class="loading-box" data-t="loading">Завантажую вільні вікна з календаря…</div>
+        <div id="tz-custom-box" class="tz-custom-box" hidden>
+          <div id="tz-presets" class="tz-presets"></div>
+          <div class="tz-search-row">
+            <input id="tz-search-input" class="tz-search-input" type="text" autocomplete="off" placeholder="Miami, Toronto, Lisbon, Astana, Tokyo…">
+            <button type="button" id="tz-close-btn" class="tz-close-btn">✕</button>
+          </div>
+          <div id="tz-results" class="tz-results"></div>
+        </div>
+
+        <div id="loading" class="loading-box" data-t="loading">${escAttr(meta.loading)}</div>
         <div id="days" class="days-grid" hidden></div>
 
         <div id="slots-wrap" hidden>
-          <div class="step-label"><span data-t="stepTime">2. Оберіть зручний час:</span></div>
+          <div class="step-label"><span data-t="stepTime">${escAttr(meta.stepTime)}</span></div>
           <div id="slots" class="slots-grid"></div>
         </div>
 
         <form id="book-form" hidden novalidate>
           <div class="picked-bar">
-            <span data-t="pickedLabel">Обраний час:</span>
+            <span data-t="pickedLabel">${escAttr(meta.pickedLabel)}</span>
             <strong id="picked-text">—</strong>
           </div>
 
           <div class="form-grid">
             <div class="field">
-              <label for="f-name" data-t="lblName">Ваше ім’я</label>
-              <input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" data-ph="phName" placeholder="Олександр">
+              <label for="f-name" data-t="lblName">${escAttr(meta.lblName)}</label>
+              <input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" data-ph="phName" placeholder="${escAttr(meta.phName)}">
             </div>
             <div class="field">
-              <label for="f-email" data-t="lblEmail">Email (для запрошення)</label>
+              <label for="f-email" data-t="lblEmail">${escAttr(meta.lblEmail)}</label>
               <input id="f-email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@company.com">
             </div>
           </div>
 
           <div class="field">
-            <label for="f-notes" data-t="lblNotes">Про що поговоримо? (необов’язково)</label>
-            <textarea id="f-notes" name="notes" rows="3" maxlength="1500" data-ph="phNotes" placeholder="Коротко напишіть тему або посилання, щоб я міг підготуватися."></textarea>
+            <label for="f-notes" data-t="lblNotes">${escAttr(meta.lblNotes)}</label>
+            <textarea id="f-notes" name="notes" rows="3" maxlength="1500" data-ph="phNotes" placeholder="${escAttr(meta.phNotes)}"></textarea>
           </div>
 
           <div class="hp" aria-hidden="true">
             <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           </div>
 
-          <button type="submit" id="submit-btn" class="submit-btn" data-t="submit">Підтвердити зустріч (30 хв)</button>
-          <p class="fine" data-t="fine">У листі з підтвердженням буде посилання на Google Meet і можливість перенести або скасувати зустріч.</p>
+          <button type="submit" id="submit-btn" class="submit-btn" data-t="submit">${escAttr(meta.submit)}</button>
+          <p class="fine" data-t="fine">${escAttr(meta.fine)}</p>
           <p id="form-err" class="err" hidden role="alert"></p>
         </form>
       </div>
 
       <div id="done-box" class="done-box" hidden>
-        <div id="done-tag" class="done-tag" data-t="doneTag">✓ Зустріч заплановано · 30 хв</div>
-        <h2 data-t="doneTitle">Запрошення надіслано на вашу пошту</h2>
+        <div id="done-tag" class="done-tag" data-t="doneTag">${escAttr(meta.doneTag)}</div>
+        <h2 data-t="doneTitle">${escAttr(meta.doneTitle)}</h2>
         <div id="done-when" class="done-when"></div>
-        <p class="done-note" data-t="doneNote">Перевірте вхідні листи — календарне запрошення з посиланням на Google Meet уже відправлено.</p>
+        <p class="done-note" data-t="doneNote">${escAttr(meta.doneNote)}</p>
       </div>
     </main>
   </div>
@@ -641,7 +819,11 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           doneTag: '✓ Зустріч заплановано · 30 хв',
           doneTitle: 'Запрошення надіслано на вашу пошту',
           doneNote: 'Перевірте вхідні листи — календарне запрошення з посиланням на Google Meet уже відправлено.',
-          tzLabel: 'Ваш час:'
+          tzLabel: 'Ваш час:',
+          tzAutoPrefix: 'Визначено:',
+          tzManualPrefix: 'Часовий пояс:',
+          tzChangeBtn: 'Змінити ▾',
+          tzSearchPh: 'Або введіть будь-яке місто світу (Toronto, Lisbon, Tokyo…)'
         },
         ru: {
           locale: 'ru-RU',
@@ -672,7 +854,11 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           doneTag: '✓ Встреча запланирована · 30 мин',
           doneTitle: 'Приглашение отправлено на вашу почту',
           doneNote: 'Проверьте входящие — календарное приглашение со ссылкой на Google Meet уже отправлено.',
-          tzLabel: ' Ваше время:'
+          tzLabel: 'Ваше время:',
+          tzAutoPrefix: 'Определён:',
+          tzManualPrefix: 'Часовой пояс:',
+          tzChangeBtn: 'Изменить ▾',
+          tzSearchPh: 'Или введите любой город мира (Toronto, Lisbon, Tokyo…)'
         },
         en: {
           locale: 'en-US',
@@ -703,29 +889,62 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           doneTag: '✓ Meeting confirmed · 30 min',
           doneTitle: 'Calendar invite sent to your email',
           doneNote: 'Check your inbox for the Google Calendar invitation and Google Meet link.',
-          tzLabel: 'Your time:'
+          tzLabel: 'Your time:',
+          tzAutoPrefix: 'Auto-detected:',
+          tzManualPrefix: 'Timezone:',
+          tzChangeBtn: 'Change ▾',
+          tzSearchPh: 'Or search any city / timezone worldwide (Toronto, Lisbon, Tokyo…)'
         }
       };
 
-      var COMMON_TZS = [
-        'America/Los_Angeles',
-        'America/Denver',
-        'America/Chicago',
-        'America/New_York',
-        'Europe/London',
-        'Europe/Berlin',
-        'Europe/Warsaw',
-        'Europe/Kyiv'
+      var PRESET_TZS = [
+        { key: 'America/Los_Angeles|Los Angeles', tz: 'America/Los_Angeles', label: { en: 'Los Angeles (PT)', ru: 'Лос-Анджелес (PT)', uk: 'Лос-Анджелес (PT)' } },
+        { key: 'America/Denver|Denver', tz: 'America/Denver', label: { en: 'Denver (MT)', ru: 'Денвер (MT)', uk: 'Денвер (MT)' } },
+        { key: 'America/Chicago|Chicago', tz: 'America/Chicago', label: { en: 'Chicago (CT)', ru: 'Чикаго (CT)', uk: 'Чикаго (CT)' } },
+        { key: 'America/New_York|New York', tz: 'America/New_York', label: { en: 'New York (ET)', ru: 'Нью-Йорк (ET)', uk: 'Нью-Йорк (ET)' } },
+        { key: 'America/New_York|Miami', tz: 'America/New_York', label: { en: 'Miami (ET)', ru: 'Майами (ET)', uk: 'Маямі (ET)' } },
+        { key: 'Europe/London|London', tz: 'Europe/London', label: { en: 'London (GMT/BST)', ru: 'Лондон', uk: 'Лондон' } },
+        { key: 'Europe/Berlin|Berlin', tz: 'Europe/Berlin', label: { en: 'Berlin / Paris (CET)', ru: 'Берлин / Париж', uk: 'Берлін / Париж' } },
+        { key: 'Europe/Warsaw|Warsaw', tz: 'Europe/Warsaw', label: { en: 'Warsaw (CET)', ru: 'Варшава', uk: 'Варшава' } },
+        { key: 'Europe/Kyiv|Kyiv', tz: 'Europe/Kyiv', label: { en: 'Kyiv (EET)', ru: 'Киев', uk: 'Київ' } },
+        { key: 'Asia/Jerusalem|Tel Aviv', tz: 'Asia/Jerusalem', label: { en: 'Tel Aviv', ru: 'Тель-Авив', uk: 'Тель-Авів' } },
+        { key: 'Asia/Dubai|Dubai', tz: 'Asia/Dubai', label: { en: 'Dubai (GST)', ru: 'Дубай', uk: 'Дубай' } }
       ];
+
+      function resolveSystemLang() {
+        var list = [];
+        if (Array.isArray(navigator.languages) && navigator.languages.length) {
+          list = navigator.languages.slice();
+        } else if (navigator.language) {
+          list = [navigator.language];
+        }
+        for (var i = 0; i < list.length; i++) {
+          var base = String(list[i] || '').toLowerCase().split('-')[0];
+          if (base === 'uk' || base === 'ua') return 'uk';
+          if (base === 'ru') return 'ru';
+          if (base === 'en') return 'en';
+        }
+        return 'en';
+      }
 
       var body = document.body;
       var inviteKey = body.getAttribute('data-invite-key') || '';
-      var lang = body.getAttribute('data-init-lang') || 'uk';
-      if (!COPY[lang]) lang = 'uk';
+      var forcedLang = body.getAttribute('data-forced-lang') === '1';
+      var lang = forcedLang ? (body.getAttribute('data-init-lang') || 'en') : resolveSystemLang();
+      if (!COPY[lang]) lang = 'en';
 
+      var cfCity = (body.getAttribute('data-cf-city') || '').trim().toLowerCase();
       var userTz = 'America/Los_Angeles';
       try {
         userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Los_Angeles';
+      } catch (e) {}
+      var isManualTz = false;
+      var selectedTzKey = '';
+      var allWorldTzs = [];
+      try {
+        if (typeof Intl.supportedValuesOf === 'function') {
+          allWorldTzs = Intl.supportedValuesOf('timeZone');
+        }
       } catch (e) {}
 
       var rawAllSlots = [];
@@ -739,23 +958,118 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
       var elSlots = document.getElementById('slots');
       var elForm = document.getElementById('book-form');
       var elPicked = document.getElementById('picked-text');
-      var elTzSelect = document.getElementById('tz-select');
+      var elTzPrefix = document.getElementById('tz-status-prefix');
+      var elTzCurrent = document.getElementById('tz-current-label');
+      var elTzToggle = document.getElementById('tz-toggle-btn');
+      var elTzPresets = document.getElementById('tz-presets');
+      var elTzCustomBox = document.getElementById('tz-custom-box');
+      var elTzSearch = document.getElementById('tz-search-input');
+      var elTzResults = document.getElementById('tz-results');
+      var elTzClose = document.getElementById('tz-close-btn');
       var elSubmit = document.getElementById('submit-btn');
       var elErr = document.getElementById('form-err');
       var elFlow = document.getElementById('booking-flow');
       var elDone = document.getElementById('done-box');
       var elDoneWhen = document.getElementById('done-when');
 
-      function initTzSelect() {
-        var list = COMMON_TZS.slice();
-        if (list.indexOf(userTz) === -1) list.unshift(userTz);
-        elTzSelect.innerHTML = '';
-        list.forEach(function (tzName) {
-          var opt = document.createElement('option');
-          opt.value = tzName;
-          opt.textContent = tzName.replace(/_/g, ' ');
-          if (tzName === userTz) opt.selected = true;
-          elTzSelect.appendChild(opt);
+      function tzOffsetLabel(tzName) {
+        try {
+          var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: tzName,
+            timeZoneName: 'shortOffset'
+          }).formatToParts(new Date());
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === 'timeZoneName') return parts[i].value;
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      function resolveInitialPresetKey() {
+        if (userTz === 'America/New_York' && (cfCity.indexOf('miami') !== -1 || cfCity.indexOf('fort lauderdale') !== -1 || cfCity.indexOf('boca raton') !== -1)) {
+          return 'America/New_York|Miami';
+        }
+        for (var i = 0; i < PRESET_TZS.length; i++) {
+          if (PRESET_TZS[i].tz === userTz) return PRESET_TZS[i].key;
+        }
+        return userTz;
+      }
+
+      function displayNameForCurrentTz() {
+        var off = tzOffsetLabel(userTz);
+        for (var i = 0; i < PRESET_TZS.length; i++) {
+          if (PRESET_TZS[i].key === selectedTzKey) {
+            var base = (PRESET_TZS[i].label[lang] || PRESET_TZS[i].label.en).replace(/\s*\([^)]*\)$/, '');
+            return off ? base + ' (' + off + ')' : base;
+          }
+        }
+        var clean = userTz.split('/').pop().replace(/_/g, ' ');
+        return off ? clean + ' (' + off + ')' : clean;
+      }
+
+      function applyTzSelection(newKey, newTz, manual) {
+        selectedTzKey = newKey;
+        userTz = newTz;
+        isManualTz = Boolean(manual);
+        elTzCustomBox.hidden = true;
+        elTzToggle.setAttribute('aria-expanded', 'false');
+        updateTzBarUi();
+        regroupSlotsForTz();
+        if (daysData.length) {
+          renderDays();
+          renderSlots();
+        }
+      }
+
+      function updateTzBarUi() {
+        var c = COPY[lang];
+        if (!selectedTzKey) selectedTzKey = resolveInitialPresetKey();
+        elTzPrefix.textContent = isManualTz ? c.tzManualPrefix : c.tzAutoPrefix;
+        elTzCurrent.textContent = displayNameForCurrentTz();
+        elTzToggle.textContent = c.tzChangeBtn;
+        elTzSearch.setAttribute('placeholder', c.tzSearchPh);
+
+        elTzPresets.innerHTML = '';
+        PRESET_TZS.forEach(function (item) {
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'tz-chip';
+          chip.setAttribute('aria-pressed', selectedTzKey === item.key ? 'true' : 'false');
+          var off = tzOffsetLabel(item.tz);
+          var base = (item.label[lang] || item.label.en).replace(/\s*\([^)]*\)$/, '');
+          chip.textContent = off ? base + ' · ' + off : base;
+          chip.addEventListener('click', function () {
+            applyTzSelection(item.key, item.tz, true);
+          });
+          elTzPresets.appendChild(chip);
+        });
+      }
+
+      function renderTzSearchResults(query) {
+        var q = String(query || '').trim().toLowerCase().replace(/\s+/g, '_');
+        var qSpace = String(query || '').trim().toLowerCase();
+        elTzResults.innerHTML = '';
+        if (!qSpace) return;
+        var source = allWorldTzs.length ? allWorldTzs : PRESET_TZS.map(function (p) { return p.tz; });
+        var matches = [];
+        for (var i = 0; i < source.length; i++) {
+          var z = source[i];
+          var zLow = z.toLowerCase();
+          if (zLow.indexOf(q) !== -1 || zLow.replace(/_/g, ' ').indexOf(qSpace) !== -1) {
+            matches.push(z);
+            if (matches.length >= 36) break;
+          }
+        }
+        matches.forEach(function (z) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tz-res-btn';
+          var off = tzOffsetLabel(z);
+          b.textContent = z.replace(/_/g, ' ') + (off ? ' · ' + off : '');
+          b.addEventListener('click', function () {
+            applyTzSelection(z, z, true);
+          });
+          elTzResults.appendChild(b);
         });
       }
 
@@ -840,7 +1154,14 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
             }
           }
         } catch (e) {}
-        var city = userTz.split('/').pop().replace(/_/g, ' ');
+        var city = '';
+        for (var p = 0; p < PRESET_TZS.length; p++) {
+          if (PRESET_TZS[p].key === selectedTzKey) {
+            city = (PRESET_TZS[p].label[lang] || PRESET_TZS[p].label.en).replace(/\s*\([^)]*\)$/, '');
+            break;
+          }
+        }
+        if (!city) city = userTz.split('/').pop().replace(/_/g, ' ');
         var suffix = tzShort ? city + ', ' + tzShort : city;
         return localDay + ' · ' + fmtRange30(iso, userTz) + ' (' + suffix + ')';
       }
@@ -863,6 +1184,7 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           var pk = phs[p].getAttribute('data-ph');
           if (typeof c[pk] === 'string') phs[p].setAttribute('placeholder', c[pk]);
         }
+        updateTzBarUi();
         if (daysData.length) {
           renderDays();
           renderSlots();
@@ -968,22 +1290,25 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           });
       }
 
-      elTzSelect.addEventListener('change', function () {
-        userTz = elTzSelect.value || userTz;
-        regroupSlotsForTz();
-        if (daysData.length) {
-          renderDays();
-          renderSlots();
+      elTzToggle.addEventListener('click', function () {
+        var willOpen = elTzCustomBox.hidden;
+        elTzCustomBox.hidden = !willOpen;
+        elTzToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          elTzSearch.value = '';
+          elTzResults.innerHTML = '';
+          elTzSearch.focus();
         }
       });
 
-      var langBtns = document.querySelectorAll('[data-set-lang]');
-      for (var i = 0; i < langBtns.length; i++) {
-        langBtns[i].addEventListener('click', function () {
-          lang = this.getAttribute('data-set-lang');
-          applyLang();
-        });
-      }
+      elTzSearch.addEventListener('input', function () {
+        renderTzSearchResults(elTzSearch.value);
+      });
+
+      elTzClose.addEventListener('click', function () {
+        elTzCustomBox.hidden = true;
+        elTzToggle.setAttribute('aria-expanded', 'false');
+      });
 
       elForm.addEventListener('submit', function (ev) {
         ev.preventDefault();
@@ -1048,7 +1373,6 @@ export function renderInvitePageResponse({ inviteKey, initialLang = 'uk' }) {
           });
       });
 
-      initTzSelect();
       applyLang();
       loadSlots();
     })();
