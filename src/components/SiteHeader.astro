@@ -25,7 +25,10 @@ const links = [
     <a class="sh-logo" href="/" aria-label="Yaro Korets, home">YK<span>.</span></a>
     <nav class="sh-nav" aria-label="Main">
       {links.map((l) => <a href={l.href} aria-current={current === l.label ? 'page' : undefined}>{l.label}</a>)}
-      <a class="sh-cta" href="/#book">Book a call</a>
+      <a class="sh-cta" href="/#book" data-only-lang="en">Book a call</a>
+      {current === 'Consultation'
+        ? <a class="sh-cta" href="#consult-book" data-only-lang="ru uk">Choose a time</a>
+        : <a class="sh-cta" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>}
     </nav>
     <div class="sh-lang" translate="no">{langs.map((l) => <a href={l.href} data-lang={l.code} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.code === 'en' ? 'true' : undefined}>{l.label}</a>)}</div>
     <button class="sh-burger" type="button" aria-label="Open menu" data-close-label="Close menu" aria-expanded="false" aria-controls="sh-menu" data-burger>
@@ -40,7 +43,10 @@ const links = [
         </a>
       ))}
     </nav>
-    <a class="sh-menu-cta" href="/#book">Book a call</a>
+    <a class="sh-menu-cta" href="/#book" data-only-lang="en">Book a call</a>
+    {current === 'Consultation'
+      ? <a class="sh-menu-cta" href="#consult-book" data-only-lang="ru uk">Choose a time</a>
+      : <a class="sh-menu-cta" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>}
     <div class="sh-social">
       {SOCIAL_LINKS.map((l) => <a href={SOCIAL[l.key]} data-soc-lang={l.langs}>{l.label}</a>)}<a href={SOCIAL.email}>Email</a>
     </div>
@@ -71,7 +77,7 @@ const links = [
 
 <style is:global>
 .sh{position:sticky;top:0;z-index:50;transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;border-bottom:1px solid transparent}
-.sh.is-scrolled{background:rgba(11,10,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.06)}
+.sh.is-scrolled{background:rgba(11,10,18,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(255,255,255,.07)}
 .sh-inner{max-width:1280px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sh-logo{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#F4F2FF;text-decoration:none}
 .sh-logo span{color:#A78BFA}
@@ -82,7 +88,7 @@ const links = [
 .sh-nav{display:flex;align-items:center;gap:28px;font-size:14px}
 .sh-nav a{color:#A9A3C2;text-decoration:none;white-space:nowrap;transition:color .2s ease}
 .sh-nav a:hover,.sh-nav a[aria-current=page]{color:#fff}
-.sh-nav .sh-cta{color:#fff;background:var(--accent);padding:12px 18px;border-radius:999px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;transition:transform .25s ease,box-shadow .25s ease}
+.sh-nav .sh-cta{color:#fff;background:var(--accent);padding:0 18px;line-height:1;border-radius:999px;font-weight:500;height:42px;min-height:42px;display:inline-flex;align-items:center;flex-shrink:0;transition:transform .25s ease,box-shadow .25s ease}
 .sh-nav .sh-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 55%,transparent)}
 .sh-burger{display:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;position:relative;z-index:2}
 .sh-burger span{display:block;width:16px;height:1.5px;background:#F4F2FF;transition:transform .35s ease}
@@ -98,7 +104,8 @@ const links = [
 .sh-menu-cta{margin-top:auto;min-height:54px;border-radius:999px;background:var(--accent);color:#fff;font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .sh-social{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px}
 .sh-social a{color:#A9A3C2;text-decoration:none}
-@media (max-width:1239px){.sh-nav{gap:18px}.sh-nav .sh-cta{padding:12px 14px}}
+@media (max-width:1239px){.sh-nav{gap:14px;font-size:13.5px}.sh-nav .sh-cta{padding:0 14px}}
+@media (max-width:1080px){html[lang="ru"] .sh-nav,html[lang="uk"] .sh-nav{display:none}html[lang="ru"] .sh-burger,html[lang="uk"] .sh-burger{display:flex}html[lang="ru"] .sh-lang,html[lang="uk"] .sh-lang{margin-left:auto}}
 @media (max-width:1023px){.sh-nav{display:none}.sh-burger{display:flex}.sh-inner{padding:14px 20px}.sh-lang{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.sh *,.sh-menu{transition:none!important}}
 </style>

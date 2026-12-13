@@ -15,6 +15,9 @@
 /marco /agents/marco/ 302
 /figaro /agents/figaro/ 302
 /oscar /agents/oscar/ 302
+# Paid 1:1 consultation is offered only on /ru/consultation/ and /uk/consultation/; English visitors keep the free intro call.
+/consultation /#book 302
+/consultation/ /#book 302
 # Link-in-bio short links, one per social profile. The address in the profile never changes;
 # change the destination here. utm_source is saved with waitlist entries.
 # Clicks are counted by the korets-go Worker (workers/go/) before these rules apply.

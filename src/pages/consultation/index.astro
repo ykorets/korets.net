@@ -1,0 +1,761 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/service.css';
+
+const faqs = [
+  {
+    q: 'Do I need to prepare financial statements or know how AI works beforehand?',
+    a: 'No. You do not need technical background or accounting reports for this call. A link to your website and a few lines about how your company earns money and where work gets stuck are enough.',
+  },
+  {
+    q: 'What concrete outcome do I get for $200?',
+    a: 'You leave with a decision on your first AI project: which task makes financial sense to tackle first, which expenses and data it will require, how to measure whether it pays back, and who should implement it — your own team, me personally, or vetted engineers for build and support.',
+  },
+  {
+    q: 'How does deducting the $200 from implementation work?',
+    a: 'If after the consultation we agree on an implementation project, I deduct the full $200 from the project fee.',
+  },
+  {
+    q: 'Can I reschedule or cancel if my plans change?',
+    a: 'Yes. The calendar confirmation email includes a link to reschedule to another open day or cancel before the meeting. If no open slot fits you, email yaroslav@korets.net and I will refund the payment.',
+  },
+  {
+    q: 'Is our conversation confidential, and what examples do you show?',
+    a: 'Everything you share about your company stays private. When I demonstrate workflows on screen, I show my own US companies and prepared examples with anonymized data — never another client’s private records.',
+  },
+];
+---
+<Base
+  noindex
+  title="Personal Business AI Consultation ($200 / 60 min) — Yaro Korets"
+  description="A 60-minute personal consultation for business owners: find where AI can increase your company's net profit, pick the first step and define how to measure payback."
+  path="/consultation/"
+  current="Consultation"
+>
+  <div class="sv cs-page">
+    <!-- ==================== 1. FIRST SCREEN (A vs B ENTRY MOTIVE) ==================== -->
+    <section class="sv-head cs-hero">
+      <div aria-hidden="true" class="sv-glow"></div>
+      <div class="sv-head-inner cs-hero-inner">
+        <span class="sv-eyebrow">Personal consultation by Yaro Korets for business owners</span>
+
+        <div class="cs-motive">
+          <h1>Where to start with AI so it <span class="sv-grad">increases your company's net profit?</span></h1>
+          <p class="sv-lead">You already see that it is time to use AI in business. What remains is figuring out where exactly it can bring you money rather than extra costs.</p>
+          <p class="sv-lead cs-lead-2">In one hour we examine how your company works, which orders and opportunities you miss today, and what becomes worth doing with AI. I also show how deploying agents gives you live telemetry of the entire business — like in Formula 1 — letting you discuss real-time metrics with AI models and give them tools to improve performance.</p>
+        </div>
+
+        <div class="cs-offer-bar">
+          <span class="cs-terms-line">60 minutes · $200 · One consultation a day</span>
+          <div class="sv-ctas">
+            <a class="sv-cta" href="#consult-book">Choose a time — $200</a>
+            <a class="sv-ghost" href="#consult-outcome">What you leave with</a>
+          </div>
+          <p class="cs-credit-inline">If after the consultation we agree on implementation, I deduct the full $200 from the project fee.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. OUTCOME OF THE HOUR ==================== -->
+    <section class="sv-sec" id="consult-outcome" aria-labelledby="out-h">
+      <span class="sv-eyebrow">RESULT OF THE MEETING</span>
+      <h2 id="out-h">What you will know after the meeting</h2>
+      <div class="cs-levers-grid">
+        <article class="sv-card">
+          <h3>Where to start</h3>
+          <p>Which one or two tasks in your company are worth considering first — and which ideas are not worth spending money on.</p>
+        </article>
+        <article class="sv-card">
+          <h3>Where net profit will grow</h3>
+          <p>Where your company will see the fastest financial effect: stronger leads for the same ad budget, higher conversion, upsells, better customer service, removing operational bottlenecks, freeing the team for sales, or cutting software costs.</p>
+        </article>
+        <article class="sv-card">
+          <h3>How to check the math</h3>
+          <p>Which setup and running costs to count upfront, and which current numbers of your business to compare the result against.</p>
+        </article>
+        <article class="sv-card">
+          <h3>Who can build it</h3>
+          <p>What your own team can set up internally, what I can take on personally, and what we can hand over to a team of vetted engineers for implementation or ongoing support.</p>
+        </article>
+      </div>
+      <p class="cs-honest-note">If I do not see an economic reason to deploy AI in your company right now, I will explain why.</p>
+    </section>
+
+    <!-- ==================== 3. EIGHT PROFIT LEVERS ==================== -->
+    <section class="sv-sec" aria-labelledby="econ-h">
+      <span class="sv-eyebrow">NEW BUSINESS ECONOMICS</span>
+      <h2 id="econ-h">Where additional profit comes from in practice</h2>
+      <div class="cs-levers-grid">
+        <article class="sv-card cs-step-card">
+          <span class="sv-tag">AD SPEND EFFICIENCY</span>
+          <h3>More qualified leads for the same budget</h3>
+          <p>Advertising stops burning money on empty clicks. Agents tie campaigns to actual sales and filter out non-buying traffic so the same budget brings stronger leads.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <span class="sv-tag">HIGHER CONVERSION</span>
+          <h3>Clients who no longer leave without an answer</h3>
+          <p>Inquiries do not cool off in the evening, on weekends or during slow quoting. The system replies right away, clarifies details and prepares a draft calculation for your approval.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <span class="sv-tag">UPSELLS &amp; REPEAT SALES</span>
+          <h3>Additional revenue from your existing client base</h3>
+          <p>Agents follow up on add-on services, renewals and dormant clients that busy salespeople rarely find time to contact systematically.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <span class="sv-tag">TEAM CAPACITY FOR SALES</span>
+          <h3>Freeing key people from routine for closing deals</h3>
+          <p>Document collection, routine messages, checks and draft proposals move to agents — freeing your strongest people to focus on live sales and closing.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <span class="sv-tag">CUSTOMER SERVICE</span>
+          <h3>Faster, more attentive service and retention</h3>
+          <p>Prompt, accurate support at every stage without forgotten promises reduces churn and increases repeat orders, reviews and referrals.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <span class="sv-tag">BOTTLENECKS &amp; LOGISTICS</span>
+          <h3>Removing long communication chains and operational bottlenecks</h3>
+          <p>Shortening multi-step handoffs between people, logistics coordination and approvals — finding and fixing operational inefficiencies that slow execution and eat margin.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <span class="sv-tag">SOFTWARE &amp; INFRASTRUCTURE</span>
+          <h3>Cutting bloated SaaS subscriptions and tool costs</h3>
+          <p>Auditing overlapping SaaS tools, per-seat licenses and overbuilt infrastructure — replacing expensive recurring subscriptions with lean tools tailored to your workflow.</p>
+        </article>
+        <article class="sv-card cs-step-card cs-owner-card">
+          <span class="sv-tag">YOUR OWN PRIORITY</span>
+          <h3>An owner usually already knows what needs fixing</h3>
+          <p>Most entrepreneurs already see which bottleneck is costing their company profit. On the call we can start directly from your problem and design how to solve it with AI agents and tools.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 3B. LIVE TELEMETRY, MODEL DIALOGUE & TOOLS ==================== -->
+    <section class="sv-sec" aria-labelledby="telemetry-h">
+      <span class="sv-eyebrow">LIVE BUSINESS TELEMETRY</span>
+      <h2 id="telemetry-h">Live telemetry of your business, like in Formula 1 — and steering metrics in dialogue with AI</h2>
+      <p class="sv-intro">Deploying agents changes more than speed. Instead of a black box of scattered spreadsheets, chats and staff retellings, every part of the company streams clear operational data.</p>
+
+      <div class="cs-steps3">
+        <article class="sv-card cs-step-card">
+          <h3>Real-time telemetry across the company</h3>
+          <p>Agents connect inquiries, calls, advertising, estimates, tasks and money into one clear picture. You see what is actually happening in the company every day without waiting for manual reports.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <h3>Dialogue with the model on your live data</h3>
+          <p>You feed real operational data into the AI model and talk to it about your business directly: ask where margin leaks, test ideas, and get concrete advice grounded in your numbers rather than generic theory.</p>
+        </article>
+        <article class="sv-card cs-step-card">
+          <h3>Working tools to act on those decisions</h3>
+          <p>A model without tools can only advise. We connect agents to your systems — CRM, ads, email, documents, task tracking — so once you decide what to improve, the model executes the work under your rules.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. YARO'S PRACTICE ==================== -->
+    <section class="sv-sec" aria-labelledby="practice-h">
+      <span class="sv-eyebrow">PRACTICE IN THE US</span>
+      <h2 id="practice-h">Where I already deploy AI</h2>
+      <p class="sv-intro">I have spent more than twenty years in business: founded and sold an advertising agency, and led operations in IT and real estate development. Today I live in Los Angeles, build Growth Control and Stretch Tent, and deploy AI systems in client companies.</p>
+
+      <div class="cs-steps3">
+        <article class="sv-card">
+          <h3>In my own US companies</h3>
+          <p>I connect advertising, customer inquiries, phone calls, estimates and invoicing without a separate administrative office. The owner approves prices and financial commitments.</p>
+        </article>
+        <article class="sv-card">
+          <h3>In accounting and tax firms</h3>
+          <p>I automate client intake, missing-document collection and data preparation for professional tax software. A specialist can verify every figure against the source document.</p>
+        </article>
+        <article class="sv-card">
+          <h3>In IT and B2B companies</h3>
+          <p>I deploy systems for finding prospective clients when a real need appears, preparing tailored proposals and organizing day-to-day work with AI agents.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HOW THE MEETING RUNS + 6. WHO IT FITS ==================== -->
+    <section class="sv-sec" aria-labelledby="agenda-h">
+      <h2 id="agenda-h">How the 60 minutes are structured</h2>
+      <ol class="sv-steps">
+        <li><strong>15 minutes · Your company</strong><span>We clarify how your business earns money today and what limits growth.</span></li>
+        <li><strong>15 minutes · Relevant example</strong><span>On one or two matching examples from my practice, I show on screen how a solution works.</span></li>
+        <li><strong>30 minutes · First project</strong><span>We choose what to deploy first, estimate required data, costs and expected effect, and agree how to verify payback.</span></li>
+      </ol>
+
+      <div class="cs-fit-grid" id="consult-fit">
+        <article class="sv-card cs-fit-col cs-fit-yes">
+          <span class="sv-tag cs-tag-yes">GOOD FIT</span>
+          <h3>You own an operating business</h3>
+          <ul class="cs-fit-list">
+            <li>You are an entrepreneur or business owner with real customers, revenue and daily operations.</li>
+            <li>You have not deployed AI systematically yet, see that now is the time, and want a clear first step tied to profit.</li>
+            <li>You want a practitioner who can both map out the architecture and implement it — personally or with vetted engineers.</li>
+          </ul>
+        </article>
+        <article class="sv-card cs-fit-col cs-fit-no">
+          <span class="sv-tag cs-tag-no">NOT A FIT</span>
+          <h3>You do not have a business or already build agents</h3>
+          <ul class="cs-fit-list">
+            <li>You are a salaried employee looking to optimize personal work tasks or discuss career questions.</li>
+            <li>You do not have an operating business yet and are looking for ways to make money with AI from scratch.</li>
+            <li>You are a developer already building AI agents yourself — my free <a href="/writing/">technical articles</a> will give you more value.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CALENDAR & PAYMENT (SLOT FIRST) ==================== -->
+    <section class="sv-sec" id="consult-book" aria-labelledby="book-h">
+      <div class="cs-book-wrap">
+        <div class="cs-book-left">
+          <span class="sv-eyebrow">SCHEDULE &amp; PAYMENT</span>
+          <h2 id="book-h">Pick an available time</h2>
+          <p class="sv-intro">I take at most one consultation a day so I can review your website and notes beforehand. Morning slots in Los Angeles correspond to evening hours in Europe and daytime in the US.</p>
+
+          <div class="cs-host">
+            <img src="/img/yaro-portrait.webp" alt="Yaro Korets" width="56" height="56">
+            <div>
+              <strong>Yaro Korets</strong>
+              <span>Founder, Growth Control · CTO, Stretch Tent · Los Angeles</span>
+            </div>
+          </div>
+
+          <ul class="cs-book-facts">
+            <li><strong>60 minutes · $200</strong> — video call on Google Meet</li>
+            <li><strong>One consultation a day</strong> — the day closes once booked</li>
+            <li><strong>Full deduction</strong> — if after the consultation we agree on implementation, I deduct the full $200 from the project fee</li>
+          </ul>
+        </div>
+
+        <div class="cs-cal-card" data-book-widget>
+          <div class="cs-cal-head">
+            <div>
+              <span class="cs-cal-sub">book.korets.net · 1 slot per day</span>
+              <strong>Personal Business Consultation · 60 min</strong>
+            </div>
+            <span class="cs-cal-price">$200</span>
+          </div>
+
+          <div data-book-step="pick">
+            <p class="cs-alert cs-alert-info" data-msg-cancelled hidden role="status">Payment was cancelled — nothing was charged. You can pick a time and try again.</p>
+            <p class="cs-alert cs-alert-err" data-msg-taken hidden role="alert">That day or time was just taken. Please pick another open slot.</p>
+            <p class="cs-alert cs-alert-err" data-msg-net hidden role="alert">Could not connect to the payment service. Please try again or email yaroslav@korets.net.</p>
+            <p class="cs-alert cs-alert-info" data-msg-activating hidden role="status">Online payment is being activated. Please email yaroslav@korets.net with your chosen date and I will send a direct payment and calendar link.</p>
+
+            <fieldset class="cs-day-fieldset">
+              <legend class="cs-cal-hint">1. Choose an open date (<span data-tz-note>times in Los Angeles / Kyiv</span>):</legend>
+              <p class="cs-loading-note" data-slots-loading>Loading live calendar availability…</p>
+              <div class="cs-day-grid" data-day-grid hidden></div>
+            </fieldset>
+
+            <fieldset class="cs-day-fieldset" data-time-fieldset hidden>
+              <legend class="cs-cal-hint">2. Choose a start time:</legend>
+              <div class="cs-time-grid" data-time-grid></div>
+            </fieldset>
+
+            <div class="cs-selected-slot" data-selected-bar hidden>
+              <span>Selected time:</span>
+              <strong data-selected-summary>—</strong>
+            </div>
+
+            <span hidden data-lbl-open>Open</span>
+            <span hidden data-lbl-booked>Booked</span>
+            <span hidden data-lbl-redirecting>Redirecting to Stripe Checkout…</span>
+
+            <form class="cs-pay-form" data-book-form>
+              <div class="cs-hp" aria-hidden="true" translate="no">
+                <label>Website<input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <div class="cs-two-col">
+                <label class="cs-field">
+                  <span>Your name</span>
+                  <input type="text" name="name" placeholder="Alexandr" required autocomplete="name">
+                </label>
+                <label class="cs-field">
+                  <span>Work email</span>
+                  <input type="email" name="email" placeholder="you@company.com" required autocomplete="email">
+                </label>
+              </div>
+              <label class="cs-field">
+                <span>Company or website</span>
+                <input type="text" name="company" placeholder="Company name or website address" required autocomplete="organization">
+              </label>
+              <label class="cs-field">
+                <span>Briefly about your business: what you do, team size, and what keeps you from taking more orders or earning more today?</span>
+                <textarea name="notes" rows="4" placeholder="We run a construction company with 18 people. Inquiries come in daily, but preparing an estimate takes several days. We want to see which projects we could take on additionally." required></textarea>
+              </label>
+              <button type="submit" class="sv-cta cs-pay-btn" data-pay-btn>Proceed to payment — $200</button>
+              <span class="cs-stage-note">Secure payment via Stripe (card, Apple Pay, Google Pay) · HutFlex LLC</span>
+            </form>
+          </div>
+
+          <div data-book-step="done" hidden>
+            <div class="cs-paid-ok">
+              <span class="cs-paid-badge">✓ PAYMENT CONFIRMED · $200</span>
+              <h3>Your consultation is booked</h3>
+              <p class="cs-booked-when" data-booked-when hidden></p>
+              <p>Your Stripe receipt and Google Meet calendar invite are on their way to your email. That day is now closed for other consultation bookings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FAQ ==================== -->
+    <section class="sv-sec" aria-labelledby="faq-cs-h">
+      <h2 id="faq-cs-h">Questions owners ask</h2>
+      <div class="sv-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- ==================== 9. FINAL CTA ==================== -->
+    <section class="sv-sec">
+      <div class="sv-final">
+        <span class="sv-final-title">Decide your first AI move with clear math.</span>
+        <span class="sv-final-text">60 minutes, one consultation a day, $200 — deducted in full if we agree on an implementation project afterward.</span>
+        <a class="sv-cta" href="#consult-book">Choose a time — $200</a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var wrap = document.querySelector('[data-book-widget]');
+      if (!wrap) return;
+      var lang = document.documentElement.lang === 'uk' ? 'uk' : 'ru';
+      var locale = lang === 'uk' ? 'uk-UA' : 'ru-RU';
+      var tz = 'America/Los_Angeles';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+      var tzNote = wrap.querySelector('[data-tz-note]');
+      if (tzNote && tz) tzNote.textContent = tz;
+
+      var dayGrid = wrap.querySelector('[data-day-grid]');
+      var timeFieldset = wrap.querySelector('[data-time-fieldset]');
+      var timeGrid = wrap.querySelector('[data-time-grid]');
+      var loadingEl = wrap.querySelector('[data-slots-loading]');
+      var selectedBar = wrap.querySelector('[data-selected-bar]');
+      var summaryEl = wrap.querySelector('[data-selected-summary]');
+      var form = wrap.querySelector('[data-book-form]');
+      var payBtn = wrap.querySelector('[data-pay-btn]');
+      var origBtnText = payBtn ? payBtn.textContent : '';
+      var lblOpen = (wrap.querySelector('[data-lbl-open]') || {}).textContent || 'Open';
+      var lblBooked = (wrap.querySelector('[data-lbl-booked]') || {}).textContent || 'Booked';
+      var lblRedirecting = (wrap.querySelector('[data-lbl-redirecting]') || {}).textContent || '…';
+
+      var msgCancelled = wrap.querySelector('[data-msg-cancelled]');
+      var msgTaken = wrap.querySelector('[data-msg-taken]');
+      var msgNet = wrap.querySelector('[data-msg-net]');
+      var msgActivating = wrap.querySelector('[data-msg-activating]');
+
+      function showBanner(which) {
+        [msgCancelled, msgTaken, msgNet, msgActivating].forEach(function (el) {
+          if (el) el.hidden = el !== which;
+        });
+      }
+
+      function fmtDow(iso) {
+        return new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: tz }).format(new Date(iso)).replace(/\.$/, '');
+      }
+      function fmtDayNum(iso) {
+        return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: tz }).format(new Date(iso)).replace(/\.$/, '');
+      }
+      function fmtTime(iso) {
+        return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }).format(new Date(iso));
+      }
+      function fmtFull(iso) {
+        return fmtDow(iso) + ', ' + fmtDayNum(iso) + ' · ' + fmtTime(iso) + ' (' + tz + ')';
+      }
+
+      var currentDays = [];
+      var selectedDayIdx = 0;
+      var selectedSlotUtc = '';
+
+      function renderTimes() {
+        var day = currentDays[selectedDayIdx];
+        if (!day || day.booked || !day.slots || !day.slots.length) {
+          timeFieldset.hidden = true;
+          selectedBar.hidden = true;
+          selectedSlotUtc = '';
+          return;
+        }
+        timeGrid.innerHTML = '';
+        if (!day.slots.includes(selectedSlotUtc)) selectedSlotUtc = day.slots[0];
+        day.slots.forEach(function (utc) {
+          var lbl = document.createElement('label');
+          lbl.className = 'cs-time-opt';
+          var inp = document.createElement('input');
+          inp.type = 'radio';
+          inp.name = 'consult_time';
+          inp.value = utc;
+          inp.checked = utc === selectedSlotUtc;
+          inp.addEventListener('change', function () {
+            selectedSlotUtc = utc;
+            summaryEl.textContent = fmtFull(utc);
+          });
+          var span = document.createElement('span');
+          span.className = 'cs-time-pill';
+          span.textContent = fmtTime(utc);
+          lbl.appendChild(inp);
+          lbl.appendChild(span);
+          timeGrid.appendChild(lbl);
+        });
+        timeFieldset.hidden = false;
+        selectedBar.hidden = false;
+        summaryEl.textContent = fmtFull(selectedSlotUtc);
+      }
+
+      function renderDays(days) {
+        currentDays = days || [];
+        dayGrid.innerHTML = '';
+        var firstOpen = -1;
+        currentDays.forEach(function (d, i) {
+          if (!d.booked && d.slots && d.slots.length && firstOpen === -1) firstOpen = i;
+        });
+        selectedDayIdx = firstOpen >= 0 ? firstOpen : 0;
+
+        currentDays.forEach(function (d, i) {
+          var anchorIso = (d.slots && d.slots[0]) || (d.date + 'T17:00:00.000Z');
+          var lbl = document.createElement('label');
+          lbl.className = 'cs-day-opt' + (d.booked ? ' cs-day-disabled' : '');
+          var inp = document.createElement('input');
+          inp.type = 'radio';
+          inp.name = 'consult_day';
+          inp.value = String(i);
+          inp.disabled = Boolean(d.booked);
+          inp.checked = !d.booked && i === selectedDayIdx;
+          inp.addEventListener('change', function () {
+            selectedDayIdx = i;
+            selectedSlotUtc = (d.slots && d.slots[0]) || '';
+            renderTimes();
+          });
+          var box = document.createElement('span');
+          box.className = 'cs-day-box';
+          var dow = document.createElement('span');
+          dow.className = 'cs-d-dow';
+          dow.textContent = fmtDow(anchorIso);
+          var num = document.createElement('b');
+          num.className = 'cs-d-num';
+          num.textContent = fmtDayNum(anchorIso);
+          var st = document.createElement('i');
+          st.className = d.booked ? 'cs-d-taken' : 'cs-d-time';
+          st.textContent = d.booked ? lblBooked : lblOpen;
+          box.appendChild(dow);
+          box.appendChild(num);
+          box.appendChild(st);
+          lbl.appendChild(inp);
+          lbl.appendChild(box);
+          dayGrid.appendChild(lbl);
+        });
+
+        loadingEl.hidden = true;
+        dayGrid.hidden = false;
+        renderTimes();
+      }
+
+      function fallbackDays() {
+        var out = [];
+        var cursor = new Date(Date.now() + 86400000);
+        cursor.setUTCHours(17, 0, 0, 0);
+        while (out.length < 5) {
+          var wd = cursor.getUTCDay();
+          if (wd === 1 || wd === 3 || wd === 4) {
+            var base = cursor.toISOString().slice(0, 10);
+            var s = wd === 4
+              ? [base + 'T15:00:00.000Z', base + 'T17:00:00.000Z', base + 'T19:00:00.000Z', base + 'T21:00:00.000Z']
+              : [base + 'T17:00:00.000Z', base + 'T18:00:00.000Z', base + 'T19:00:00.000Z', base + 'T21:00:00.000Z'];
+            out.push({ date: base, booked: false, slots: s });
+          }
+          cursor = new Date(cursor.getTime() + 86400000);
+        }
+        return out;
+      }
+
+      function loadSlots() {
+        fetch('/api/consultation/slots', { headers: { Accept: 'application/json' } })
+          .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+          .then(function (data) {
+            if (Array.isArray(data.days) && data.days.length) renderDays(data.days);
+            else renderDays(fallbackDays());
+          })
+          .catch(function () {
+            renderDays(fallbackDays());
+          });
+      }
+
+      var params = new URLSearchParams(location.search);
+      if (params.get('cancelled') === '1') {
+        showBanner(msgCancelled);
+      }
+      if (params.get('booked') === '1') {
+        wrap.querySelector('[data-book-step="pick"]').hidden = true;
+        wrap.querySelector('[data-book-step="done"]').hidden = false;
+        var sid = params.get('session_id') || '';
+        if (sid) {
+          if (window.gtag) {
+            window.gtag('event', 'purchase', { transaction_id: sid, value: 200, currency: 'USD' });
+          }
+          var tries = 0;
+          (function pollStatus() {
+            fetch('/api/consultation/status?session_id=' + encodeURIComponent(sid))
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (st) {
+                if (st && st.startUtc) {
+                  var whenEl = wrap.querySelector('[data-booked-when]');
+                  if (whenEl) { whenEl.textContent = fmtFull(st.startUtc); whenEl.hidden = false; }
+                }
+                if (st && !st.paid && ++tries < 6) setTimeout(pollStatus, 1500);
+              })
+              .catch(function () {});
+          })();
+        }
+        return;
+      }
+
+      loadSlots();
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          showBanner(null);
+          if (!form.reportValidity() || !selectedSlotUtc) return;
+          if (payBtn) { payBtn.disabled = true; payBtn.textContent = lblRedirecting; }
+          if (window.gtag) {
+            window.gtag('event', 'begin_checkout', { value: 200, currency: 'USD' });
+          }
+          var payload = {
+            startUtc: selectedSlotUtc,
+            timeZone: tz,
+            lang: lang,
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim(),
+            company: form.elements.company.value.trim(),
+            notes: form.elements.notes.value.trim(),
+            website_hp: form.elements.website_hp ? form.elements.website_hp.value : '',
+          };
+          fetch('/api/consultation/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          })
+            .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
+            .then(function (res) {
+              if (res.status === 200 && res.body && res.body.checkoutUrl) {
+                window.location.href = res.body.checkoutUrl;
+                return;
+              }
+              if (payBtn) { payBtn.disabled = false; payBtn.textContent = origBtnText; }
+              if (res.status === 409) {
+                showBanner(msgTaken);
+                loadSlots();
+              } else if (res.status === 503) {
+                showBanner(msgActivating);
+              } else {
+                showBanner(msgNet);
+              }
+            })
+            .catch(function () {
+              if (payBtn) { payBtn.disabled = false; payBtn.textContent = origBtnText; }
+              showBanner(msgNet);
+            });
+        });
+      }
+    })();
+  </script>
+
+  <style is:global>
+    .cs-hero { padding-top: 48px; padding-bottom: 36px; }
+    .cs-page section[id] { scroll-margin-top: 96px; }
+    .cs-hero-inner { gap: 18px; }
+    .cs-motive { display: flex; flex-direction: column; gap: 14px; }
+    .cs-page h1 { font-size: clamp(32px, 5vw, 64px); line-height: 1.04; }
+    .cs-lead-2 { font-size: 17px; color: #C9C3DE; }
+    .cs-offer-bar { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+    .cs-terms-line {
+      font-family: 'Geist Mono Variable', ui-monospace, monospace;
+      font-size: 13px; letter-spacing: .04em; color: #EDE9FE; font-weight: 600;
+    }
+    .cs-credit-inline { margin: 0; font-size: 14px; line-height: 1.5; color: #A9A3C2; max-width: 640px; }
+    .cs-honest-note {
+      margin: 0; font-size: 15px; line-height: 1.55; color: #C9C3DE;
+      padding: 14px 18px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+      max-width: 760px;
+    }
+
+    .cs-steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .cs-page .sv-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 860px) {
+      .cs-steps3, .cs-page .sv-steps { grid-template-columns: 1fr; }
+    }
+    .cs-levers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 1180px) { .cs-levers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .cs-levers-grid { grid-template-columns: 1fr; } }
+    .cs-step-card { border-color: rgba(167,139,250,.22); }
+    .cs-owner-card {
+      border-color: rgba(167,139,250,.48);
+      background: linear-gradient(145deg, rgba(109,74,246,.2), rgba(20,17,36,.92) 68%);
+    }
+    .cs-owner-card .sv-tag { color: #6EE7B7; }
+
+    .cs-calc-box {
+      border-radius: 22px;
+      border: 1px solid rgba(167,139,250,.3);
+      background: linear-gradient(145deg, rgba(109,74,246,.12), rgba(20,17,36,.9) 65%);
+      padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 8px;
+      max-width: 920px;
+    }
+    .cs-calc-box p { margin: 0; font-size: 15px; line-height: 1.65; color: #E4E0F5; }
+
+    .cs-fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+    @media (max-width: 760px) { .cs-fit-grid { grid-template-columns: 1fr; } }
+    .cs-fit-col { padding: 24px; gap: 12px; }
+    .cs-fit-yes { border-color: rgba(52, 211, 153, 0.34); background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(20, 17, 36, 0.9) 62%); }
+    .cs-fit-no { border-color: rgba(248, 113, 113, 0.28); background: linear-gradient(145deg, rgba(239, 68, 68, 0.06), rgba(20, 17, 36, 0.9) 62%); }
+    .cs-tag-yes { color: #6EE7B7; }
+    .cs-tag-no { color: #FCA5A5; }
+    .sv-card ul.cs-fit-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #D4CFE8; }
+    .cs-fit-list li { position: relative; padding-left: 24px; }
+    .cs-fit-yes .cs-fit-list li::before { content: '✓'; position: absolute; left: 2px; top: 0; color: #34D399; font-weight: 700; }
+    .cs-fit-no .cs-fit-list li::before { content: '✕'; position: absolute; left: 3px; top: 0; color: #F87171; font-weight: 600; font-size: 13px; }
+
+    /* Booking & Payment */
+    .cs-book-wrap { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; align-items: start; }
+    .cs-book-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .cs-host { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); }
+    .cs-host img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(167,139,250,.45); flex-shrink: 0; }
+    .cs-host strong { display: block; font-size: 16px; }
+    .cs-host span { font-size: 13px; color: #A9A3C2; }
+    .cs-book-facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #C9C3DE; }
+    .cs-book-facts li { padding-left: 20px; position: relative; }
+    .cs-book-facts li::before { content: '•'; position: absolute; left: 3px; color: #A78BFA; font-weight: 700; }
+    .cs-book-facts strong { color: #fff; }
+
+    .cs-cal-card {
+      border-radius: 26px;
+      background: rgba(18, 15, 32, 0.96);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+      padding: 26px;
+      min-width: 0;
+    }
+    .cs-cal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 14px; }
+    .cs-cal-sub { display: block; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 11px; color: #8B84A8; margin-bottom: 2px; }
+    .cs-cal-head strong { display: block; font-size: 18px; line-height: 1.28; }
+    .cs-cal-price { flex-shrink: 0; white-space: nowrap; font-size: 22px; font-weight: 700; color: #fff; background: rgba(109,74,246,.24); border: 1px solid rgba(167,139,250,.45); padding: 6px 14px; border-radius: 999px; }
+
+    .cs-day-fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+    .cs-cal-hint { margin: 0 0 10px; padding: 0; font-size: 14px; color: #A9A3C2; }
+    .cs-day-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+    .cs-day-opt { position: relative; cursor: pointer; display: flex; }
+    .cs-day-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .cs-day-box {
+      width: 100%;
+      min-height: 74px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      color: #F4F2FF;
+      padding: 10px 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      text-align: center;
+      transition: all .2s ease;
+    }
+    .cs-d-dow { font-size: 11px; color: #A9A3C2; line-height: 1.2; }
+    .cs-d-num { font-size: 14px; white-space: nowrap; line-height: 1.2; }
+    .cs-d-time { font-style: normal; font-size: 11px; color: #6EE7B7; line-height: 1.25; }
+    .cs-d-taken { font-style: normal; font-size: 11px; color: #8B84A8; line-height: 1.25; }
+    .cs-day-opt input:checked + .cs-day-box { background: rgba(109,74,246,.3); border-color: #A78BFA; box-shadow: 0 0 0 1px #A78BFA; }
+    .cs-day-opt input:focus-visible + .cs-day-box { outline: 2px solid #A78BFA; outline-offset: 2px; }
+    .cs-day-disabled { opacity: .42; cursor: not-allowed; }
+    .cs-day-disabled input { cursor: not-allowed; }
+
+    .cs-loading-note { margin: 4px 0 8px; font-size: 13px; color: #A9A3C2; }
+    .cs-time-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cs-time-opt { position: relative; cursor: pointer; display: inline-flex; }
+    .cs-time-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .cs-time-pill {
+      padding: 8px 14px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04);
+      color: #E4E0F5; font-size: 13.5px; font-weight: 500;
+      transition: all .18s ease;
+    }
+    .cs-time-opt input:checked + .cs-time-pill {
+      background: rgba(109,74,246,.32); border-color: #A78BFA; color: #fff; box-shadow: 0 0 0 1px #A78BFA;
+    }
+    .cs-time-opt input:focus-visible + .cs-time-pill { outline: 2px solid #A78BFA; outline-offset: 2px; }
+
+    .cs-alert {
+      margin: 0 0 14px; padding: 11px 14px; border-radius: 12px;
+      font-size: 13.5px; line-height: 1.5;
+    }
+    .cs-alert-info { background: rgba(124,92,250,.14); border: 1px solid rgba(167,139,250,.35); color: #EDE9FE; }
+    .cs-alert-err { background: rgba(239,68,68,.12); border: 1px solid rgba(248,113,113,.38); color: #FECACA; }
+    .cs-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .cs-booked-when { font-weight: 600; color: #fff !important; font-size: 16px !important; }
+
+    .cs-selected-slot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(124,92,250,.12); border: 1px solid rgba(167,139,250,.28);
+      font-size: 13px; color: #DDD6FE; margin-bottom: 14px;
+    }
+    .cs-selected-slot strong { color: #fff; }
+
+    .cs-pay-form { display: flex; flex-direction: column; gap: 14px; }
+    .cs-two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: end; }
+    .cs-field { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-width: 0; }
+    .cs-field span { font-size: 13px; line-height: 1.4; color: #C9C3DE; }
+    .cs-field input, .cs-field textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.04);
+      color: #F4F2FF;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      padding: 11px 14px;
+    }
+    .cs-field input { min-height: 46px; }
+    .cs-field input::placeholder, .cs-field textarea::placeholder { color: #7F789C; }
+    .cs-field input:focus, .cs-field textarea:focus { outline: 2px solid #A78BFA; outline-offset: 1px; }
+    .cs-pay-btn { width: 100%; justify-content: center; border: 0; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 4px; }
+    .cs-stage-note { font-size: 11px; line-height: 1.45; color: #8B84A8; text-align: center; }
+
+    .cs-paid-ok { display: flex; flex-direction: column; gap: 10px; }
+    .cs-paid-badge {
+      align-self: flex-start;
+      font-family: 'Geist Mono Variable', ui-monospace, monospace;
+      font-size: 11px; letter-spacing: .08em;
+      color: #6EE7B7; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.35);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .cs-paid-ok h3 { margin: 0; font-size: 21px; }
+    .cs-paid-ok p { margin: 0; font-size: 14px; line-height: 1.55; color: #C9C3DE; }
+    .cs-link-btn {
+      appearance: none; border: 0; background: none; padding: 6px 0;
+      color: #A78BFA; font: inherit; font-size: 13px; cursor: pointer; text-align: left;
+    }
+
+    @media (max-width: 1020px) {
+      .cs-book-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .cs-hero { padding-top: 28px; padding-bottom: 24px; }
+      .cs-page .sv-lead { font-size: 16px; line-height: 1.55; }
+      .cs-day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cs-day-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .cs-two-col { grid-template-columns: 1fr; }
+      .cs-cal-card { padding: 20px 16px; }
+      .cs-cal-head strong { font-size: 16px; }
+      .cs-cal-price { font-size: 19px; padding: 5px 12px; }
+    }
+  </style>
+</Base>

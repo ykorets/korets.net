@@ -65,10 +65,10 @@ const c = new Component(p);
 Object.assign(c.state, state);
 const v = c.renderVals();
 ---
-<div class="bk" style={`--accent: ${v.accent}; position: relative; min-height: 900px; background: #0B0A12; color: #F4F2FF; font-family: 'Geist Variable', Inter, system-ui, sans-serif; overflow: hidden; border-top: 1px solid rgba(255,255,255,.06)`}>
+<div class="bk" style={`--accent: ${v.accent}; position: relative; background: #0B0A12; color: #F4F2FF; font-family: 'Geist Variable', Inter, system-ui, sans-serif; overflow: hidden; border-top: 1px solid rgba(255,255,255,.06)`}>
   <div aria-hidden="true" style="position: absolute; left: -10%; bottom: -30%; width: 60%; height: 90%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 62%); filter: blur(40px); pointer-events: none"></div>
 
-  <div style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+  <div data-only-lang="en" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; min-height: 900px; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 
     <section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
       <div style="display: flex; flex-direction: column; gap: 18px">
@@ -122,10 +122,23 @@ const v = c.renderVals();
       <a class="bk-fallback" href={`https://book.korets.net/${v.calLink}`} style="position: absolute; right: 22px; bottom: 16px; font-size: 13px; color: #8B84A8">Open booking page ↗</a>
     </section>
   </div>
+
+  <div data-only-lang="ru uk" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+    <section style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+      <span style="font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 12px; letter-spacing: .12em; color: #A78BFA">PERSONAL CONSULTATION FOR BUSINESS OWNERS</span>
+      <h2 style="margin: 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600">Where to start with AI so it increases your company's net profit?</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9A3C2; max-width: 600px">In 60 minutes we examine how your business earns money, which orders or directions you currently miss, and what becomes worth doing with AI. We pick the first step and define how to verify whether it pays back.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #E4E0F5"><strong>60 minutes · $200 · One consultation a day.</strong> If after the consultation we agree on implementation, I deduct the full $200 from the project fee.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px">
+        <a href="/consultation/" data-consult-link style="color: #fff; text-decoration: none; background: var(--accent); padding: 0 26px; border-radius: 999px; font-weight: 500; min-height: 52px; display: inline-flex; align-items: center">Details and available times — $200</a>
+      </div>
+    </section>
+  </div>
 </div>
 
-<script define:vars={{ events: CAL_EVENTS, origin: CAL_ORIGIN }}>
+<script data-only-lang="en" define:vars={{ events: CAL_EVENTS, origin: CAL_ORIGIN }}>
   (function () {
+    if (document.documentElement.lang && document.documentElement.lang !== 'en') return;
     const root = document.getElementById('cal-inline');
     if (!root) return;
     const buttons = Array.from(document.querySelectorAll('.bk [data-on-click="t.pick"]'));

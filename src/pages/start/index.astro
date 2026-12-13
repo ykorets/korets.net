@@ -1,13 +1,13 @@
 ---
-// Entry page for visitors from social profiles (link in bio). One screen per action, in this order:
-// agent waitlists, email updates, a call. Short links such as /ig and /fb lead here with a source tag
-// (see _redirects); the source is saved with each waitlist entry.
+// Entry page for visitors from social profiles (link in bio).
+// On EN: agent waitlists, email updates, free intro call.
+// On RU/UK: paid 1:1 business consultation first, then agent waitlists ("Already know which agent you need?"), then email updates.
 import Base from '../../layouts/Base.astro';
 import { agents, WAITLIST_GOAL, PLANNED_PRICE, OSCAR_PRICE, OSCAR_JOIN_PATH } from '../../data/agents';
 import { NEWSLETTER_ENDPOINT, WAITLIST_ENDPOINT } from '../../data/site';
 import '../../styles/service.css';
 ---
-<Base bare noindex title="Yaro Korets — AI agents that run my companies" description="I build businesses in California with AI agents and show how it works. Join an agent waitlist, get email updates or book a call." path="/start/">
+<Base bare noindex title="Yaro Korets — AI agents that run my companies" description="I build businesses in California with AI agents and show how it works. Book a personal business consultation, join an agent waitlist or get email updates." path="/start/">
 <div class="sv st">
   <header class="st-top">
     <a class="st-logo" href="/" aria-label="Yaro Korets, home">YK<i>.</i></a>
@@ -22,10 +22,23 @@ import '../../styles/service.css';
     </div>
   </section>
 
+  <section class="st-box st-box-consult" aria-labelledby="st-cons-h" data-only-lang="ru uk">
+    <span class="sv-eyebrow">Personal consultation for business owners</span>
+    <div class="st-cons-copy">
+      <h2 id="st-cons-h">Where to start with AI in your company?</h2>
+      <p class="st-text">In one hour we examine how your business earns money, where AI can increase net profit, and how agents give you live telemetry of your company — like in Formula 1 — so you discuss live data with an AI model and give it tools to act.</p>
+    </div>
+    <p class="st-terms"><strong>60 minutes · $200 · One consultation a day</strong></p>
+    <p class="st-credit-note">If after the consultation we agree on implementation, I deduct the full $200 from the project fee.</p>
+    <a class="sv-cta st-btn st-call" href="/consultation/" data-consult-link data-st-paid>Details and available times</a>
+  </section>
+
   <section class="st-box" aria-labelledby="st-agents-h" data-st-wait data-endpoint={WAITLIST_ENDPOINT}>
     <span class="sv-eyebrow">Agent waitlists</span>
-    <h2 id="st-agents-h">Pick the agents you want.</h2>
-    <p class="st-text">You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent launches when {WAITLIST_GOAL} businesses are on its list.</p>
+    <h2 id="st-agents-h" data-only-lang="en">Pick the agents you want.</h2>
+    <h2 id="st-agents-h" data-only-lang="ru uk">Already know which agent you need?</h2>
+    <p class="st-text" data-only-lang="en">You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent launches when {WAITLIST_GOAL} businesses are on its list.</p>
+    <p class="st-text" data-only-lang="ru uk">Pick the task you want to hand over to AI. I will email you as soon as access to that agent opens. You connect it to your own Claude or ChatGPT and talk to it in plain language.</p>
     <form class="st-form" data-st-form novalidate>
       <div class="st-picks">
         {agents.filter((a) => a.slug !== 'oscar').map((a) => (
@@ -42,7 +55,8 @@ import '../../styles/service.css';
       <div class="st-row">
         <label class="sr-only" for="st-wl-email">Work email</label>
         <input class="st-input" id="st-wl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
-        <button class="sv-cta st-btn" type="submit">Join the waitlist</button>
+        <button class="sv-cta st-btn" type="submit" data-only-lang="en">Join the waitlist</button>
+        <button class="st-btn st-btn-ghost" type="submit" data-only-lang="ru uk">Join the waitlist</button>
       </div>
       <div class="st-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
       <p class="st-error" data-st-err="pick" hidden role="alert">Pick at least one agent.</p>
@@ -81,7 +95,7 @@ import '../../styles/service.css';
     </p>
   </section>
 
-  <section class="st-box st-box-quiet" aria-labelledby="st-call-h">
+  <section class="st-box st-box-quiet" aria-labelledby="st-call-h" data-only-lang="en">
     <span class="sv-eyebrow">A call</span>
     <h2 id="st-call-h">Own a practice or a company, or invest?</h2>
     <p class="st-text">Tell me about your operation. I will tell you where agents fit and where they do not.</p>
@@ -90,7 +104,7 @@ import '../../styles/service.css';
 
   <footer class="st-foot">
     <a href="/">About me</a>
-    <a href="/case/stretch-tent/">Case study: Stretch Tent</a>
+    <a href="/case/stretch-tent/" data-only-lang="en">Case study: Stretch Tent</a>
     <a href="/writing/">Writing</a>
     <a href="/privacy/">Privacy</a>
   </footer>
@@ -98,7 +112,6 @@ import '../../styles/service.css';
 
 <script is:inline>
   (function () {
-    // Where the visitor came from: the short link adds utm_source; keep it for this visit.
     var src = '';
     try {
       src = (new URLSearchParams(location.search).get('utm_source') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
@@ -114,10 +127,10 @@ import '../../styles/service.css';
     wl.addEventListener('submit', function (e) {
       e.preventDefault();
       var picked = [].map.call(wl.querySelectorAll('input[name=agent]:checked'), function (c) { return c.value; });
-      var email = wl.email.value.trim(), btn = wl.querySelector('button');
+      var email = wl.email.value.trim(), btn = wl.querySelector('button[type=submit]');
       if (!picked.length) return fail(wl, 'pick');
       if (!EMAIL.test(email)) { fail(wl, 'email'); wl.email.focus(); return; }
-      fail(wl, ''); btn.disabled = true;
+      fail(wl, ''); if (btn) btn.disabled = true;
       var note = 'Start page' + (src ? ' | Source: ' + src : '');
       Promise.all(picked.map(function (agent) {
         return fetch(box.dataset.endpoint + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, email: email, note: note, company: wl.company.value, lang: document.documentElement.lang || '' }) })
@@ -125,7 +138,7 @@ import '../../styles/service.css';
       })).then(function () {
         done(wl);
         if (window.gtag) picked.forEach(function (agent) { window.gtag('event', 'generate_lead', { waitlist: agent, lead_source: src || 'direct', page: 'start' }); });
-      }).catch(function () { btn.disabled = false; fail(wl, 'fail'); });
+      }).catch(function () { if (btn) btn.disabled = false; fail(wl, 'fail'); });
     });
 
     var nl = document.querySelector('[data-st-news]');
@@ -139,8 +152,15 @@ import '../../styles/service.css';
         .catch(function () { btn.disabled = false; fail(nl, 'fail'); });
     });
 
-    document.querySelector('[data-st-call]').addEventListener('click', function () {
-      if (window.gtag) window.gtag('event', 'select_content', { content_type: 'book_call', lead_source: src || 'direct', page: 'start' });
+    document.querySelectorAll('[data-st-call]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.gtag) window.gtag('event', 'select_content', { content_type: 'book_call', lead_source: src || 'direct', page: 'start' });
+      });
+    });
+    document.querySelectorAll('[data-st-paid]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.gtag) window.gtag('event', 'select_content', { content_type: 'paid_consultation', lead_source: src || 'direct', page: 'start' });
+      });
     });
   })();
 </script>
@@ -157,6 +177,10 @@ import '../../styles/service.css';
 .st.sv h1{font-size:clamp(32px,8.4vw,52px);line-height:1.04;letter-spacing:-.04em}
 .st .sv-lead{font-size:17px;line-height:1.55}
 .st-box{border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:22px;display:flex;flex-direction:column;gap:14px}
+.st-box-consult{background:linear-gradient(145deg,rgba(109,74,246,.2),rgba(20,17,36,.95) 62%);border-color:rgba(167,139,250,.5)}
+.st-cons-copy{display:flex;flex-direction:column;gap:10px}
+.st-terms{margin:0;font-size:15px;color:#F4F2FF}
+.st-credit-note{margin:-4px 0 2px;font-size:14px;line-height:1.5;color:#C9C3DE}
 .st-box-quiet{border-color:rgba(255,255,255,.1)}
 .st.sv h2{font-size:clamp(24px,6vw,32px);line-height:1.1;letter-spacing:-.03em}
 .st-text{margin:0;font-size:16px;line-height:1.55;color:#A9A3C2}
@@ -191,13 +215,11 @@ import '../../styles/service.css';
 .st-foot{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;padding:8px 2px 0}
 .st-foot a{color:#A9A3C2;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .st-foot a:hover{color:#fff}
-/* No scroll-reveal here: a heading near the end of a short page may never reach the trigger point. */
 .st h2{opacity:1!important;transform:none!important;visibility:visible!important}
 .st [hidden]{display:none!important}
 .st .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:641px){.st{padding-top:32px;gap:24px}.st-me{flex-direction:row;align-items:flex-start;gap:24px}.st-face{flex:0 0 auto}.st-box{padding:28px}}
-/* Phones: two compact tiles per row so the email field stays close; details are one tap away below. */
-@media (max-width:520px){.st-pick-short{display:none}.st-pick-body{padding:12px 10px 12px 40px}.st-pick-body::before{left:11px;top:13px}.st-pick-name{font-size:17px}.st-pick-role{font-size:10px;letter-spacing:.04em}}
+@media (max-width:520px){.st-pick-short{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.st-pick-body{padding:12px 10px 12px 38px}.st-pick-body::before{left:10px;top:13px}.st-pick-name{font-size:16px}.st-pick-role{font-size:10px;letter-spacing:.04em}}
 @media (max-width:640px){.st-btn{flex:1 1 100%}.st-call{align-self:stretch;justify-content:center}}
 </style>
 </Base>

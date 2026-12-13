@@ -25,7 +25,7 @@ SKIP = {'script', 'style', 'svg', 'code', 'pre', 'noscript'}
 ATTRS = ('alt', 'title', 'aria-label', 'placeholder', 'data-close-label')
 META = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'}
 # Pages that are not translated: feeds and legacy static sections keep their English URLs.
-NOT_PAGES = re.compile(r'^/(_astro|img|fonts|hunter-demo|cpa|andy|blackink|blackincdashboard|growthcontroldemo|sanctuary|subpilot|tax-operations|revenue-recovery|ai)(/|$)|\.[a-z0-9]+$')
+NOT_PAGES = re.compile(r'^/(_astro|img|fonts|hunter-demo|cpa|andy|blackink|blackincdashboard|growthcontroldemo|sanctuary|subpilot|tax-operations|revenue-recovery|ai|ru|uk)(/|$)|\.[a-z0-9]+$')
 
 
 class Node:
@@ -167,8 +167,10 @@ def set_attr(node, name, value):
     node.attrs = [(k, value if k == name else v) for k, v in node.attrs]
 
 
-def strings_of(tree):
+def strings_of(tree, lang=None):
     """Every translatable string of a page: (kind, key, apply)."""
+    if lang:
+        prune_lang(tree.root, lang)
     out = []
     for el in walk(tree.root):
         a = dict(el.attrs)
@@ -206,13 +208,32 @@ def url_of(out_dir, page):
 def extract(out_dir):
     seen = {}
     for page in page_paths(out_dir):
-        for kind, key, _ in strings_of(Tree(page.read_text())):
-            seen.setdefault(key, url_of(out_dir, page))
+        rel = url_of(out_dir, page)
+        # /consultation/ exists only in /ru/ and /uk/; for shared pages extract only strings visible in ru/uk or en.
+        src = page.read_text()
+        langs = ('ru',) if rel == '/consultation/' else ('en', 'ru')
+        for lg in langs:
+            for kind, key, _ in strings_of(Tree(src), lg):
+                seen.setdefault(key, rel)
     return seen
+
+
+def prune_lang(node, lang):
+    """Remove elements marked data-only-lang when `lang` is not in their list."""
+    kept = []
+    for c in node.children:
+        if c.text is None and c.tag != '#raw':
+            only = dict(c.attrs).get('data-only-lang')
+            if only and lang not in only.split():
+                continue
+            prune_lang(c, lang)
+        kept.append(c)
+    node.children = kept
 
 
 def localize(source, lang, catalog, url, pages, missing):
     tree = Tree(source)
+    prune_lang(tree.root, lang)
     for kind, key, el in strings_of(tree):
         t = catalog.get(sid(key))
         if t is None:
@@ -319,6 +340,21 @@ def build(out_dir, strict=True):
             for k in sorted(missing)[:15]:
                 print('   ', k[:140])
             assert not strict, f'{lang}: untranslated strings'
+    # Strip RU/UK-only elements from English output and remove English /consultation/ (RU/UK only).
+    for page in pages:
+        url = url_of(out_dir, page)
+        if url == '/consultation/':
+            page.unlink()
+            try:
+                page.parent.rmdir()
+            except OSError:
+                pass
+            continue
+        src = page.read_text()
+        if 'data-only-lang=' in src:
+            en_tree = Tree(src)
+            prune_lang(en_tree.root, 'en')
+            page.write_text(render(en_tree.root))
     return made
 
 
