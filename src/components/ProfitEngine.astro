@@ -1,0 +1,131 @@
+---
+interface Props { motion: boolean }
+const { motion } = Astro.props;
+
+// DOM order is also the path of the pulse. All positions use the SVG viewBox.
+const departments = [
+  { name: 'Marketing', detail: 'ads · inquiries', x: 100, y: 120 },
+  { name: 'Sales', detail: 'CRM · calls · quotes', x: 460, y: 120 },
+  { name: 'Client communication', detail: 'calls · texts · email', x: 280, y: 477 },
+  { name: 'Operations', detail: 'delivery · team', x: 460, y: 390 },
+  { name: 'Warehouse', detail: 'stock · returns', x: 460, y: 255 },
+  { name: 'Logistics', detail: 'routes · dispatch', x: 100, y: 255 },
+  { name: 'Finance', detail: 'margins · cash flow', x: 100, y: 390 },
+];
+---
+<div class="engine" data-profit-engine={motion ? 'auto' : 'static'}>
+  <svg class="wires" aria-hidden="true" viewBox="0 0 560 520">
+    {departments.map(({ x, y }) =>
+      <path d={`M${x} ${y} C${(x+280)/2} ${y} ${(x+280)/2} 260 280 260`} />
+    )}
+  </svg>
+  <canvas aria-hidden="true"></canvas>
+  <div class="hub">
+    <span>ONE SYSTEM</span>
+    <strong>Profit<br/>engine</strong>
+  </div>
+  {departments.map(({ name, detail, x, y }) => (
+    <div class:list={['department', { wide: x === 280 }]} data-x={x} data-y={y}
+      style={`left:${x/560*100}%;top:${y/520*100}%`}>
+      <strong>{name}</strong><span>{detail}</span>
+    </div>
+  ))}
+  <div class="process">
+    <div class="caption"><span>PROCESS · LEAD FOLLOW-UP</span><span>LIVE</span></div>
+    <div class="track"><div></div></div>
+    <div><span>Baseline</span><span>Goal</span><span>Result</span></div>
+  </div>
+  <button class="toggle" type="button" aria-label="Pause animation" aria-pressed="false">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+      <path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" />
+      <path class="play" d="M4 2l10 6-10 6z" />
+    </svg>
+  </button>
+</div>
+
+<script>
+  const engine = document.querySelector<HTMLElement>('[data-profit-engine="auto"]');
+  if (engine && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const load = () => {
+      if (reduced.matches || connection?.saveData) return;
+      import('../scripts/profit-engine.js')
+        .then(({ mountEngine }) => mountEngine(engine, reduced))
+        .catch(() => { /* Static, translated HTML and SVG are already visible. */ });
+    };
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
+  }
+</script>
+
+<style>
+  .engine {
+    width: 100%; max-width: 600px; aspect-ratio: 560 / 520;
+    position: relative; container-type: inline-size; isolation: isolate;
+    font-family: 'Geist Variable', system-ui, sans-serif;
+  }
+  .wires, canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  .wires { fill: none; stroke: #a78bfa80; stroke-width: 1.6; stroke-dasharray: 4 6 }
+  canvas, .toggle, .running .wires { display: none }
+  .running canvas { display: block }
+  .hub, .department, .process {
+    position: absolute; display: flex; flex-direction: column; gap: 4px;
+    transform: translate(-50%, -50%);
+  }
+  .hub {
+    top: 50%; left: 50%; width: 24%; aspect-ratio: 1; color: white;
+    align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle at 35% 30%, #8b6cff, var(--accent) 45%, #2a1d6b);
+    border-radius: 50%; box-shadow: 0 0 60px #6d4af699; pointer-events: none;
+    font-size: min(17px, 3.15cqw); line-height: 1.1;
+  }
+  .running .hub {
+    background: radial-gradient(circle, #1a0c617a 35%, transparent 70%);
+    box-shadow: none; text-shadow: 0 1px 3px #170839;
+  }
+  .hub span, .department span, .caption { font-family: 'Geist Mono Variable', monospace }
+  .hub span { letter-spacing: .08em; font-size: min(10px, 2.08cqw); color: #eeeaff }
+  strong { font-weight: 600 }
+  .department, .process {
+    border: 1px solid rgba(167,139,250,.28); border-radius: min(16px, 3cqw);
+    background: rgba(20,17,36,.95); line-height: 1.25;
+  }
+  .department {
+    width: 31%; padding: 2.1cqw 1.8cqw; font-size: min(15px, 2.75cqw);
+    transform: translate(-50%, -50%) translate(var(--dx, 0px),var(--dy, 0px)) scale(var(--scale, 1));
+    border-color: rgb(185 163 255 / calc(.28 + .62 * var(--power, 0)));
+    box-shadow: 0 0 24px rgb(124 76 253 / calc(.36 * var(--power, 0)));
+  }
+  .running .department { cursor: pointer }
+  .department:hover { border-color: #bba6ff }
+  .department.wide { width: 48%; text-align: center }
+  .department span { font-size: min(11px, 1.82cqw); letter-spacing: -.04em; color: #b0a8ce }
+  .process {
+    width: 47%; top: 7.5%; left: 50%; gap: 1.2cqw; padding: 1.8cqw 2cqw;
+    border-color: #ffffff1a; color: #b0a8ce; font-size: min(11px, 1.85cqw)
+  }
+  .process > div { display: flex; align-items: center; justify-content: space-between }
+  .caption { font-size: min(10px, 1.77cqw) }
+  .caption span:last-child { color: #34d399 }
+  .track { background: #ffffff14; height: 1cqw; border-radius: 10px; overflow: hidden }
+  .track div {
+    background: linear-gradient(90deg, var(--accent), #c4b5fd);
+    height: 100%; width: 78%; border-radius: inherit;
+    transform: scaleX(var(--progress, 1)); transform-origin: left;
+  }
+  .running .toggle {
+    position: absolute; right: 0; top: 0; width: 36px; height: 36px;
+    display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+    color: #c6baee; fill: currentColor; background: #151321; border: 1px solid #ffffff24;
+  }
+  .toggle:hover { border-color: #a78bfa }
+  [aria-pressed=false] .play, [aria-pressed=true] .pause { display: none }
+  @container (max-width: 470px) {
+    .process, .department span { display: none }
+    .department { text-align: center; padding: 3.1cqw .7cqw; font-size: min(14px, 4cqw) }
+    .department.wide { width: 63%; font-size: min(14px, 3.95cqw) }
+    .hub { width: 29%; font-size: min(15px, 4.2cqw); gap: 2px }
+    .hub span { font-size: clamp(8px, 2.72cqw, 10px); letter-spacing: 0 }
+  }
+</style>
