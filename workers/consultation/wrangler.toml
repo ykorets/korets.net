@@ -7,7 +7,15 @@ preview_urls = false
 
 routes = [
   { pattern = "korets.net/api/consultation/*", zone_name = "korets.net" },
-  { pattern = "www.korets.net/api/consultation/*", zone_name = "korets.net" }
+  { pattern = "www.korets.net/api/consultation/*", zone_name = "korets.net" },
+  { pattern = "korets.net/invite*", zone_name = "korets.net" },
+  { pattern = "www.korets.net/invite*", zone_name = "korets.net" },
+  { pattern = "korets.net/uk/invite*", zone_name = "korets.net" },
+  { pattern = "www.korets.net/uk/invite*", zone_name = "korets.net" },
+  { pattern = "korets.net/ru/invite*", zone_name = "korets.net" },
+  { pattern = "www.korets.net/ru/invite*", zone_name = "korets.net" },
+  { pattern = "korets.net/en/invite*", zone_name = "korets.net" },
+  { pattern = "www.korets.net/en/invite*", zone_name = "korets.net" }
 ]
 
 [vars]
@@ -15,6 +23,10 @@ STRIPE_MODE = "live"
 CALCOM_ORIGIN = "https://book.korets.net"
 CALCOM_USER = "korets"
 CALCOM_FALLBACK_15M_ID = "1"
+CALCOM_PAID_EVENT_ID = "19"
+CALCOM_PAID_EVENT_SLUG = "biz-ai-60m-p9x4"
+CALCOM_INVITE_EVENT_ID = "20"
+CALCOM_INVITE_EVENT_SLUG = "private-dm-30m-k7v2"
 PRICE_CENTS = "20000"
 
 [[d1_databases]]

@@ -30,6 +30,16 @@ function createMockDb() {
             }
             return { results: out };
           }
+          if (sql.includes("SELECT start_utc, end_utc FROM consultations WHERE status = 'pending'")) {
+            const nowSec = bound[0];
+            const out = [];
+            for (const r of consultations.values()) {
+              if (r.status === 'pending' && r.hold_expires_at > nowSec) {
+                out.push({ start_utc: r.start_utc, end_utc: r.end_utc });
+              }
+            }
+            return { results: out };
+          }
           return { results: [] };
         },
         async first() {
@@ -306,4 +316,120 @@ test('Stripe webhook signature verification rejects tampered body and stale time
   assert.equal(await verifyStripeSignature(secret, sig, '{"id":"evt_999"}', nowMs), false);
   assert.equal(await verifyStripeSignature(secret, sig, raw, nowMs + 400_000), false);
   assert.equal(laDateOf('2026-12-17T02:00:00.000Z'), '2026-12-16');
+});
+
+test('private 30-min DM invite route enforces INVITE_TOKEN and books eventTypeId 20', async () => {
+  const db = createMockDb();
+  const fixedNow = Date.parse('2026-12-15T18:00:00.000Z');
+  const inviteToken = 'mockInviteTokenForUnitTests987654';
+  let bookedInvitePayload = null;
+
+  const mockFetch = async (url, init = {}) => {
+    const u = String(url);
+    if (u.includes('/api/trpc/slots/getSchedule')) {
+      return new Response(
+        JSON.stringify({
+          result: {
+            data: {
+              json: {
+                slots: {
+                  '2026-12-16': [
+                    { time: '2026-12-16T17:00:00.000Z' },
+                    { time: '2026-12-16T17:30:00.000Z' },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+        { status: 200 },
+      );
+    }
+    if (u.endsWith('/api/book/event')) {
+      bookedInvitePayload = JSON.parse(init.body);
+      return new Response(
+        JSON.stringify({
+          uid: 'calUidPrivateInvite30m',
+          startTime: bookedInvitePayload.start,
+          endTime: bookedInvitePayload.end,
+          status: 'ACCEPTED',
+        }),
+        { status: 200 },
+      );
+    }
+    throw new Error(`Unexpected fetch: ${u}`);
+  };
+
+  const env = {
+    DB: db,
+    INVITE_TOKEN: inviteToken,
+    CALCOM_ORIGIN: 'https://book.korets.net',
+    CALCOM_USER: 'korets',
+    CALCOM_INVITE_EVENT_ID: '20',
+    CALCOM_INVITE_EVENT_SLUG: 'private-dm-30m-k7v2',
+  };
+  const handler = createHandler({ fetcher: mockFetch, now: () => fixedNow });
+
+  // Missing or wrong key returns 404
+  const bad1 = await handler(new Request('https://korets.net/invite/'), env);
+  assert.equal(bad1.status, 404);
+  const bad2 = await handler(new Request('https://korets.net/invite/wrongKey1234567890'), env);
+  assert.equal(bad2.status, 404);
+  const badSlots = await handler(new Request('https://korets.net/api/consultation/invite/slots'), env);
+  assert.equal(badSlots.status, 404);
+
+  // Valid key renders Ukrainian branded page with strict noindex & no-referrer
+  const pageRes = await handler(new Request(`https://korets.net/uk/invite/${inviteToken}`), env);
+  assert.equal(pageRes.status, 200);
+  assert.equal(pageRes.headers.get('X-Robots-Tag'), 'noindex, nofollow, noarchive');
+  assert.equal(pageRes.headers.get('Referrer-Policy'), 'no-referrer');
+  const html = await pageRes.text();
+  assert.ok(html.includes('Зустріч із Ярославом Корцем'));
+
+  // Active 60m Stripe hold on 17:00-18:00 hides overlapping 30m invite slots, so let's add hold only on 17:00-17:30
+  db.consultations.set('hold1', {
+    id: 'hold1',
+    la_day: '2026-12-16',
+    start_utc: '2026-12-16T17:00:00.000Z',
+    end_utc: '2026-12-16T17:30:00.000Z',
+    status: 'pending',
+    hold_expires_at: Math.floor(fixedNow / 1000) + 900,
+  });
+
+  const slotsRes = await handler(
+    new Request('https://korets.net/api/consultation/invite/slots', {
+      headers: { 'X-Invite-Key': inviteToken },
+    }),
+    env,
+  );
+  assert.equal(slotsRes.status, 200);
+  const slotsJson = await slotsRes.json();
+  assert.deepEqual(slotsJson.days[0].slots, ['2026-12-16T17:30:00.000Z']);
+
+  // Book free 30-min meeting via authenticated invite endpoint
+  const bookRes = await handler(
+    new Request('https://korets.net/api/consultation/invite/book', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://korets.net',
+        'Content-Type': 'application/json',
+        'X-Invite-Key': inviteToken,
+      },
+      body: JSON.stringify({
+        startUtc: '2026-12-16T17:30:00.000Z',
+        name: 'Дмитро',
+        email: 'dmytro@example.com',
+        notes: 'Партнерство',
+        timeZone: 'Europe/Kyiv',
+        lang: 'uk',
+        website: '',
+      }),
+    }),
+    env,
+  );
+  assert.equal(bookRes.status, 200);
+  const bookJson = await bookRes.json();
+  assert.equal(bookJson.booked, true);
+  assert.equal(bookedInvitePayload.eventTypeId, 20);
+  assert.equal(bookedInvitePayload.end, '2026-12-16T18:00:00.000Z');
 });

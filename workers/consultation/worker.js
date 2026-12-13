@@ -14,6 +14,14 @@
 // - Strict 1 consultation per America/Los_Angeles calendar day, enforced in D1 + live Cal.com schedule.
 // - No IP addresses are persisted in D1.
 
+import {
+  verifyInviteToken,
+  parseInviteRoute,
+  detectInviteLang,
+  renderInviteNotFoundResponse,
+  renderInvitePageResponse,
+} from './invite-page.js';
+
 const ORIGINS = new Set(['https://korets.net', 'https://www.korets.net']);
 const LA_TZ = 'America/Los_Angeles';
 const STRIPE_API = 'https://api.stripe.com/v1';
@@ -25,6 +33,7 @@ const KEY_RE = {
 const WHSEC_RE = /^whsec_[A-Za-z0-9+/=_-]{10,200}$/;
 const SESSION_ID_RE = /^cs_(?:live|test)_[A-Za-z0-9]{10,200}$/;
 const DURATION_MS = 60 * 60 * 1000;
+const INVITE_DURATION_MS = 30 * 60 * 1000;
 const HOLD_SECONDS = 30 * 60; // Matches Stripe Checkout 30-minute session expiry
 
 const encoder = new TextEncoder();
@@ -130,13 +139,9 @@ function originAllowed(request, env) {
   return null;
 }
 
-async function fetchCalSlots(env, startIso, endIso, fetcher) {
+async function fetchCalSlotStartsMs(env, eventTypeId, startIso, endIso, fetcher) {
   const calOrigin = env.CALCOM_ORIGIN || 'https://book.korets.net';
   const calUser = env.CALCOM_USER || 'korets';
-  const direct60Id = Number(env.CALCOM_PAID_EVENT_ID || 0);
-  const fallback15Id = Number(env.CALCOM_FALLBACK_15M_ID || 1);
-  const useDirect60 = Number.isSafeInteger(direct60Id) && direct60Id > 0;
-  const eventTypeId = useDirect60 ? direct60Id : fallback15Id;
 
   const url = new URL('/api/trpc/slots/getSchedule', calOrigin);
   url.searchParams.set(
@@ -173,6 +178,15 @@ async function fetchCalSlots(env, startIso, endIso, fetcher) {
       if (Number.isFinite(ms)) allStartsMs.add(ms);
     }
   }
+  return allStartsMs;
+}
+
+async function fetchCalSlots(env, startIso, endIso, fetcher) {
+  const direct60Id = Number(env.CALCOM_PAID_EVENT_ID || 0);
+  const fallback15Id = Number(env.CALCOM_FALLBACK_15M_ID || 1);
+  const useDirect60 = Number.isSafeInteger(direct60Id) && direct60Id > 0;
+  const eventTypeId = useDirect60 ? direct60Id : fallback15Id;
+  const allStartsMs = await fetchCalSlotStartsMs(env, eventTypeId, startIso, endIso, fetcher);
 
   // If querying a 15-min public schedule, require 4 consecutive 15-min free slots [T, T+15, T+30, T+45]
   // to prove a genuine 60-minute conflict-free window on yaroslav@korets.net.
@@ -190,6 +204,56 @@ async function fetchCalSlots(env, startIso, endIso, fetcher) {
     }
   }
   return valid60Iso;
+}
+
+async function fetchInvite30Slots(env, startIso, endIso, fetcher) {
+  const inviteId = Number(env.CALCOM_INVITE_EVENT_ID || 20);
+  const allStartsMs = await fetchCalSlotStartsMs(env, inviteId, startIso, endIso, fetcher);
+  return [...allStartsMs].sort((a, b) => a - b).map((ms) => new Date(ms).toISOString());
+}
+
+export async function buildInviteDays(env, { nowMs = Date.now(), fetcher = fetch, maxDays = 7 } = {}) {
+  const minStartMs = nowMs + 2 * 60 * 60_000;
+  const startIso = new Date(nowMs).toISOString();
+  const endIso = new Date(nowMs + 21 * 86_400_000).toISOString();
+  const slots30 = await fetchInvite30Slots(env, startIso, endIso, fetcher);
+
+  const activeHolds = [];
+  if (env.DB) {
+    const nowSec = Math.floor(nowMs / 1000);
+    const res = await env.DB.prepare(
+      "SELECT start_utc, end_utc FROM consultations WHERE status = 'pending' AND hold_expires_at > ?",
+    )
+      .bind(nowSec)
+      .all();
+    for (const r of res?.results || []) {
+      const hs = Date.parse(r.start_utc);
+      const he = Date.parse(r.end_utc);
+      if (Number.isFinite(hs) && Number.isFinite(he)) activeHolds.push([hs, he]);
+    }
+  }
+
+  const byDay = new Map();
+  for (const iso of slots30) {
+    const ms = Date.parse(iso);
+    if (ms < minStartMs) continue;
+    const mins = laMinutesOf(iso);
+    if (mins % 30 !== 0) continue;
+    const endMs = ms + INVITE_DURATION_MS;
+    if (activeHolds.some(([hs, he]) => ms < he && endMs > hs)) continue;
+    const day = laDateOf(iso);
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(iso);
+  }
+
+  const days = [];
+  for (const day of [...byDay.keys()].sort()) {
+    if (days.length >= maxDays) break;
+    const daySlots = byDay.get(day) || [];
+    if (!daySlots.length) continue;
+    days.push({ date: day, slots: daySlots });
+  }
+  return days;
 }
 
 export async function buildAvailableDays(env, { nowMs = Date.now(), fetcher = fetch, maxDays = 5 } = {}) {
@@ -375,6 +439,49 @@ async function bookCalEvent(env, row, fetcher) {
   return { booked: true, uid: data.uid };
 }
 
+async function bookInviteCalEvent(env, details, fetcher) {
+  const eventTypeId = Number(env.CALCOM_INVITE_EVENT_ID || 20);
+  const eventTypeSlug = tidy(env.CALCOM_INVITE_EVENT_SLUG || 'private-dm-30m-k7v2', 120);
+  if (!Number.isSafeInteger(eventTypeId) || eventTypeId <= 0 || !eventTypeSlug) {
+    return { booked: false, reason: 'calcom_invite_not_configured' };
+  }
+  const calOrigin = env.CALCOM_ORIGIN || 'https://book.korets.net';
+  const calUser = env.CALCOM_USER || 'korets';
+
+  const payload = {
+    eventTypeId,
+    eventTypeSlug,
+    user: calUser,
+    start: details.startUtc,
+    end: details.endUtc,
+    timeZone: details.timeZone || LA_TZ,
+    language: details.lang === 'uk' ? 'uk' : details.lang === 'ru' ? 'ru' : 'en',
+    metadata: {
+      source: 'private_dm_invite',
+    },
+    responses: {
+      name: details.name,
+      email: details.email,
+      location: { value: 'integrations:google:meet', optionValue: '' },
+      notes: details.notes ? `Особисте запрошення (korets.net)\n\n${details.notes}` : 'Особисте запрошення (korets.net)',
+    },
+  };
+
+  const res = await fetcher(`${calOrigin}/api/book/event`, {
+    method: 'POST',
+    redirect: 'manual',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) return { booked: false, reason: `cal_http_${res.status}` };
+  const data = await res.json();
+  if (typeof data?.uid !== 'string' || !/^[A-Za-z0-9_-]{8,128}$/.test(data.uid)) {
+    return { booked: false, reason: 'cal_uid_missing' };
+  }
+  return { booked: true, uid: data.uid };
+}
+
 export function createHandler({ fetcher = fetch, now = () => Date.now() } = {}) {
   return async function handle(request, env) {
     const url = new URL(request.url);
@@ -382,6 +489,102 @@ export function createHandler({ fetcher = fetch, now = () => Date.now() } = {}) 
     const nowMs = now();
     const nowSec = Math.floor(nowMs / 1000);
     const nowIso = new Date(nowMs).toISOString();
+
+    const inviteRoute = parseInviteRoute(path);
+    if (inviteRoute) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return json(405, { error: 'method_not_allowed' });
+      }
+      const ok = await verifyInviteToken(env?.INVITE_TOKEN, inviteRoute.key);
+      if (!ok) {
+        return renderInviteNotFoundResponse();
+      }
+      const initialLang = detectInviteLang(
+        inviteRoute.routeLang,
+        url.searchParams,
+        request.headers.get('Accept-Language') || '',
+      );
+      return renderInvitePageResponse({ inviteKey: inviteRoute.key, initialLang });
+    }
+
+    if (request.method === 'GET' && path === '/api/consultation/invite/slots') {
+      const ok = await verifyInviteToken(env?.INVITE_TOKEN, request.headers.get('X-Invite-Key') || '');
+      if (!ok) return json(404, { error: 'not_found' });
+      try {
+        const days = await buildInviteDays(env, { nowMs, fetcher });
+        return json(200, { days, durationMinutes: 30 });
+      } catch {
+        return json(502, { error: 'slots_unavailable' });
+      }
+    }
+
+    if (request.method === 'POST' && path === '/api/consultation/invite/book') {
+      const allowedOrigin = originAllowed(request, env);
+      if (!allowedOrigin || request.headers.get('Sec-Fetch-Site') === 'cross-site') {
+        return json(403, { error: 'origin_denied' });
+      }
+      if (!(request.headers.get('Content-Type') || '').startsWith('application/json')) {
+        return json(415, { error: 'json_required' });
+      }
+      const ok = await verifyInviteToken(env?.INVITE_TOKEN, request.headers.get('X-Invite-Key') || '');
+      if (!ok) return json(404, { error: 'not_found' });
+      if (env.LIMIT) {
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+        const { success } = await env.LIMIT.limit({ key: `invite:${ip}` });
+        if (!success) return json(429, { error: 'rate_limited' });
+      }
+
+      const raw = await request.text();
+      if (raw.length > 4000) return json(413, { error: 'payload_too_large' });
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        return json(400, { error: 'invalid_json' });
+      }
+
+      const startMs = Date.parse(data?.startUtc || '');
+      if (!Number.isFinite(startMs) || startMs < nowMs + 2 * 60 * 60_000 || startMs > nowMs + 35 * 86_400_000) {
+        return json(400, { error: 'invalid_slot' });
+      }
+      const startUtc = new Date(startMs).toISOString();
+      const endUtc = new Date(startMs + INVITE_DURATION_MS).toISOString();
+      const lang = data?.lang === 'ru' ? 'ru' : data?.lang === 'en' ? 'en' : 'uk';
+      const name = tidy(data?.name, 120);
+      const email = tidy(data?.email, 254).toLowerCase();
+      const notes = tidy(data?.notes, 1500);
+      const timeZone = tidy(data?.timeZone, 64) || LA_TZ;
+      if (name.length < 2 || !EMAIL_RE.test(email) || tidy(data?.website, 80) !== '') {
+        return json(400, { error: 'invalid_fields' });
+      }
+
+      let free30;
+      try {
+        const winStart = new Date(startMs - 3_600_000).toISOString();
+        const winEnd = new Date(startMs + INVITE_DURATION_MS + 3_600_000).toISOString();
+        free30 = await fetchInvite30Slots(env, winStart, winEnd, fetcher);
+      } catch {
+        return json(502, { error: 'calendar_unavailable' });
+      }
+      if (!free30.includes(startUtc)) {
+        return json(409, { error: 'slot_taken' });
+      }
+
+      let calResult;
+      try {
+        calResult = await bookInviteCalEvent(
+          env,
+          { startUtc, endUtc, name, email, notes, timeZone, lang },
+          fetcher,
+        );
+      } catch {
+        return json(502, { error: 'booking_failed' });
+      }
+      if (!calResult.booked) {
+        return json(409, { error: 'slot_taken' });
+      }
+      return json(200, { booked: true, uid: calResult.uid, startUtc, endUtc });
+    }
 
     if (request.method === 'GET' && path === '/api/consultation/slots') {
       try {
