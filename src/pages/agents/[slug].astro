@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ServicePage from '../../components/ServicePage.astro';
 import AgentWaitlist from '../../components/AgentWaitlist.astro';
 import { PERSON_ID, SITE, breadcrumbs } from '../../data/person';
+import '../../styles/oscar-preview.css';
 import { agents, WAITLIST_GOAL, PLANNED_PRICE, OSCAR_PRICE, OSCAR_JOIN_PATH } from '../../data/agents';
 
 export function getStaticPaths() {
@@ -86,6 +87,18 @@ const graph = [
       </div>
       <span class="sv-note">Illustration with example data. {a.name} works as a connector in Claude and in ChatGPT; the chat looks like the app you use.</span>
     </section>
+  )}
+
+  {isOscar && (
+    <section id="oscar-analytics" class="sv-sec oscar-preview" aria-labelledby="oscar-analytics-h">
+      <div class="oscar-preview-heading">
+        <h2 id="oscar-analytics-h">From social posts to product inquiries</h2>
+        <span class="oscar-sample">Sample data</span>
+      </div>
+      <p class="sv-intro">Explore Oscar’s analytics dashboard in development. This example follows a patio reel through to website sessions and inquiries about Shade Sail and Stretch Tent.</p>
+      <noscript><p>Enable JavaScript to explore the sample dashboard.</p></noscript>
+    </section>
+    <script>import '../../scripts/oscar-preview.js';</script>
   )}
 
   <section class="sv-sec" aria-labelledby="how-h">
