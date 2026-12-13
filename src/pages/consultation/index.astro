@@ -230,37 +230,53 @@ const faqs = [
         <div class="cs-cal-card" data-book-widget>
           <div class="cs-cal-head">
             <div>
-              <span class="cs-cal-sub">book.korets.net · 1 slot per day</span>
-              <strong>Personal Business Consultation · 60 min</strong>
+              <span class="cs-cal-sub">Google Meet · 60 minutes</span>
+              <strong>Personal Business Consultation</strong>
             </div>
             <span class="cs-cal-price">$200</span>
           </div>
 
           <div data-book-step="pick">
-            <p class="cs-alert cs-alert-info" data-msg-cancelled hidden role="status">Payment was cancelled — nothing was charged. You can pick a time and try again.</p>
-            <p class="cs-alert cs-alert-err" data-msg-taken hidden role="alert">That day or time was just taken. Please pick another open slot.</p>
-            <p class="cs-alert cs-alert-err" data-msg-net hidden role="alert">Could not connect to the payment service. Please try again or email yaroslav@korets.net.</p>
+            <p class="cs-alert cs-alert-info" data-msg-cancelled hidden role="status">Payment cancelled — nothing was charged. Pick a convenient time whenever you are ready to continue.</p>
+            <p class="cs-alert cs-alert-err" data-msg-taken hidden role="alert">That time was just booked. Please choose another available slot.</p>
+            <p class="cs-alert cs-alert-err" data-msg-net hidden role="alert">Could not open the payment page. Please try again or email yaroslav@korets.net.</p>
             <p class="cs-alert cs-alert-info" data-msg-activating hidden role="status">Online payment is being activated. Please email yaroslav@korets.net with your chosen date and I will send a direct payment and calendar link.</p>
 
             <fieldset class="cs-day-fieldset">
-              <legend class="cs-cal-hint">1. Choose an open date (<span data-tz-note>times in Los Angeles / Kyiv</span>):</legend>
+              <div class="cs-step-top">
+                <span class="cs-cal-hint">Choose an available date</span>
+                <div class="cs-tz-bar">
+                  <span><span data-tz-prefix>Time zone:</span> <strong class="cs-tz-cur" data-tz-note>…</strong></span>
+                  <button type="button" class="cs-tz-btn" data-tz-toggle aria-expanded="false">Change ▾</button>
+                </div>
+              </div>
+
+              <div class="cs-tz-drawer" data-tz-drawer hidden>
+                <div class="cs-tz-chips" data-tz-chips></div>
+                <div class="cs-tz-search-row">
+                  <input type="text" class="cs-tz-input" data-tz-search autocomplete="off" placeholder="Search any city worldwide (Toronto, Lisbon, Tokyo…)">
+                  <button type="button" class="cs-tz-close" data-tz-close aria-label="Close">✕</button>
+                </div>
+                <div class="cs-tz-results" data-tz-results></div>
+              </div>
+
               <p class="cs-loading-note" data-slots-loading>Loading live calendar availability…</p>
               <div class="cs-day-grid" data-day-grid hidden></div>
             </fieldset>
 
             <fieldset class="cs-day-fieldset" data-time-fieldset hidden>
-              <legend class="cs-cal-hint">2. Choose a start time:</legend>
+              <legend class="cs-cal-hint">Choose a start time</legend>
               <div class="cs-time-grid" data-time-grid></div>
             </fieldset>
 
             <div class="cs-selected-slot" data-selected-bar hidden>
-              <span>Selected time:</span>
+              <span>Selected time</span>
               <strong data-selected-summary>—</strong>
             </div>
 
             <span hidden data-lbl-open>Open</span>
             <span hidden data-lbl-booked>Booked</span>
-            <span hidden data-lbl-redirecting>Redirecting to Stripe Checkout…</span>
+            <span hidden data-lbl-redirecting>Opening payment page…</span>
 
             <form class="cs-pay-form" data-book-form>
               <div class="cs-hp" aria-hidden="true" translate="no">
@@ -285,16 +301,33 @@ const faqs = [
                 <textarea name="notes" rows="4" placeholder="We run a construction company with 18 people. Inquiries come in daily, but preparing an estimate takes several days. We want to see which projects we could take on additionally." required></textarea>
               </label>
               <button type="submit" class="sv-cta cs-pay-btn" data-pay-btn>Proceed to payment — $200</button>
-              <span class="cs-stage-note">Secure payment via Stripe (card, Apple Pay, Google Pay) · HutFlex LLC</span>
+              <span class="cs-stage-note">Pay by card, Apple Pay, or Google Pay via Stripe · HutFlex LLC</span>
             </form>
           </div>
 
           <div data-book-step="done" hidden>
             <div class="cs-paid-ok">
-              <span class="cs-paid-badge">✓ PAYMENT CONFIRMED · $200</span>
-              <h3>Your consultation is booked</h3>
-              <p class="cs-booked-when" data-booked-when hidden></p>
-              <p>Your Stripe receipt and Google Meet calendar invite are on their way to your email. That day is now closed for other consultation bookings.</p>
+              <span class="cs-paid-badge">✓ $200 PAYMENT RECEIVED · MEETING SCHEDULED</span>
+              <h3>Consultation booked</h3>
+              <p class="cs-paid-lead">Before our call I will review your website and task description.</p>
+
+              <div class="cs-booked-slot-box" data-booked-box hidden>
+                <div>
+                  <span class="cs-booked-lbl">Date &amp; time</span>
+                  <strong class="cs-booked-when" data-booked-when></strong>
+                </div>
+                <button type="button" class="cs-ics-btn" data-booked-ics>Add to calendar (.ics)</button>
+              </div>
+
+              <div class="cs-sent-box">
+                <strong>Sent to your email:</strong>
+                <ul>
+                  <li>Official $200.00 receipt from Stripe (HutFlex LLC).</li>
+                  <li>Calendar invitation with your Google Meet link and reschedule button.</li>
+                </ul>
+              </div>
+
+              <p class="cs-paid-foot">If you want to send extra links or figures before the meeting, simply reply to the invitation email. If we proceed to implementation after the consultation, the full $200 is credited toward the project budget.</p>
             </div>
           </div>
         </div>
@@ -330,10 +363,41 @@ const faqs = [
       if (!wrap) return;
       var lang = document.documentElement.lang === 'uk' ? 'uk' : 'ru';
       var locale = lang === 'uk' ? 'uk-UA' : 'ru-RU';
+
+      var PRESET_TZS = [
+        { key: 'America/Los_Angeles|Los Angeles', tz: 'America/Los_Angeles', label: { ru: 'Лос-Анджелес', uk: 'Лос-Анджелес' } },
+        { key: 'America/Denver|Denver', tz: 'America/Denver', label: { ru: 'Денвер', uk: 'Денвер' } },
+        { key: 'America/Chicago|Chicago', tz: 'America/Chicago', label: { ru: 'Чикаго', uk: 'Чикаго' } },
+        { key: 'America/New_York|New York', tz: 'America/New_York', label: { ru: 'Нью-Йорк', uk: 'Нью-Йорк' } },
+        { key: 'America/New_York|Miami', tz: 'America/New_York', label: { ru: 'Майами', uk: 'Маямі' } },
+        { key: 'Europe/London|London', tz: 'Europe/London', label: { ru: 'Лондон', uk: 'Лондон' } },
+        { key: 'Europe/Berlin|Berlin', tz: 'Europe/Berlin', label: { ru: 'Берлин / Париж', uk: 'Берлін / Париж' } },
+        { key: 'Europe/Warsaw|Warsaw', tz: 'Europe/Warsaw', label: { ru: 'Варшава', uk: 'Варшава' } },
+        { key: 'Europe/Kyiv|Kyiv', tz: 'Europe/Kyiv', label: { ru: 'Киев', uk: 'Київ' } },
+        { key: 'Asia/Jerusalem|Tel Aviv', tz: 'Asia/Jerusalem', label: { ru: 'Тель-Авив', uk: 'Тель-Авів' } },
+        { key: 'Asia/Dubai|Dubai', tz: 'Asia/Dubai', label: { ru: 'Дубай', uk: 'Дубай' } }
+      ];
+
       var tz = 'America/Los_Angeles';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+      var selectedTzKey = '';
+      for (var pIdx = 0; pIdx < PRESET_TZS.length; pIdx++) {
+        if (PRESET_TZS[pIdx].tz === tz) { selectedTzKey = PRESET_TZS[pIdx].key; break; }
+      }
+      if (!selectedTzKey) selectedTzKey = tz;
+
+      var allWorldTzs = [];
+      try {
+        if (typeof Intl.supportedValuesOf === 'function') allWorldTzs = Intl.supportedValuesOf('timeZone');
+      } catch (e) {}
+
       var tzNote = wrap.querySelector('[data-tz-note]');
-      if (tzNote && tz) tzNote.textContent = tz;
+      var tzToggle = wrap.querySelector('[data-tz-toggle]');
+      var tzDrawer = wrap.querySelector('[data-tz-drawer]');
+      var tzChips = wrap.querySelector('[data-tz-chips]');
+      var tzSearch = wrap.querySelector('[data-tz-search]');
+      var tzClose = wrap.querySelector('[data-tz-close]');
+      var tzResults = wrap.querySelector('[data-tz-results]');
 
       var dayGrid = wrap.querySelector('[data-day-grid]');
       var timeFieldset = wrap.querySelector('[data-time-fieldset]');
@@ -353,6 +417,109 @@ const faqs = [
       var msgNet = wrap.querySelector('[data-msg-net]');
       var msgActivating = wrap.querySelector('[data-msg-activating]');
 
+      function tzOffsetLabel(tzName) {
+        try {
+          var parts = new Intl.DateTimeFormat('en-US', { timeZone: tzName, timeZoneName: 'shortOffset' }).formatToParts(new Date());
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === 'timeZoneName') return parts[i].value;
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      function cityLabelForCurrentTz() {
+        for (var i = 0; i < PRESET_TZS.length; i++) {
+          if (PRESET_TZS[i].key === selectedTzKey) {
+            return PRESET_TZS[i].label[lang] || PRESET_TZS[i].label.ru;
+          }
+        }
+        return tz.split('/').pop().replace(/_/g, ' ');
+      }
+
+      function updateTzUi() {
+        var off = tzOffsetLabel(tz);
+        var city = cityLabelForCurrentTz();
+        if (tzNote) tzNote.textContent = off ? city + ' (' + off + ')' : city;
+        if (!tzChips) return;
+        tzChips.innerHTML = '';
+        PRESET_TZS.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cs-tz-chip';
+          btn.setAttribute('aria-pressed', selectedTzKey === item.key ? 'true' : 'false');
+          var itemOff = tzOffsetLabel(item.tz);
+          var base = item.label[lang] || item.label.ru;
+          btn.textContent = itemOff ? base + ' · ' + itemOff : base;
+          btn.addEventListener('click', function () {
+            selectedTzKey = item.key;
+            tz = item.tz;
+            if (tzDrawer) tzDrawer.hidden = true;
+            if (tzToggle) tzToggle.setAttribute('aria-expanded', 'false');
+            updateTzUi();
+            if (rawApiDays.length) renderDays(rawApiDays);
+          });
+          tzChips.appendChild(btn);
+        });
+      }
+
+      function renderTzSearch(query) {
+        if (!tzResults) return;
+        var q = String(query || '').trim().toLowerCase().replace(/\s+/g, '_');
+        var qSpace = String(query || '').trim().toLowerCase();
+        tzResults.innerHTML = '';
+        if (!qSpace) return;
+        var source = allWorldTzs.length ? allWorldTzs : PRESET_TZS.map(function (p) { return p.tz; });
+        var matches = [];
+        for (var i = 0; i < source.length; i++) {
+          var z = source[i];
+          var zLow = z.toLowerCase();
+          if (zLow.indexOf(q) !== -1 || zLow.replace(/_/g, ' ').indexOf(qSpace) !== -1) {
+            matches.push(z);
+            if (matches.length >= 30) break;
+          }
+        }
+        matches.forEach(function (z) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cs-tz-res';
+          var off = tzOffsetLabel(z);
+          b.textContent = z.replace(/_/g, ' ') + (off ? ' · ' + off : '');
+          b.addEventListener('click', function () {
+            selectedTzKey = z;
+            tz = z;
+            if (tzDrawer) tzDrawer.hidden = true;
+            if (tzToggle) tzToggle.setAttribute('aria-expanded', 'false');
+            updateTzUi();
+            if (rawApiDays.length) renderDays(rawApiDays);
+          });
+          tzResults.appendChild(b);
+        });
+      }
+
+      if (tzToggle && tzDrawer) {
+        tzToggle.addEventListener('click', function () {
+          var open = tzDrawer.hidden;
+          tzDrawer.hidden = !open;
+          tzToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open && tzSearch) {
+            tzSearch.value = '';
+            if (tzResults) tzResults.innerHTML = '';
+            tzSearch.focus();
+          }
+        });
+      }
+      if (tzClose && tzDrawer) {
+        tzClose.addEventListener('click', function () {
+          tzDrawer.hidden = true;
+          if (tzToggle) tzToggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+      if (tzSearch) {
+        tzSearch.addEventListener('input', function () {
+          renderTzSearch(tzSearch.value);
+        });
+      }
+
       function showBanner(which) {
         [msgCancelled, msgTaken, msgNet, msgActivating].forEach(function (el) {
           if (el) el.hidden = el !== which;
@@ -368,10 +535,17 @@ const faqs = [
       function fmtTime(iso) {
         return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }).format(new Date(iso));
       }
+      function fmtRange60(iso) {
+        var endIso = new Date(Date.parse(iso) + 3600000).toISOString();
+        return fmtTime(iso) + ' – ' + fmtTime(endIso);
+      }
       function fmtFull(iso) {
-        return fmtDow(iso) + ', ' + fmtDayNum(iso) + ' · ' + fmtTime(iso) + ' (' + tz + ')';
+        var d = new Date(iso);
+        var dayLong = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'long', timeZone: tz }).format(d);
+        return dayLong + ' · ' + fmtRange60(iso) + ' (' + cityLabelForCurrentTz() + ')';
       }
 
+      var rawApiDays = [];
       var currentDays = [];
       var selectedDayIdx = 0;
       var selectedSlotUtc = '';
@@ -411,13 +585,24 @@ const faqs = [
       }
 
       function renderDays(days) {
-        currentDays = days || [];
+        rawApiDays = days || [];
+        currentDays = rawApiDays;
         dayGrid.innerHTML = '';
-        var firstOpen = -1;
-        currentDays.forEach(function (d, i) {
-          if (!d.booked && d.slots && d.slots.length && firstOpen === -1) firstOpen = i;
-        });
-        selectedDayIdx = firstOpen >= 0 ? firstOpen : 0;
+        var keepIdx = -1;
+        if (selectedSlotUtc) {
+          currentDays.forEach(function (d, i) {
+            if (!d.booked && d.slots && d.slots.indexOf(selectedSlotUtc) !== -1) keepIdx = i;
+          });
+        }
+        if (keepIdx >= 0) {
+          selectedDayIdx = keepIdx;
+        } else {
+          var firstOpen = -1;
+          currentDays.forEach(function (d, i) {
+            if (!d.booked && d.slots && d.slots.length && firstOpen === -1) firstOpen = i;
+          });
+          selectedDayIdx = firstOpen >= 0 ? firstOpen : 0;
+        }
 
         currentDays.forEach(function (d, i) {
           var anchorIso = (d.slots && d.slots[0]) || (d.date + 'T17:00:00.000Z');
@@ -488,6 +673,12 @@ const faqs = [
           });
       }
 
+      function toIcsUtc(iso) {
+        return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      }
+
+      updateTzUi();
+
       var params = new URLSearchParams(location.search);
       if (params.get('cancelled') === '1') {
         showBanner(msgCancelled);
@@ -496,6 +687,37 @@ const faqs = [
         wrap.querySelector('[data-book-step="pick"]').hidden = true;
         wrap.querySelector('[data-book-step="done"]').hidden = false;
         var sid = params.get('session_id') || '';
+        var confirmedStart = '';
+        var confirmedEnd = '';
+        var icsBtn = wrap.querySelector('[data-booked-ics]');
+        if (icsBtn) {
+          icsBtn.addEventListener('click', function () {
+            if (!confirmedStart) return;
+            var endIso = confirmedEnd || new Date(Date.parse(confirmedStart) + 3600000).toISOString();
+            var summary = lang === 'uk' ? 'Консультація з Ярославом Корцем' : 'Консультация с Ярославом Корцем';
+            var lines = [
+              'BEGIN:VCALENDAR',
+              'VERSION:2.0',
+              'PRODID:-//korets.net//Consultation//EN',
+              'BEGIN:VEVENT',
+              'UID:' + Date.now() + '@korets.net',
+              'DTSTAMP:' + toIcsUtc(new Date().toISOString()),
+              'DTSTART:' + toIcsUtc(confirmedStart),
+              'DTEND:' + toIcsUtc(endIso),
+              'SUMMARY:' + summary,
+              'DESCRIPTION:Google Meet · korets.net',
+              'END:VEVENT',
+              'END:VCALENDAR'
+            ].join('\r\n');
+            var blob = new Blob([lines], { type: 'text/calendar;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'yaro-korets-consultation.ics';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+          });
+        }
         if (sid) {
           if (window.gtag) {
             window.gtag('event', 'purchase', { transaction_id: sid, value: 200, currency: 'USD' });
@@ -506,8 +728,12 @@ const faqs = [
               .then(function (r) { return r.ok ? r.json() : null; })
               .then(function (st) {
                 if (st && st.startUtc) {
+                  confirmedStart = st.startUtc;
+                  confirmedEnd = st.endUtc || '';
+                  var boxEl = wrap.querySelector('[data-booked-box]');
                   var whenEl = wrap.querySelector('[data-booked-when]');
-                  if (whenEl) { whenEl.textContent = fmtFull(st.startUtc); whenEl.hidden = false; }
+                  if (whenEl) whenEl.textContent = fmtFull(st.startUtc);
+                  if (boxEl) boxEl.hidden = false;
                 }
                 if (st && !st.paid && ++tries < 6) setTimeout(pollStatus, 1500);
               })
@@ -651,7 +877,50 @@ const faqs = [
     .cs-cal-price { flex-shrink: 0; white-space: nowrap; font-size: 22px; font-weight: 700; color: #fff; background: rgba(109,74,246,.24); border: 1px solid rgba(167,139,250,.45); padding: 6px 14px; border-radius: 999px; }
 
     .cs-day-fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
-    .cs-cal-hint { margin: 0 0 10px; padding: 0; font-size: 14px; color: #A9A3C2; }
+    .cs-step-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .cs-cal-hint { margin: 0; padding: 0; font-size: 13.5px; color: #C9C3DE; font-weight: 500; }
+    .cs-day-fieldset > legend.cs-cal-hint { margin-bottom: 10px; }
+    .cs-tz-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: #A9A3C2;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 999px; padding: 4px 6px 4px 11px;
+    }
+    .cs-tz-cur { color: #fff; font-weight: 600; }
+    .cs-tz-btn {
+      background: rgba(139,92,246,.24); border: 1px solid rgba(167,139,250,.48);
+      border-radius: 999px; color: #EDE9FE; font: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 3px 10px; cursor: pointer; transition: background .15s ease;
+    }
+    .cs-tz-btn:hover { background: rgba(139,92,246,.36); color: #fff; }
+    .cs-tz-drawer {
+      margin: 2px 0 12px; padding: 12px; border-radius: 14px;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(167,139,250,.38);
+    }
+    .cs-tz-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+    .cs-tz-chip {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 999px; color: #DDD9F3; font: inherit; font-size: 11.5px;
+      padding: 4px 10px; cursor: pointer; transition: all .14s ease;
+    }
+    .cs-tz-chip:hover { border-color: rgba(167,139,250,.45); background: rgba(139,92,246,.16); }
+    .cs-tz-chip[aria-pressed="true"] { background: rgba(139,92,246,.32); border-color: #A78BFA; color: #fff; font-weight: 600; }
+    .cs-tz-search-row { display: flex; gap: 8px; margin-bottom: 6px; }
+    .cs-tz-input {
+      flex: 1; background: rgba(11,9,18,.9); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 9px; padding: 8px 11px; color: #F4F2FF; font: inherit; font-size: 14px; outline: none;
+    }
+    .cs-tz-input:focus { border-color: #A78BFA; }
+    .cs-tz-close {
+      background: transparent; border: 1px solid rgba(255,255,255,.14);
+      border-radius: 9px; color: #A9A3C2; font: inherit; font-size: 12px; padding: 0 11px; cursor: pointer;
+    }
+    .cs-tz-results { max-height: 164px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .cs-tz-res {
+      text-align: left; background: rgba(255,255,255,.03); border: 1px solid transparent;
+      border-radius: 8px; color: #F4F2FF; font: inherit; font-size: 12.5px; padding: 7px 10px; cursor: pointer;
+    }
+    .cs-tz-res:hover { background: rgba(139,92,246,.2); border-color: rgba(167,139,250,.36); }
     .cs-day-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
     .cs-day-opt { position: relative; cursor: pointer; display: flex; }
     .cs-day-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -729,16 +998,42 @@ const faqs = [
     .cs-pay-btn { width: 100%; justify-content: center; border: 0; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 4px; }
     .cs-stage-note { font-size: 11px; line-height: 1.45; color: #8B84A8; text-align: center; }
 
-    .cs-paid-ok { display: flex; flex-direction: column; gap: 10px; }
+    .cs-paid-ok {
+      display: flex; flex-direction: column; gap: 13px;
+      padding: 4px 2px;
+    }
     .cs-paid-badge {
       align-self: flex-start;
       font-family: 'Geist Mono Variable', ui-monospace, monospace;
-      font-size: 11px; letter-spacing: .08em;
+      font-size: 11px; letter-spacing: .07em;
       color: #6EE7B7; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.35);
-      padding: 6px 12px; border-radius: 999px;
+      padding: 5px 12px; border-radius: 999px;
     }
-    .cs-paid-ok h3 { margin: 0; font-size: 21px; }
-    .cs-paid-ok p { margin: 0; font-size: 14px; line-height: 1.55; color: #C9C3DE; }
+    .cs-paid-ok h3 { margin: 0; font-size: 22px; }
+    .cs-paid-lead { margin: 0; font-size: 14px; color: #C9C3DE; line-height: 1.5; }
+    .cs-booked-slot-box {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(167,139,250,.34);
+    }
+    .cs-booked-lbl {
+      display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #A9A3C2; margin-bottom: 3px;
+    }
+    .cs-booked-when { display: block; font-weight: 650; color: #fff !important; font-size: 15px !important; }
+    .cs-ics-btn {
+      padding: 8px 14px; border-radius: 10px;
+      background: rgba(139,92,246,.22); border: 1px solid rgba(167,139,250,.45);
+      color: #fff; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .cs-ics-btn:hover { background: rgba(139,92,246,.35); }
+    .cs-sent-box {
+      padding: 13px 16px; border-radius: 13px;
+      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.09);
+      font-size: 13px; line-height: 1.55; color: #DDD9F3;
+    }
+    .cs-sent-box strong { display: block; color: #fff; margin-bottom: 5px; }
+    .cs-sent-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+    .cs-paid-foot { margin: 0; font-size: 12.5px !important; line-height: 1.55 !important; color: #9E98B8 !important; }
     .cs-link-btn {
       appearance: none; border: 0; background: none; padding: 6px 0;
       color: #A78BFA; font: inherit; font-size: 13px; cursor: pointer; text-align: left;

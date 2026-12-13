@@ -121,6 +121,33 @@ export async function verifyStripeSignature(secret, header, rawBody, nowMs = Dat
   });
 }
 
+export async function verifyCalcomSignature(secret, header, rawBody) {
+  if (typeof secret !== 'string' || secret.length < 16) return false;
+  const candidate = String(header || '').trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(candidate)) return false;
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(rawBody)));
+  const expected = Array.from(mac, (b) => b.toString(16).padStart(2, '0')).join('');
+  let diff = 0;
+  for (let i = 0; i < 64; i++) diff |= expected.charCodeAt(i) ^ candidate.charCodeAt(i);
+  return diff === 0;
+}
+
+function maskEmail(addr) {
+  const s = String(addr || '');
+  const at = s.indexOf('@');
+  if (at <= 0) return '';
+  const local = s.slice(0, at);
+  const dom = s.slice(at);
+  return (local.length <= 2 ? local[0] + '*' : local.slice(0, 2) + '***') + dom;
+}
+
 function stripeMode(env) {
   return env?.STRIPE_MODE === 'test' ? 'test' : 'live';
 }
@@ -321,11 +348,14 @@ async function createStripeCheckout(env, order, fetcher) {
   const priceCents = Number(env.PRICE_CENTS || 20000);
   const isUk = order.lang === 'uk';
   const productName = isUk
-    ? 'Особиста консультація із ШІ для бізнесу (60 хв) — Ярослав Корець'
-    : 'Личная консультация по ИИ для бизнеса (60 мин) — Ярослав Корец';
+    ? 'Консультація з Ярославом Корцем (60 хв)'
+    : 'Консультация с Ярославом Корцем (60 мин)';
   const productDesc = isUk
-    ? '60 хвилин у Google Meet · 1 консультація на день · $200 повністю зараховуються у вартість проєкту впровадження'
-    : '60 минут в Google Meet · 1 консультация в день · $200 полностью вычитаются из стоимости проекта внедрения';
+    ? 'Індивідуальний розбір у Google Meet. $200 повністю зараховуються у вартість впровадження.'
+    : 'Индивидуальный разбор в Google Meet. $200 полностью засчитываются в стоимость внедрения.';
+  const submitNote = isUk
+    ? 'Оплата через американську компанію Ярослава Корця (HutFlex LLC · korets.net). Квитанція та посилання на Google Meet надійдуть на пошту одразу після оплати.'
+    : 'Оплата через американскую компанию Ярослава Корца (HutFlex LLC · korets.net). Квитанция и ссылка на Google Meet придут на почту сразу после оплаты.';
 
   const baseSite = order.siteOrigin || 'https://korets.net';
   const body = formEncode({
@@ -336,6 +366,11 @@ async function createStripeCheckout(env, order, fetcher) {
     locale: isUk ? 'auto' : 'ru',
     success_url: `${baseSite}/${order.lang}/consultation/?booked=1&session_id={CHECKOUT_SESSION_ID}#consult-book`,
     cancel_url: `${baseSite}/${order.lang}/consultation/?cancelled=1#consult-book`,
+    custom_text: {
+      submit: {
+        message: submitNote,
+      },
+    },
     line_items: [
       {
         quantity: 1,
@@ -345,6 +380,7 @@ async function createStripeCheckout(env, order, fetcher) {
           product_data: {
             name: productName,
             description: productDesc,
+            images: ['https://korets.net/img/yaro-portrait.webp'],
           },
         },
       },
@@ -357,7 +393,8 @@ async function createStripeCheckout(env, order, fetcher) {
       company: order.company.slice(0, 120),
     },
     payment_intent_data: {
-      description: `AI Business Consultation (60 min) — ${order.company.slice(0, 80)}`,
+      receipt_email: order.email,
+      description: `${productName} — ${order.company.slice(0, 80)}`,
       metadata: {
         consultation_id: order.id,
         la_day: order.laDay,
@@ -391,18 +428,20 @@ async function createStripeCheckout(env, order, fetcher) {
 }
 
 async function bookCalEvent(env, row, fetcher) {
-  const eventTypeId = Number(env.CALCOM_PAID_EVENT_ID || 0);
-  const eventTypeSlug = tidy(env.CALCOM_PAID_EVENT_SLUG || '', 120);
+  const isUk = row.lang === 'uk';
+  const eventTypeId = Number(
+    (isUk && env.CALCOM_PAID_EVENT_ID_UK) ? env.CALCOM_PAID_EVENT_ID_UK : (env.CALCOM_PAID_EVENT_ID || 0),
+  );
+  const eventTypeSlug = tidy(
+    (isUk && env.CALCOM_PAID_EVENT_SLUG_UK) ? env.CALCOM_PAID_EVENT_SLUG_UK : (env.CALCOM_PAID_EVENT_SLUG || ''),
+    120,
+  );
   if (!Number.isSafeInteger(eventTypeId) || eventTypeId <= 0 || !eventTypeSlug) {
     return { booked: false, reason: 'calcom_paid_event_not_configured' };
   }
   const calOrigin = env.CALCOM_ORIGIN || 'https://book.korets.net';
   const calUser = env.CALCOM_USER || 'korets';
-  const notes = [
-    `Компания / сайт: ${row.company}`,
-    `Задача: ${row.notes}`,
-    `Оплачено ($200 Stripe): ${row.stripe_payment_intent || row.stripe_session_id}`,
-  ].join('\n\n');
+  const notes = `${row.company}\n${row.notes}`;
 
   const payload = {
     eventTypeId,
@@ -411,7 +450,7 @@ async function bookCalEvent(env, row, fetcher) {
     start: row.start_utc,
     end: row.end_utc,
     timeZone: row.time_zone || LA_TZ,
-    language: row.lang === 'uk' ? 'uk' : 'ru',
+    language: isUk ? 'uk' : 'ru',
     metadata: {
       consultationId: row.id,
       stripeSessionId: row.stripe_session_id || '',
@@ -440,8 +479,22 @@ async function bookCalEvent(env, row, fetcher) {
 }
 
 async function bookInviteCalEvent(env, details, fetcher) {
-  const eventTypeId = Number(env.CALCOM_INVITE_EVENT_ID || 20);
-  const eventTypeSlug = tidy(env.CALCOM_INVITE_EVENT_SLUG || 'private-dm-30m-k7v2', 120);
+  const lang = details.lang === 'uk' ? 'uk' : details.lang === 'ru' ? 'ru' : 'en';
+  const rawId =
+    lang === 'uk' && env.CALCOM_INVITE_EVENT_ID_UK
+      ? env.CALCOM_INVITE_EVENT_ID_UK
+      : lang === 'ru' && env.CALCOM_INVITE_EVENT_ID_RU
+        ? env.CALCOM_INVITE_EVENT_ID_RU
+        : env.CALCOM_INVITE_EVENT_ID || 20;
+  const rawSlug =
+    lang === 'uk' && env.CALCOM_INVITE_EVENT_SLUG_UK
+      ? env.CALCOM_INVITE_EVENT_SLUG_UK
+      : lang === 'ru' && env.CALCOM_INVITE_EVENT_SLUG_RU
+        ? env.CALCOM_INVITE_EVENT_SLUG_RU
+        : env.CALCOM_INVITE_EVENT_SLUG || 'private-dm-30m-k7v2';
+
+  const eventTypeId = Number(rawId);
+  const eventTypeSlug = tidy(rawSlug, 120);
   if (!Number.isSafeInteger(eventTypeId) || eventTypeId <= 0 || !eventTypeSlug) {
     return { booked: false, reason: 'calcom_invite_not_configured' };
   }
@@ -455,7 +508,7 @@ async function bookInviteCalEvent(env, details, fetcher) {
     start: details.startUtc,
     end: details.endUtc,
     timeZone: details.timeZone || LA_TZ,
-    language: details.lang === 'uk' ? 'uk' : details.lang === 'ru' ? 'ru' : 'en',
+    language: lang,
     metadata: {
       source: 'private_dm_invite',
     },
@@ -463,7 +516,7 @@ async function bookInviteCalEvent(env, details, fetcher) {
       name: details.name,
       email: details.email,
       location: { value: 'integrations:google:meet', optionValue: '' },
-      notes: details.notes ? `Особисте запрошення (korets.net)\n\n${details.notes}` : 'Особисте запрошення (korets.net)',
+      notes: details.notes || '',
     },
   };
 
@@ -610,7 +663,7 @@ export function createHandler({ fetcher = fetch, now = () => Date.now() } = {}) 
       if (!SESSION_ID_RE.test(sessionId)) return json(400, { error: 'invalid_session_id' });
       if (!env.DB) return json(503, { error: 'db_unavailable' });
       const row = await env.DB.prepare(
-        'SELECT status, start_utc, end_utc, la_day FROM consultations WHERE stripe_session_id = ?',
+        'SELECT status, start_utc, end_utc, la_day, email FROM consultations WHERE stripe_session_id = ?',
       )
         .bind(sessionId)
         .first();
@@ -621,7 +674,62 @@ export function createHandler({ fetcher = fetch, now = () => Date.now() } = {}) 
         startUtc: row.start_utc,
         endUtc: row.end_utc,
         laDay: row.la_day,
+        maskedEmail: maskEmail(row.email),
       });
+    }
+
+    if (request.method === 'POST' && path === '/api/consultation/webhook/calcom') {
+      if (!env.DB || typeof env.CALCOM_WEBHOOK_SECRET !== 'string' || env.CALCOM_WEBHOOK_SECRET.length < 16) {
+        return json(503, { error: 'calcom_webhook_not_configured' });
+      }
+      const raw = await request.text();
+      if (raw.length > 65536) return json(413, { error: 'payload_too_large' });
+      const sig = request.headers.get('X-Cal-Signature-256') || '';
+      const valid = await verifyCalcomSignature(env.CALCOM_WEBHOOK_SECRET, sig, raw);
+      if (!valid) return json(401, { error: 'invalid_signature' });
+
+      let body;
+      try {
+        body = JSON.parse(raw);
+      } catch {
+        return json(400, { error: 'invalid_json' });
+      }
+
+      const trigger = tidy(body?.triggerEvent, 64);
+      const pl = body?.payload || {};
+      const uid = tidy(pl?.uid, 128);
+      const rescheduleUid = tidy(pl?.rescheduleUid, 128);
+      const consultId = tidy(pl?.metadata?.consultationId, 80);
+
+      if (trigger === 'BOOKING_CANCELLED') {
+        const res = await env.DB.prepare(
+          "UPDATE consultations SET status = 'cancelled', updated_at = ? WHERE (cal_booking_uid = ? OR (id = ? AND ? != '')) AND status IN ('booked', 'paid_booking', 'paid_manual_confirm')",
+        )
+          .bind(nowIso, uid, consultId, consultId)
+          .run();
+        return json(200, { received: true, action: 'cancelled', updated: Number(res?.meta?.changes || 0) });
+      }
+
+      if (trigger === 'BOOKING_RESCHEDULED') {
+        const newStartMs = Date.parse(pl?.startTime || '');
+        const newEndMs = Date.parse(pl?.endTime || '');
+        if (!Number.isFinite(newStartMs) || !Number.isFinite(newEndMs) || !uid) {
+          return json(200, { received: true, ignored: true });
+        }
+        const newStartUtc = new Date(newStartMs).toISOString();
+        const newEndUtc = new Date(newEndMs).toISOString();
+        const newLaDay = laDateOf(newStartUtc);
+        const matchUid = rescheduleUid || uid;
+
+        const res = await env.DB.prepare(
+          "UPDATE consultations SET la_day = ?, start_utc = ?, end_utc = ?, cal_booking_uid = ?, updated_at = ? WHERE (cal_booking_uid = ? OR cal_booking_uid = ? OR (id = ? AND ? != '')) AND status IN ('booked', 'paid_booking', 'paid_manual_confirm')",
+        )
+          .bind(newLaDay, newStartUtc, newEndUtc, uid, nowIso, matchUid, uid, consultId, consultId)
+          .run();
+        return json(200, { received: true, action: 'rescheduled', laDay: newLaDay, updated: Number(res?.meta?.changes || 0) });
+      }
+
+      return json(200, { received: true, ignored: true });
     }
 
     if (request.method === 'POST' && path === '/api/consultation/checkout') {
