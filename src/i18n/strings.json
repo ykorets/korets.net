@@ -5642,5 +5642,33 @@
  "9fd29885": {
   "en": "<1>Join the Oscar waitlist</1> Oscar is planned at $200 USD per person.",
   "page": "/start/"
+ },
+ "c96ee613": {
+  "en": "Pause animation",
+  "page": "/"
+ },
+ "b84a7060": {
+  "en": "Client communication",
+  "page": "/"
+ },
+ "2d30bdb0": {
+  "en": "calls · texts · email",
+  "page": "/"
+ },
+ "298dff72": {
+  "en": "Warehouse",
+  "page": "/"
+ },
+ "d1ab154e": {
+  "en": "stock · returns",
+  "page": "/"
+ },
+ "7a2c34cb": {
+  "en": "Logistics",
+  "page": "/"
+ },
+ "49cc1bca": {
+  "en": "routes · dispatch",
+  "page": "/"
  }
 }
