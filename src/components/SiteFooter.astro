@@ -53,8 +53,8 @@ const ICONS: Record<string, string> = {
       </div>
     </div>
 
-    <div aria-hidden="true" style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; overflow: hidden">
-      <div style="font-size: clamp(40px, 13vw, 200px); line-height: .85; letter-spacing: -0.06em; font-weight: 700; background: linear-gradient(180deg, rgba(167,139,250,.35), rgba(167,139,250,0)); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; user-select: none">YARO KORETS</div>
+    <div class="ft-wm-wrap" aria-hidden="true">
+      <div class="ft-wm">YARO KORETS</div>
     </div>
 
     <div style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 20px 32px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 12px; letter-spacing: .06em; color: #8B84A8">
@@ -97,5 +97,9 @@ const ICONS: Record<string, string> = {
 .ft-soc:hover{color:#FFFFFF;border-color:rgba(167,139,250,.6);background:rgba(124,92,250,.15)}
 .ft-foot a:hover{color:#FFFFFF}
 .ft-input:focus{outline:2px solid #A78BFA;outline-offset:2px}
+.ft-wm-wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 32px;overflow:hidden;container-type:inline-size}
+.ft-wm{font-size:clamp(32px,13.2vw,162px);font-size:clamp(28px,13.4cqi,164px);line-height:.92;padding-bottom:.08em;letter-spacing:-0.055em;font-weight:700;background:linear-gradient(180deg,rgba(167,139,250,.35),rgba(167,139,250,0));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;user-select:none}
+html[lang="ru"] .ft-wm{font-size:clamp(24px,9.6vw,126px);font-size:clamp(22px,10.6cqi,129px);letter-spacing:-0.05em}
+html[lang="uk"] .ft-wm{font-size:clamp(22px,9vw,118px);font-size:clamp(20px,9.9cqi,120px);letter-spacing:-0.05em}
 form[hidden],[data-nl-done][hidden],[data-nl-error][hidden]{display:none!important}
 </style>

@@ -6,11 +6,12 @@ class Component extends DCLogic {
   renderVals() {
     const motion = this.props.motion ?? true;
     const cards = [
-      ['/#work', 'Work with me', 'How a project starts: one process, a baseline, a goal.'],
-      ['https://growthcontrol.app', 'Growth Control', 'The AI team that runs operations end to end.'],
-      ['/writing/', 'Writing', 'Field notes: built, shipped, running.'],
-      ['https://book.korets.net', 'Book a call', 'A 15-minute intro call about your operations.']
-    ].map((c) => ({ href: c[0], title: c[1], body: c[2] }));
+      ['/#work', 'Work with me', 'How a project starts: one process, a baseline, a goal.', ''],
+      ['https://growthcontrol.app', 'Growth Control', 'The AI team that runs operations end to end.', ''],
+      ['/writing/', 'Writing', 'Field notes: built, shipped, running.', ''],
+      ['https://book.korets.net', 'Book a call', 'A 15-minute intro call about your operations.', 'en'],
+      ['/consultation/', 'Consultation', 'A 60-minute 1:1 session for business owners · $200.', 'ru uk']
+    ].map((c) => ({ href: c[0], title: c[1], body: c[2], only: c[3] }));
     return {
       accent: this.props.accent ?? '#6D4AF6',
       rootClass: motion ? 'nf motion' : 'nf',
@@ -68,7 +69,7 @@ const v = c.renderVals();
     <span style="font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 12px; letter-spacing: .1em; color: #8B84A8">TRY ONE OF THESE</span>
     <div style="display: flex; flex-wrap: wrap; gap: 14px">
       {(v.cards || []).map((c) => (<Fragment>
-        <a class="nf-card" href={c.href} style="flex: 1 1 220px; min-width: 0; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); padding: 20px; display: flex; flex-direction: column; gap: 6px; color: #F4F2FF">
+        <a class="nf-card" href={c.href} data-only-lang={c.only || undefined} style="flex: 1 1 220px; min-width: 0; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); padding: 20px; display: flex; flex-direction: column; gap: 6px; color: #F4F2FF">
           <span style="font-size: 17px; font-weight: 600">{c.title}</span>
           <span style="font-size: 14px; line-height: 1.5; color: #A9A3C2">{c.body}</span>
         </a>

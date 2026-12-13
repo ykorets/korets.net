@@ -1,0 +1,28 @@
+name = "korets-consultation"
+account_id = "5ee73f367499e0cda9acfbd5966274e5"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "korets.net/api/consultation/*", zone_name = "korets.net" },
+  { pattern = "www.korets.net/api/consultation/*", zone_name = "korets.net" }
+]
+
+[vars]
+STRIPE_MODE = "live"
+CALCOM_ORIGIN = "https://book.korets.net"
+CALCOM_USER = "korets"
+CALCOM_FALLBACK_15M_ID = "1"
+PRICE_CENTS = "20000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "korets-consultation"
+database_id = "883c0391-e846-4664-a6e5-574d25df6662"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
