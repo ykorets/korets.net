@@ -719,14 +719,12 @@ const faqs = [
           });
         }
         if (sid) {
-          if (window.gtag) {
-            window.gtag('event', 'purchase', { transaction_id: sid, value: 200, currency: 'USD' });
-          }
           var tries = 0;
           (function pollStatus() {
             fetch('/api/consultation/status?session_id=' + encodeURIComponent(sid))
               .then(function (r) { return r.ok ? r.json() : null; })
               .then(function (st) {
+                if (st?.paid === true) window.comparisonAnalytics?.purchase(sid, st);
                 if (st && st.startUtc) {
                   confirmedStart = st.startUtc;
                   confirmedEnd = st.endUtc || '';
@@ -735,9 +733,12 @@ const faqs = [
                   if (whenEl) whenEl.textContent = fmtFull(st.startUtc);
                   if (boxEl) boxEl.hidden = false;
                 }
-                if (st && !st.paid && ++tries < 6) setTimeout(pollStatus, 1500);
+                if (!st?.paid) retry();
               })
-              .catch(function () {});
+              .catch(retry);
+            function retry() {
+              if (++tries < 12) setTimeout(pollStatus, Math.min(1000 * tries, 5000));
+            }
           })();
         }
         return;
@@ -751,9 +752,6 @@ const faqs = [
           showBanner(null);
           if (!form.reportValidity() || !selectedSlotUtc) return;
           if (payBtn) { payBtn.disabled = true; payBtn.textContent = lblRedirecting; }
-          if (window.gtag) {
-            window.gtag('event', 'begin_checkout', { value: 200, currency: 'USD' });
-          }
           var payload = {
             startUtc: selectedSlotUtc,
             timeZone: tz,
@@ -772,6 +770,7 @@ const faqs = [
             .then(function (r) { return r.json().then(function (b) { return { status: r.status, body: b }; }); })
             .then(function (res) {
               if (res.status === 200 && res.body && res.body.checkoutUrl) {
+                window.comparisonAnalytics?.checkout();
                 window.location.href = res.body.checkoutUrl;
                 return;
               }

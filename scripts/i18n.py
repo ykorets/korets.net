@@ -266,6 +266,24 @@ def localize(source, lang, catalog, url, pages, missing):
             path = re.split(r'[?#]', a['href'])[0]
             if (path if path.endswith('/') else path + '/') in pages:
                 set_attr(el, 'href', f'/{lang}' + a['href'])
+        elif el.tag == 'script' and a.get('type') == 'application/ld+json' and url.startswith('/build-vs-buy/'):
+            graph = json.loads(el.children[0].text)
+            for page in graph.get('@graph', []):
+                if page.get('@type') != 'WebPage':
+                    continue
+                page['inLanguage'] = lang
+                page['url'] = site + '/' + lang + url
+                page['@id'] = page['url'] + '#page'
+                # Keep the global Person and WebSite IDs and external source unchanged.
+                crumbs = page['breadcrumb']['itemListElement']
+                for crumb in crumbs:
+                    crumb['item'] = site + '/' + lang + crumb['item'][len(site):]
+                options = page['mainEntity']
+                for obj in [page, options, *crumbs, *options['itemListElement']]:
+                    for field in ('name', 'description'):
+                        if field in obj:
+                            obj[field] = catalog[sid(norm(obj[field]))]
+            el.children[0].text = json.dumps(graph, ensure_ascii=False).replace('<', r'\u003c')
         elif el.tag == 'form' and a.get('action', '').startswith('/') and a['action'] in pages:
             set_attr(el, 'action', f'/{lang}' + a['action'])
         elif el.tag == 'link' and a.get('rel') == 'canonical':

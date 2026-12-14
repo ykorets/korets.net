@@ -2059,12 +2059,68 @@
   "en": "AI appointment booking",
   "page": "/build-vs-buy/ai-appointment-booking/"
  },
+ "e253ef13": {
+  "en": "By Yaro Korets · Updated December 14, 2026",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
  "7a9a348f": {
   "en": "A calendar finds an open slot. An AI client coordinator can also check what the client needs, collect missing information and bring the right person to the right appointment. Here’s the workflow I’d design.",
   "page": "/build-vs-buy/ai-appointment-booking/"
  },
+ "1e1e3aa0": {
+  "en": "When does an AI agent pay for itself?",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
  "d5d41982": {
   "en": "Follow a client request ↓",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "83595c9c": {
+  "en": "At 80 bookings a month, saving four minutes per booking covers the extra $2,410 in the first year. The example saves 11 staff hours a month, worth $2,870 a year after fees.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "05c4a974": {
+  "en": "Example for the first year at $40 per staff hour",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "e31d9722": {
+  "en": "Option",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "cdd7bb28": {
+  "en": "Setup",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "90361a13": {
+  "en": "Monthly fees",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "0cd84b82": {
+  "en": "Hours per month",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "2c7becc4": {
+  "en": "Year one",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "dad0740a": {
+  "en": "Use a calendar",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "5642921e": {
+  "en": "Add an agent",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "f20b3525": {
+  "en": "Build your own",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "3dbe04bb": {
+  "en": "These are sample costs. The calculator below starts with the same figures. Replace them with your quotes and the time you measured, including reviews and corrections.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "d46bf5f1": {
+  "en": "Compare your own costs",
   "page": "/build-vs-buy/ai-appointment-booking/"
  },
  "5fb65c14": {
@@ -2135,24 +2191,12 @@
   "en": "Which option fits?",
   "page": "/build-vs-buy/ai-appointment-booking/"
  },
- "dad0740a": {
-  "en": "Use a calendar",
-  "page": "/build-vs-buy/ai-appointment-booking/"
- },
  "885667a2": {
   "en": "If anyone can book the same service, a calendar with buffers, reminders and a rescheduling link may cover the whole job.",
   "page": "/build-vs-buy/ai-appointment-booking/"
  },
- "5642921e": {
-  "en": "Add an agent",
-  "page": "/build-vs-buy/ai-appointment-booking/"
- },
  "969018f7": {
   "en": "Use a coordinator when staff spend time chasing missing details, choosing the right specialist and finding a new slot after a cancellation.",
-  "page": "/build-vs-buy/ai-appointment-booking/"
- },
- "f20b3525": {
-  "en": "Build your own",
   "page": "/build-vs-buy/ai-appointment-booking/"
  },
  "eb9435c8": {
@@ -2255,6 +2299,42 @@
   "en": "Try a missing document, a cancellation and two clients choosing the same time. Check that nobody gets a premature confirmation and that the CRM matches the calendar.",
   "page": "/build-vs-buy/ai-appointment-booking/"
  },
+ "a2e26794": {
+  "en": "Questions before you buy",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "2573ed3b": {
+  "en": "Do I need AI to leave time between appointments?",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "b08736ea": {
+  "en": "Google Calendar can reserve a buffer between appointments. I’d add a coordinator if staff still have to check eligibility, chase missing information or choose the right specialist before offering a slot.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "bd24713a": {
+  "en": "How do I test a reschedule?",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "8afa1b2f": {
+  "en": "Try moving a test visit to a slot that someone else just took. The original reservation should stay in place. Then complete a valid move and check that only the new time appears in the calendar, CRM and reminder.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "eac1b73f": {
+  "en": "How to read the estimate",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "93b89428": {
+  "en": "Time saved only reduces cash expenses if it cuts paid hours or outside fees. Otherwise it gives the team time for other work.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "d190d4eb": {
+  "en": "Check your existing tools",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "794e6d8d": {
+  "en": "Google Calendar · Availability and buffers",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
  "320f4210": {
   "en": "What happens before a client can book?",
   "page": "/build-vs-buy/ai-appointment-booking/"
@@ -2291,6 +2371,10 @@
   "en": "I’d try this before replacing your client portal. Upload the same W-2 twice for a client with two employers. Does the portal catch the missing form?",
   "page": "/build-vs-buy/ai-document-automation/"
  },
+ "0d2ac119": {
+  "en": "At 100 client files a month, the agent needs to save more than 3 minutes 7.5 seconds per file to recover the extra $2,500 in setup costs within a year. At six minutes saved per file, the first-year benefit is $2,300.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
  "f16b5d54": {
   "en": "Use your portal",
   "page": "/build-vs-buy/ai-document-automation/"
@@ -2319,6 +2403,26 @@
   "en": "Try a complete set, a duplicate and a form from the wrong year. Record review time and check whether the system ever marks an incomplete case as ready. Price the extra review time before choosing.",
   "page": "/build-vs-buy/ai-document-automation/"
  },
+ "1abf15b1": {
+  "en": "Do I need to replace my client portal?",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "1c28ecd9": {
+  "en": "Start with the checklist in your portal. TaxDome, for example, shows which requested items are missing. Test whether your team still needs to open every file to verify the employer and year before adding an agent.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "80276200": {
+  "en": "How can I compare accuracy across tools?",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "8ea0add9": {
+  "en": "Give each tool the same 20 fictional cases. Make five incomplete and keep the answer key separate. Count how often it marks an incomplete case ready. Even one miss in five is a reason to keep human review.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "1894a773": {
+  "en": "TaxDome · Document checklists",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
  "3fb2b9e7": {
   "en": "Where does your team still check files by hand?",
   "page": "/build-vs-buy/ai-document-automation/"
@@ -2343,6 +2447,14 @@
   "en": "See how Oscar works ↓",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
+ "eddc259e": {
+  "en": "For 12 posts a month, Oscar would need to save just over 33 minutes per post to cover the extra $3,180 in first-year costs. In this example the team saves 45 minutes per post, worth $1,140 a year after fees.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "53435615": {
+  "en": "Use a scheduler",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
  "655760c6": {
   "en": "What I use today",
   "page": "/build-vs-buy/ai-social-media-manager/"
@@ -2353,10 +2465,6 @@
  },
  "33c7fae9": {
   "en": "See Oscar’s features and launch plans →",
-  "page": "/build-vs-buy/ai-social-media-manager/"
- },
- "53435615": {
-  "en": "Use a scheduler",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "833ae807": {
@@ -2381,6 +2489,26 @@
  },
  "275da94c": {
   "en": "Start with one video on Monday. Prepare posts for Instagram, TikTok and Facebook. Change the offer after the first draft. Check that only the approved price goes live. On Friday, count staff minutes and inquiries you can trace to a post.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "416845b2": {
+  "en": "Can I keep my social media scheduler?",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "831f901c": {
+  "en": "Yes. Buffer already lets a team review drafts before they enter the queue. If approvals are the bottleneck, try that feature first. I use Oscar when one shoot needs a different script, caption and call to action for each channel.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "213fa6cf": {
+  "en": "How do I tell which posts led to inquiries?",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "7fc2ccdd": {
+  "en": "Give each post a distinct campaign link. Match the link to completed forms and count each inquiry once. Keep untagged visits separate so a popular post gets credit only for leads you can trace.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "0d7a4142": {
+  "en": "Buffer · Drafts and approvals",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "cb6200e6": {

@@ -1,4 +1,6 @@
 ---
+import { guides } from '../../data/comparisons';
+import { breadcrumbs, PERSON_ID, SITE } from '../../data/person';
 import OscarWorkflow from '../../components/OscarWorkflow.astro';
 import BookingWorkflow from '../../components/BookingWorkflow.astro';
 import Base from '../../layouts/Base.astro';
@@ -32,26 +34,62 @@ const plans = booking ? [
 ];
 const examples = booking ? [[60, 35, 18], [850, 170, 7], [7200, 95, 4]] : social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
                         : [[500, 300, 15], [3000, 300, 5], [12000, 130, 3]];
+const guide = social ? guides.social : booking ? guides.booking : guides.documents;
+const path = `/build-vs-buy/${slug}/`;
+const url = SITE + path;
+const title = `${topic} | Build vs Buy | Yaro Korets`;
+const graph = [{
+  '@type': 'WebPage', '@id': url + '#page', url, name: title, description,
+  inLanguage: 'en', dateModified: '2026-12-14', author: { '@id': PERSON_ID },
+  isPartOf: { '@id': SITE + '/#website' }, citation: guide.url,
+  breadcrumb: breadcrumbs([['Build vs Buy', '/writing/ai-build-vs-buy-line/'], [topic, path]]),
+  mainEntity: {
+    '@type': 'ItemList', name: 'Which option fits?',
+    itemListElement: plans.map(([name, description], i) => ({
+      '@type': 'ListItem', position: i + 1, name, description,
+    })),
+  },
+}];
+const usd = (v: number) => '$' + v.toLocaleString('en-US');
 ---
-<Base title={`${topic} | Build vs Buy | Yaro Korets`} description={description} path={`/build-vs-buy/${slug}/`} current="Writing">
+<Base {title} {description} {path} {graph} current="Writing">
   <div class="sv compare">
     <header class="sv-head">
       <div aria-hidden="true" class="sv-glow"></div>
       <div class="sv-head-inner">
         <a class="sv-eyebrow" href="/writing/ai-build-vs-buy-line/">Build vs Buy</a>
         <h1>{topic}</h1>
+        <small class="byline">By Yaro Korets · Updated December 14, 2026</small>
         <p class="sv-lead">{booking
           ? 'A calendar finds an open slot. An AI client coordinator can also check what the client needs, collect missing information and bring the right person to the right appointment. Here’s the workflow I’d design.'
           : social
           ? 'I use Oscar, my social media agent, to turn footage into a publishing plan, prepare posts for each channel and see which ones lead to inquiries. If all you need is a posting calendar, a scheduler may be enough.'
           : 'I’d try this before replacing your client portal. Upload the same W-2 twice for a client with two employers. Does the portal catch the missing form?'}</p>
         <div class="sv-ctas">
+          <a class="sv-ghost" href="#payback">When does an AI agent pay for itself?</a>
           {social && <a class="sv-cta" href="#oscar-workflow">See how Oscar works ↓</a>}
           {booking && <a class="sv-cta" href="#booking-workflow">Follow a client request ↓</a>}
           <a class={social || booking ? 'sv-ghost' : 'sv-cta'} href="#estimate">Compare first-year costs ↓</a>
         </div>
       </div>
     </header>
+    <section class="sv-sec payback" id="payback">
+      <h2>When does an AI agent pay for itself?</h2>
+      <p class="sv-intro">{guide.summary}</p>
+      <table>
+        <caption>Example for the first year at $40 per staff hour</caption>
+        <thead><tr><th scope="col">Option</th><th scope="col">Setup</th><th scope="col">Monthly fees</th><th scope="col">Hours per month</th><th scope="col">Year one</th></tr></thead>
+        <tbody>
+          {examples.map(([setup, fee, hours], i) => <tr>
+            <th scope="row">{plans[i][0]}</th>
+            <td>{usd(setup)}</td><td>{usd(fee)}</td><td>{hours}</td>
+            <td>{usd(setup + 12 * (fee + hours * 40))}</td>
+          </tr>)}
+        </tbody>
+      </table>
+      <p class="hint">These are sample costs. The calculator below starts with the same figures. Replace them with your quotes and the time you measured, including reviews and corrections.</p>
+      <a class="jump" href="#estimate">Compare your own costs</a>
+    </section>
     {social && <OscarWorkflow />}
     {booking && <BookingWorkflow />}
     <section class="sv-sec">
@@ -66,10 +104,7 @@ const examples = booking ? [[60, 35, 18], [850, 170, 7], [7200, 95, 4]] : social
     <section class="sv-sec" id="estimate">
       <span class="sv-eyebrow">Build vs Buy</span>
       <h2>What will year one cost?</h2>
-      <div class="fallback">
-        <p class="sv-intro">Example at $40 per hour. Enable JavaScript to change the numbers.</p>
-        {plans.map(([name], i) => <p><span>{name}</span> <b>${examples[i][0] + 12 * (examples[i][1] + 40 * examples[i][2])}</b></p>)}
-      </div>
+      <p class="fallback sv-intro">Example at $40 per hour. Enable JavaScript to change the numbers.</p>
       <form class="calculator" hidden>
         <p class="sv-intro">{social
         ? 'Imagine 12 posts a month. With a scheduler, your team spends 15 hours writing, approving and reporting. Try changing that to 8 hours and watch the recommendation change.'
@@ -121,6 +156,14 @@ const examples = booking ? [[60, 35, 18], [850, 170, 7], [7200, 95, 4]] : social
         : social
         ? 'Start with one video on Monday. Prepare posts for Instagram, TikTok and Facebook. Change the offer after the first draft. Check that only the approved price goes live. On Friday, count staff minutes and inquiries you can trace to a post.'
         : 'Try a complete set, a duplicate and a form from the wrong year. Record review time and check whether the system ever marks an incomplete case as ready. Price the extra review time before choosing.'}</p>
+      <div class="buyer">
+        <h2>Questions before you buy</h2>
+        {guide.questions.map(([question, answer]) => <article>
+          <h3>{question}</h3><p>{answer}</p>
+        </article>)}
+        <article><h3>How to read the estimate</h3><p>Time saved only reduces cash expenses if it cuts paid hours or outside fees. Otherwise it gives the team time for other work.</p></article>
+        <p class="source"><span>Check your existing tools</span> <a class="jump" href={guide.url}>{guide.source}</a></p>
+      </div>
       <div class="sv-final">
         {social ? <>
           <h2>See how I use Oscar</h2>
@@ -186,7 +229,10 @@ const examples = booking ? [[60, 35, 18], [850, 170, 7], [7200, 95, 4]] : social
       ? [invalid.closest('fieldset')?.querySelector('legend')?.textContent, invalid.labels?.[0]?.textContent, invalid.validationMessage].filter(Boolean).join(' · ')
       : winners.join(' / ') + ' · ' + currency.format(low);
   }
-  form.addEventListener('input', update);
+  form.addEventListener('input', () => {
+    update();
+    if (!form.querySelector('input:invalid')) (window as any).comparisonAnalytics?.calculate();
+  });
   form.querySelectorAll('details').forEach(details => {
     details.addEventListener('toggle', () => {
       if (!details.open && details.querySelector('input:invalid')) details.open = true;
@@ -197,15 +243,38 @@ const examples = booking ? [[60, 35, 18], [850, 170, 7], [7200, 95, 4]] : social
   form.hidden = false;
   update();
   document.querySelector<HTMLElement>('.fallback')!.hidden = true;
-  document.querySelectorAll<HTMLElement>('[data-choice]').forEach(link => {
+  document.querySelectorAll<HTMLAnchorElement>('[data-choice], [data-header] a[href="/#book"], [data-header] a[data-consult-link]').forEach(link => {
     link.addEventListener('click', () => {
-      (window as any).gtag?.('event', 'comparison_click', { destination: link.dataset.choice });
+      (window as any).comparisonAnalytics?.click(link.dataset.choice || (link.hash === '#book' ? 'workflow_call' : 'workflow_consult'));
     });
   });
 </script>
 
 <style>
   .compare { overflow-wrap:anywhere }
+  .byline { margin:0; font-size:14px }
+  .payback { scroll-margin-top:80px }
+  .payback .sv-intro { font-size:clamp(18px,2vw,23px); color:#ede9fc; max-width:900px }
+  .jump { color:#c7adff; text-underline-offset:4px; align-self:flex-start }
+  table { border-collapse:collapse; width:100%; table-layout:fixed; font-variant-numeric:tabular-nums }
+  caption { color:#c3bbdb; text-align:left; padding:0 0 14px }
+  th,td { padding:16px 10px; text-align:right; border-bottom:1px solid #3c3551 }
+  th { font-weight:500 }
+  thead { background:#1c1730; color:#d9cff0 }
+  th:first-child { width:28%; text-align:left }
+  td:last-child { color:#82efd0; font-weight:600 }
+  .buyer { margin:20px 0; max-width:900px }
+  .buyer h2 { margin-bottom:24px }
+  .source span { display:block }
+  .source { line-height:1.6; color:#c3bbdb }
+  @media(max-width:700px) {
+    .payback table { font-size:clamp(12px,3.2vw,15px) }
+    .payback td { white-space:nowrap; letter-spacing:-.03em; font-size:clamp(10px,3.1vw,15px) }
+    th,td { padding:12px 3px; hyphens:auto }
+    th:first-child { width:25% }
+    th:nth-child(4) { width:16% }
+    th:last-child { width:22% }
+  }
   .sv-head-inner { max-width:1000px }
   .sv-head a.sv-eyebrow { text-underline-offset:5px; align-self:flex-start }
   .choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
