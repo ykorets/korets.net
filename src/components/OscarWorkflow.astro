@@ -1,0 +1,101 @@
+---
+const { onProfile = false } = Astro.props;
+const channels = [
+  ['Instagram', 'Reel', '“Would you book this patio at noon?”', 'Open on the empty tables in full sun. Cut to the same angle under the canopy. End with a request for a patio photo and dimensions.'],
+  ['YouTube', 'Short', '“How we planned shade for a restaurant patio”', 'Show the site scan, then the layout and the finished installation. Explain why the team needed the walkway clear.'],
+  ['Facebook', 'Post', '“Can we cover the tables and keep the aisle open?”', 'Pair the before and after photos. Explain which measurements the installer needs and link to the estimate form.'],
+];
+---
+<section class="sv-sec workflow" id="oscar-workflow">
+  <span class="sv-eyebrow">Oscar · Inside my workflow</span>
+  <h2>One patio video, three different posts</h2>
+  <p class="sv-intro">I give Oscar a clip, a voice note and a goal in ChatGPT or Claude. Here’s an example from a tent business. The owner wants restaurant managers to ask for an estimate.</p>
+  <div class="studio">
+    <div class="source">
+      <img src="/img/stretch-tent-night.webp" width="1400" height="933" loading="lazy" alt="" />
+      <div>
+        <span class="sv-tag">My brief</span>
+        <blockquote>“Show how we kept the aisle open. Use the footage from the site visit. Leave out the price until I check it.”</blockquote>
+      </div>
+    </div>
+    <div class="drafts">
+      <span class="sv-tag">Sample drafts · Pick a channel</span>
+      <div class="switch" hidden>
+        {channels.map(([channel], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`cut-${i}`} translate="no">{channel}</button>)}
+      </div>
+      <div aria-live="polite">
+        {channels.map(([channel, type, title, copy], i) => <article id={`cut-${i}`}>
+          <span class="sv-tag" translate="no">{channel} / {type}</span>
+          <h3>{title}</h3><p>{copy}</p>
+        </article>)}
+      </div>
+    </div>
+  </div>
+  <ol>
+    <li><h3>Plan the week</h3><p>Oscar keeps a list of ideas, checks what ran recently and suggests a topic, audience and publishing time for each channel. I choose which idea to pursue.</p></li>
+    <li><h3>Prepare the cut</h3><p>I film. Oscar uses the transcript to suggest clips, timing and captions. I check the cut against the brief and ask for changes before it goes into the publishing queue.</p></li>
+    <li><h3>Review and publish</h3><p>I review the final video, caption and destination account. Approval for one Instagram account applies only to that version on that account. Oscar publishes the approved post at the agreed time.</p></li>
+    <li><h3>Decide what to film next</h3><p>I ask which posts brought people to the site and what they requested. Oscar compares posts and periods. I use the answer to choose the next shoot.</p></li>
+  </ol>
+  <div class="evidence">
+    <span class="sv-eyebrow">Patio reel · Sample data</span>
+    <dl>
+      <div><dt>Accounts reached</dt><dd>2,400</dd></div>
+      <div><dt>Website sessions</dt><dd>96</dd></div>
+      <div><dt>Unique inquiries</dt><dd>3</dd></div>
+    </dl>
+    <p>In this demo, two people asked about shade sails and one about a stretch tent. A repeat submission counts once. I’d film a side-by-side comparison next.</p>
+    <p>Tagged links connect visits to a post. If a visitor comes through an untagged link, I leave the source unknown.</p>
+    <a href={onProfile ? '#oscar-analytics' : '/agents/oscar/#oscar-analytics'}>Explore the analytics demo</a>
+  </div>
+  {onProfile ?
+    <a href="/build-vs-buy/ai-social-media-manager/#estimate">Compare first-year costs ↓</a> :
+    <div class="limits">
+      <h3>What I use today</h3>
+      <p>I use Oscar with YouTube, Instagram, TikTok and Facebook. YouTube has the most complete toolset. I still shoot the footage and handle comments. The hosted version is on a waitlist. Channel availability for customers will depend on the rollout.</p>
+      <a href="/agents/oscar/" data-choice="oscar_profile">See Oscar’s features and launch plans →</a>
+    </div>}
+</section>
+<script>
+  const studio = document.querySelector('.studio')!;
+  const controls = studio.querySelector<HTMLElement>('.switch')!;
+  const buttons = [...controls.querySelectorAll('button')];
+  const drafts = studio.querySelectorAll('article');
+  function select(index: number) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      drafts[i].hidden = i !== index;
+    });
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  select(0);
+  controls.hidden = false;
+</script>
+<style>
+  .workflow { scroll-margin-top:80px; overflow-wrap:anywhere }
+  .studio { display:grid; grid-template-columns: .9fr 1.1fr; border-radius:26px; overflow:hidden; background:#181429; border:1px solid #403853 }
+  .source { position:relative; display:flex; align-items:flex-end; isolation:isolate; min-height:360px }
+  .source img,.source:after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2 }
+  .source:after { content:""; background:linear-gradient(transparent 10%,#080711f7 96%); z-index:-1 }
+  .source div,.drafts,.evidence { padding:clamp(22px,3.4vw,46px) }
+  blockquote,h3,dd,dl,p { margin:0 }
+  .source span { color:#fff }
+  blockquote { margin-top:10px; font-size:clamp(21px,2vw,28px); line-height:1.3; font-weight:550; letter-spacing:-.025em }
+  .switch { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 30px }
+  button { font:inherit; font-size:14px; cursor:pointer; padding:11px 15px; border-radius:99px; border:1px solid #766c93; color:white; background:none }
+  button[aria-pressed=true] { background:#d4c6ff; border-color:#d4c6ff; color:#150e26 }
+  article h3 { font-size:clamp(23px,2.1vw,34px); line-height:1.17; letter-spacing:-.025em; margin:10px 0 }
+  p { color:#c7c1dc; line-height:1.6; max-width:760px; margin-top:8px }
+  ol { list-style:none; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:24px 36px; counter-reset:part }
+  li { border-top:1px solid #403853; padding-top:20px; counter-increment:part }
+  li h3:before { content:'0' counter(part); color:#bdaaff; font:15px 'Geist Mono Variable',monospace; margin-right:14px }
+  h3 { font-size:22px; letter-spacing:-.02em; font-weight:550 }
+  .evidence { background:linear-gradient(120deg,#1c1732,#101b23); border:1px solid #403853; border-radius:24px }
+  dl { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:22px 0 }
+  dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end }
+  dt { font-size:15px; color:#d7d0e9 }
+  dd { color:#89efd2; font-size:clamp(32px,4vw,60px); letter-spacing:-.05em; font-variant-numeric:tabular-nums }
+  a { display:inline-block; margin-top:14px; text-underline-offset:4px }
+  @media(max-width:800px){ .studio,ol { grid-template-columns:1fr } .source{min-height:280px} .drafts{min-height:350px} }
+  @media(max-width:560px){ dl { grid-template-columns:1fr; gap:8px } dl div { flex-direction:row; align-items:center; justify-content:space-between; gap:12px } }
+</style>

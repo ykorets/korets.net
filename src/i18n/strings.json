@@ -1307,6 +1307,118 @@
   "en": "Turns the results into changes to the plan",
   "page": "/agents/oscar/"
  },
+ "c0bd80e2": {
+  "en": "Oscar · Inside my workflow",
+  "page": "/agents/oscar/"
+ },
+ "21217d47": {
+  "en": "One patio video, three different posts",
+  "page": "/agents/oscar/"
+ },
+ "3f1c5d7f": {
+  "en": "I give Oscar a clip, a voice note and a goal in ChatGPT or Claude. Here’s an example from a tent business. The owner wants restaurant managers to ask for an estimate.",
+  "page": "/agents/oscar/"
+ },
+ "d7318da8": {
+  "en": "My brief",
+  "page": "/agents/oscar/"
+ },
+ "da62a450": {
+  "en": "“Show how we kept the aisle open. Use the footage from the site visit. Leave out the price until I check it.”",
+  "page": "/agents/oscar/"
+ },
+ "8d4f834f": {
+  "en": "Sample drafts · Pick a channel",
+  "page": "/agents/oscar/"
+ },
+ "eab93f0c": {
+  "en": "“Would you book this patio at noon?”",
+  "page": "/agents/oscar/"
+ },
+ "0820ce21": {
+  "en": "Open on the empty tables in full sun. Cut to the same angle under the canopy. End with a request for a patio photo and dimensions.",
+  "page": "/agents/oscar/"
+ },
+ "8f20358d": {
+  "en": "“How we planned shade for a restaurant patio”",
+  "page": "/agents/oscar/"
+ },
+ "5f56073b": {
+  "en": "Show the site scan, then the layout and the finished installation. Explain why the team needed the walkway clear.",
+  "page": "/agents/oscar/"
+ },
+ "df737f9d": {
+  "en": "“Can we cover the tables and keep the aisle open?”",
+  "page": "/agents/oscar/"
+ },
+ "dcbb8269": {
+  "en": "Pair the before and after photos. Explain which measurements the installer needs and link to the estimate form.",
+  "page": "/agents/oscar/"
+ },
+ "57b85d90": {
+  "en": "Plan the week",
+  "page": "/agents/oscar/"
+ },
+ "e39219ca": {
+  "en": "Oscar keeps a list of ideas, checks what ran recently and suggests a topic, audience and publishing time for each channel. I choose which idea to pursue.",
+  "page": "/agents/oscar/"
+ },
+ "329f286e": {
+  "en": "Prepare the cut",
+  "page": "/agents/oscar/"
+ },
+ "fe6aa777": {
+  "en": "I film. Oscar uses the transcript to suggest clips, timing and captions. I check the cut against the brief and ask for changes before it goes into the publishing queue.",
+  "page": "/agents/oscar/"
+ },
+ "c1e5a932": {
+  "en": "Review and publish",
+  "page": "/agents/oscar/"
+ },
+ "dec4c0b1": {
+  "en": "I review the final video, caption and destination account. Approval for one Instagram account applies only to that version on that account. Oscar publishes the approved post at the agreed time.",
+  "page": "/agents/oscar/"
+ },
+ "42c18e66": {
+  "en": "Decide what to film next",
+  "page": "/agents/oscar/"
+ },
+ "3485e4c5": {
+  "en": "I ask which posts brought people to the site and what they requested. Oscar compares posts and periods. I use the answer to choose the next shoot.",
+  "page": "/agents/oscar/"
+ },
+ "2e860748": {
+  "en": "Patio reel · Sample data",
+  "page": "/agents/oscar/"
+ },
+ "d0f52521": {
+  "en": "Accounts reached",
+  "page": "/agents/oscar/"
+ },
+ "102adc4c": {
+  "en": "Website sessions",
+  "page": "/agents/oscar/"
+ },
+ "22e98d8d": {
+  "en": "Unique inquiries",
+  "page": "/agents/oscar/"
+ },
+ "4a0eb269": {
+  "en": "In this demo, two people asked about shade sails and one about a stretch tent. A repeat submission counts once. I’d film a side-by-side comparison next.",
+  "page": "/agents/oscar/"
+ },
+ "f0b115b2": {
+  "en": "Tagged links connect visits to a post. If a visitor comes through an untagged link, I leave the source unknown.",
+  "page": "/agents/oscar/"
+ },
+ "2c22e3f5": {
+  "en": "Explore the analytics demo",
+  "page": "/agents/oscar/"
+ },
+ "eb6c0c2d": {
+  "en": "Compare first-year costs ↓",
+  "page": "/agents/oscar/"
+ },
  "e9c1acd8": {
   "en": "From social posts to product inquiries",
   "page": "/agents/oscar/"
@@ -1931,6 +2043,242 @@
   "en": "Bring a workflow with money, data or deadlines attached. We will look at its business impact, the tools you already use and a first step.",
   "page": "/ai-implementation/"
  },
+ "7d205a02": {
+  "en": "AI appointment booking | Build vs Buy | Yaro Korets",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "403ab5b3": {
+  "en": "Compare a calendar, an AI client coordinator and custom scheduling. See how to check readiness, book the right person and manage rescheduling.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "4e12fa51": {
+  "en": "Build vs Buy",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "a4828a34": {
+  "en": "AI appointment booking",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "7a9a348f": {
+  "en": "A calendar finds an open slot. An AI client coordinator can also check what the client needs, collect missing information and bring the right person to the right appointment. Here’s the workflow I’d design.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "d5d41982": {
+  "en": "Follow a client request ↓",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "5fb65c14": {
+  "en": "AI client coordinator · Example",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "7cd7eb7c": {
+  "en": "“Can I see my tax preparer on Friday?”",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "3fe10ded": {
+  "en": "Imagine a practice that only books appointments after a staff member checks the documents. The client has two employers and uploaded the same W-2 twice. Here’s how I’d handle that request.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "3acc4c1c": {
+  "en": "Identify the visit",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "fa3de505": {
+  "en": "The client calls, texts or fills out a form. The coordinator asks what they need, checks for an existing case and records the preferred day in the CRM.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "7e0d1940": {
+  "en": "Check what’s missing",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "37fd1d48": {
+  "en": "The agent compares the upload list with the case checklist. It flags the duplicate for review and drafts a message for staff to approve.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "7340afd4": {
+  "en": "“I see two copies from the same employer. Could you upload the second employer’s W-2 through the client portal? I’ll check Friday availability once the team reviews it.”",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "cbd60178": {
+  "en": "Offer the right slots",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "2cd05da7": {
+  "en": "Once staff confirm the file is ready, the agent checks the assigned preparer’s calendar. It shows times in the client’s time zone and rechecks the chosen slot before confirming.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "9ccfb83c": {
+  "en": "Keep the calendar current",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "4aa5d08d": {
+  "en": "Send a reminder with a rescheduling link. If Friday opens up, offer it to the next eligible client on the waitlist. Keep the original appointment until a replacement is confirmed.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "eb5d072b": {
+  "en": "Hand off to the preparer",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "daa8449e": {
+  "en": "Save the confirmed time and a short case summary in the CRM. Send conflicting records, exceptions and tax questions to a person.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "a6d7c967": {
+  "en": "What I’d measure",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "881dab97": {
+  "en": "Of all booked visits, how many clients showed up ready to start? Track that alongside no-shows, staff minutes per booking and time from first contact to a confirmed appointment.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "433e34b4": {
+  "en": "Which option fits?",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "dad0740a": {
+  "en": "Use a calendar",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "885667a2": {
+  "en": "If anyone can book the same service, a calendar with buffers, reminders and a rescheduling link may cover the whole job.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "5642921e": {
+  "en": "Add an agent",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "969018f7": {
+  "en": "Use a coordinator when staff spend time chasing missing details, choosing the right specialist and finding a new slot after a cancellation.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "f20b3525": {
+  "en": "Build your own",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "eb9435c8": {
+  "en": "Consider custom scheduling if several offices share staff, rooms or equipment and the same reservation must hold them all.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "fe267622": {
+  "en": "What will year one cost?",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "e42b0cfe": {
+  "en": "Example at $40 per hour. Enable JavaScript to change the numbers.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "a75d72f1": {
+  "en": "Imagine 80 bookings a month. Count the hours spent calling clients, checking information and moving appointments. Try changing 18 hours to 8.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "a687de61": {
+  "en": "1. Enter your current workload",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "81715764": {
+  "en": "Reset example",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "658d3181": {
+  "en": "Staff cost per hour ($)",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "0990d314": {
+  "en": "Team hours per month with your current tool",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "504253ac": {
+  "en": "Use the same amount of work for all three options. The figures are editable examples, not product prices. Your inputs stay in this page.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "f0008eb3": {
+  "en": "2. Compare the annual totals",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "fb87bc73": {
+  "en": "Lowest first-year cost",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "ad025bb4": {
+  "en": "Equal lowest estimates",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "684059aa": {
+  "en": "Check the highlighted fields. Use positive numbers or zero and up to two decimal places.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "a8f3da0d": {
+  "en": "First-year savings over the next cheapest option",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "8a235a0c": {
+  "en": "Staff hours per month",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "e484ccc5": {
+  "en": "Staff time",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "bf577442": {
+  "en": "Setup and fees",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "2fe6e504": {
+  "en": "Edit assumptions",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "9df1d98e": {
+  "en": "One-time setup ($)",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "4c571f83": {
+  "en": "Monthly fees ($)",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "0fdd8283": {
+  "en": "Hours come from step 1.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "97ab801b": {
+  "en": "Open any option to adjust setup, software and support fees. For the agent and custom system, estimate how many hours your team will still spend reviewing work each month.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "70eafce1": {
+  "en": "First year = setup + 12 × (monthly costs + staff hours per month × hourly rate). All amounts are in US dollars.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "dc9e4c67": {
+  "en": "Test the exceptions",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "0cb215d4": {
+  "en": "Try a missing document, a cancellation and two clients choosing the same time. Check that nobody gets a premature confirmation and that the CRM matches the calendar.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "320f4210": {
+  "en": "What happens before a client can book?",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "7e81857c": {
+  "en": "I offer a review of your booking process. Bring a fictional example, your calendar rules and one exception that takes staff time.",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "184fa5f9": {
+  "en": "Discuss your workflow",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "61796858": {
+  "en": "AI social media management",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "15361d84": {
+  "en": "AI document automation",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
+ "166bfda1": {
+  "en": "How I decide what to build",
+  "page": "/build-vs-buy/ai-appointment-booking/"
+ },
  "cd89bc19": {
   "en": "AI document automation | Build vs Buy | Yaro Korets",
   "page": "/build-vs-buy/ai-document-automation/"
@@ -1939,24 +2287,8 @@
   "en": "Compare a client portal, an AI agent and a custom document workflow. Estimate a year of software costs and staff review time.",
   "page": "/build-vs-buy/ai-document-automation/"
  },
- "4e12fa51": {
-  "en": "Build vs Buy",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "15361d84": {
-  "en": "AI document automation",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
  "03c73b89": {
   "en": "I’d try this before replacing your client portal. Upload the same W-2 twice for a client with two employers. Does the portal catch the missing form?",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "eb6c0c2d": {
-  "en": "Compare first-year costs ↓",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "433e34b4": {
-  "en": "Which option fits?",
   "page": "/build-vs-buy/ai-document-automation/"
  },
  "f16b5d54": {
@@ -1967,64 +2299,16 @@
   "en": "Ask the vendor to demonstrate how the portal matches each file to a checklist and flags a duplicate. If it passes, use it.",
   "page": "/build-vs-buy/ai-document-automation/"
  },
- "5642921e": {
-  "en": "Add an agent",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
  "baf005d8": {
   "en": "Keep the portal. An agent can compare the files with the checklist and draft a request for what’s missing. A staff member checks it before sending.",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "f20b3525": {
-  "en": "Build your own",
   "page": "/build-vs-buy/ai-document-automation/"
  },
  "36d8cd8a": {
   "en": "Consider custom rules when several teams need different evidence from the same files. Include the cost of maintaining those rules.",
   "page": "/build-vs-buy/ai-document-automation/"
  },
- "fe267622": {
-  "en": "What will year one cost?",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "8e2f80fe": {
-  "en": "These are sample numbers. Enter your own estimates for the same volume of work. Include support and usage fees in monthly costs. Staff time is calculated separately.",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "658d3181": {
-  "en": "Staff cost per hour ($)",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "81715764": {
-  "en": "Reset example",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "d7095663": {
-  "en": "Setup ($)",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "f768ef64": {
-  "en": "Monthly costs ($)",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "8a235a0c": {
-  "en": "Staff hours per month",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "fb87bc73": {
-  "en": "Lowest first-year cost",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "ad025bb4": {
-  "en": "Equal lowest estimates",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "684059aa": {
-  "en": "Check the highlighted fields. Use positive numbers or zero and up to two decimal places.",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "70eafce1": {
-  "en": "First year = setup + 12 × (monthly costs + staff hours per month × hourly rate). All amounts are in US dollars.",
+ "03997ccf": {
+  "en": "Imagine 100 client files a month. Count time spent checking uploads and requesting missing documents. Try changing 15 hours to 8.",
   "page": "/build-vs-buy/ai-document-automation/"
  },
  "52e54f40": {
@@ -2043,18 +2327,6 @@
   "en": "Tell me which portal you use and walk me through a fictional case. Please leave out client names and documents.",
   "page": "/build-vs-buy/ai-document-automation/"
  },
- "184fa5f9": {
-  "en": "Discuss your workflow",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "61796858": {
-  "en": "AI social media management",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
- "166bfda1": {
-  "en": "How I decide what to build",
-  "page": "/build-vs-buy/ai-document-automation/"
- },
  "a23ed75f": {
   "en": "AI social media management | Build vs Buy | Yaro Korets",
   "page": "/build-vs-buy/ai-social-media-manager/"
@@ -2063,8 +2335,24 @@
   "en": "Compare a scheduler, a social media agent and a custom publishing system. Estimate the cost of writing, approvals and reporting for a year.",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
- "f23dcfa1": {
-  "en": "I’d start with a scheduler if posting is the only bottleneck. If your team spends hours turning one idea into posts and tracing leads back to them, I’d test an agent.",
+ "f380a860": {
+  "en": "I use Oscar, my social media agent, to turn footage into a publishing plan, prepare posts for each channel and see which ones lead to inquiries. If all you need is a posting calendar, a scheduler may be enough.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "93636a4f": {
+  "en": "See how Oscar works ↓",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "655760c6": {
+  "en": "What I use today",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "b960a8e1": {
+  "en": "I use Oscar with YouTube, Instagram, TikTok and Facebook. YouTube has the most complete toolset. I still shoot the footage and handle comments. The hosted version is on a waitlist. Channel availability for customers will depend on the rollout.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "33c7fae9": {
+  "en": "See Oscar’s features and launch plans →",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "53435615": {
@@ -2083,6 +2371,10 @@
   "en": "Consider a custom system when several brands share assets but each has different publishing rights and approval rules.",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
+ "af7f6abd": {
+  "en": "Imagine 12 posts a month. With a scheduler, your team spends 15 hours writing, approving and reporting. Try changing that to 8 hours and watch the recommendation change.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
  "676c24a8": {
   "en": "Give each option the same week",
   "page": "/build-vs-buy/ai-social-media-manager/"
@@ -2097,10 +2389,6 @@
  },
  "0f02e457": {
   "en": "I use Oscar to plan posts, adapt them to each channel and review results. Join the waitlist for the hosted version.",
-  "page": "/build-vs-buy/ai-social-media-manager/"
- },
- "2c22e3f5": {
-  "en": "Explore the analytics demo",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "6cb31de6": {
