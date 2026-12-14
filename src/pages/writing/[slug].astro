@@ -64,6 +64,15 @@ const jsonld = JSON.stringify(ld);
 
     <article class="ar-prose">
       <Fragment set:html={a.body} />
+      {a.slug === 'ai-build-vs-buy-line' && (
+        <section>
+          <h2>Compare costs for your team</h2>
+          <ul>
+            <li><a href="/build-vs-buy/ai-document-automation/">AI document automation</a></li>
+            <li><a href="/build-vs-buy/ai-social-media-manager/">AI social media management</a></li>
+          </ul>
+        </section>
+      )}
 
       {a.faq.length > 0 && (
         <section class="ar-faq" aria-labelledby="questions">
