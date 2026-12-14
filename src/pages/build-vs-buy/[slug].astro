@@ -1,18 +1,27 @@
 ---
+import OscarWorkflow from '../../components/OscarWorkflow.astro';
+import BookingWorkflow from '../../components/BookingWorkflow.astro';
 import Base from '../../layouts/Base.astro';
 import { OSCAR_JOIN_PATH } from '../../data/agents';
 import '../../styles/service.css';
 
 export function getStaticPaths() {
-  return ['ai-document-automation', 'ai-social-media-manager'].map(slug => ({ params: { slug } }));
+  return ['ai-appointment-booking', 'ai-document-automation', 'ai-social-media-manager'].map(slug => ({ params: { slug } }));
 }
 const { slug } = Astro.params;
 const social = slug === 'ai-social-media-manager';
-const topic = social ? 'AI social media management' : 'AI document automation';
-const description = social
+const booking = slug === 'ai-appointment-booking';
+const topic = booking ? 'AI appointment booking' : social ? 'AI social media management' : 'AI document automation';
+const description = booking
+  ? 'Compare a calendar, an AI client coordinator and custom scheduling. See how to check readiness, book the right person and manage rescheduling.'
+  : social
   ? 'Compare a scheduler, a social media agent and a custom publishing system. Estimate the cost of writing, approvals and reporting for a year.'
   : 'Compare a client portal, an AI agent and a custom document workflow. Estimate a year of software costs and staff review time.';
-const plans = social ? [
+const plans = booking ? [
+  ['Use a calendar', 'If anyone can book the same service, a calendar with buffers, reminders and a rescheduling link may cover the whole job.'],
+  ['Add an agent', 'Use a coordinator when staff spend time chasing missing details, choosing the right specialist and finding a new slot after a cancellation.'],
+  ['Build your own', 'Consider custom scheduling if several offices share staff, rooms or equipment and the same reservation must hold them all.'],
+] : social ? [
   ['Use a scheduler', 'If the copy and images are ready, schedule the posts. Keep the calendar you already pay for.'],
   ['Add an agent', 'If you rewrite each post for three channels, let an agent draft the versions, collect approval and report which posts led to inquiries.'],
   ['Build your own', 'Consider a custom system when several brands share assets but each has different publishing rights and approval rules.'],
@@ -21,7 +30,7 @@ const plans = social ? [
   ['Add an agent', 'Keep the portal. An agent can compare the files with the checklist and draft a request for what’s missing. A staff member checks it before sending.'],
   ['Build your own', 'Consider custom rules when several teams need different evidence from the same files. Include the cost of maintaining those rules.'],
 ];
-const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
+const examples = booking ? [[60, 35, 18], [850, 170, 7], [7200, 95, 4]] : social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
                         : [[500, 300, 15], [3000, 300, 5], [12000, 130, 3]];
 ---
 <Base title={`${topic} | Build vs Buy | Yaro Korets`} description={description} path={`/build-vs-buy/${slug}/`} current="Writing">
@@ -31,12 +40,20 @@ const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
       <div class="sv-head-inner">
         <a class="sv-eyebrow" href="/writing/ai-build-vs-buy-line/">Build vs Buy</a>
         <h1>{topic}</h1>
-        <p class="sv-lead">{social
-          ? 'I’d start with a scheduler if posting is the only bottleneck. If your team spends hours turning one idea into posts and tracing leads back to them, I’d test an agent.'
+        <p class="sv-lead">{booking
+          ? 'A calendar finds an open slot. An AI client coordinator can also check what the client needs, collect missing information and bring the right person to the right appointment. Here’s the workflow I’d design.'
+          : social
+          ? 'I use Oscar, my social media agent, to turn footage into a publishing plan, prepare posts for each channel and see which ones lead to inquiries. If all you need is a posting calendar, a scheduler may be enough.'
           : 'I’d try this before replacing your client portal. Upload the same W-2 twice for a client with two employers. Does the portal catch the missing form?'}</p>
-        <div class="sv-ctas"><a class="sv-cta" href="#estimate">Compare first-year costs ↓</a></div>
+        <div class="sv-ctas">
+          {social && <a class="sv-cta" href="#oscar-workflow">See how Oscar works ↓</a>}
+          {booking && <a class="sv-cta" href="#booking-workflow">Follow a client request ↓</a>}
+          <a class={social || booking ? 'sv-ghost' : 'sv-cta'} href="#estimate">Compare first-year costs ↓</a>
+        </div>
       </div>
     </header>
+    {social && <OscarWorkflow />}
+    {booking && <BookingWorkflow />}
     <section class="sv-sec">
       <h2>Which option fits?</h2>
       <div class="choices">
@@ -49,34 +66,59 @@ const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
     <section class="sv-sec" id="estimate">
       <span class="sv-eyebrow">Build vs Buy</span>
       <h2>What will year one cost?</h2>
-      <p class="sv-intro">These are sample numbers. Enter your own estimates for the same volume of work. Include support and usage fees in monthly costs. Staff time is calculated separately.</p>
+      <div class="fallback">
+        <p class="sv-intro">Example at $40 per hour. Enable JavaScript to change the numbers.</p>
+        {plans.map(([name], i) => <p><span>{name}</span> <b>${examples[i][0] + 12 * (examples[i][1] + 40 * examples[i][2])}</b></p>)}
+      </div>
       <form class="calculator" hidden>
+        <p class="sv-intro">{social
+        ? 'Imagine 12 posts a month. With a scheduler, your team spends 15 hours writing, approving and reporting. Try changing that to 8 hours and watch the recommendation change.'
+        : booking
+        ? 'Imagine 80 bookings a month. Count the hours spent calling clients, checking information and moving appointments. Try changing 18 hours to 8.'
+        : 'Imagine 100 client files a month. Count time spent checking uploads and requesting missing documents. Try changing 15 hours to 8.'}</p>
         <div class="controls">
-          <label><span>Staff cost per hour ($)</span><input type="number" min="0" max="100000" step="0.01" value="40" required /></label>
+          <h3>1. Enter your current workload</h3>
           <button type="reset">Reset example</button>
         </div>
-        <div class="choices">
-          {plans.map(([name], i) => <fieldset class="sv-card">
-            <legend id={`plan-${i}`}>{name}</legend>
-            {['Setup ($)', 'Monthly costs ($)', 'Staff hours per month'].map((label, j) =>
-              <label><span>{label}</span><input type="number" required min="0" max="10000000" step="0.01" value={examples[i][j]} /></label>
-            )}
-            <output aria-labelledby={`plan-${i}`} aria-live="off"></output>
-            <div class="track" aria-hidden="true"><div></div></div>
-          </fieldset>)}
+        <div class="inputs">
+          <label><span>Staff cost per hour ($)</span><input type="number" min="0" max="100000" step="0.01" value="40" required /></label>
+          <label><span>Team hours per month with your current tool</span><input type="number" min="0" max="10000000" step="0.01" value={examples[0][2]} required /></label>
         </div>
+        <p class="hint">Use the same amount of work for all three options. The figures are editable examples, not product prices. Your inputs stay in this page.</p>
+        <h3>2. Compare the annual totals</h3>
         <div class="result" role="status">
           <span hidden data-solo>Lowest first-year cost</span>
           <span hidden data-tie>Equal lowest estimates</span>
           <span hidden data-error>Check the highlighted fields. Use positive numbers or zero and up to two decimal places.</span>
           <strong></strong>
+          <div hidden data-saving><span>First-year savings over the next cheapest option</span> <b></b></div>
         </div>
+        <div class="choices">
+          {plans.map(([name], i) => <fieldset class="sv-card">
+            <legend id={`plan-${i}`}>{name}</legend>
+            <output aria-labelledby={`plan-${i}`} aria-live="off"></output>
+            <div class="track" aria-hidden="true"><div></div></div>
+            <div class="breakdown"><span>Staff hours per month</span><span data-hours></span></div>
+            <div class="breakdown"><span>Staff time</span><b></b></div>
+            <div class="breakdown"><span>Setup and fees</span><b></b></div>
+            <details>
+              <summary>Edit assumptions</summary>
+              {['One-time setup ($)', 'Monthly fees ($)', 'Staff hours per month'].map((label, j) =>
+                (i !== 0 || j !== 2) && <label><span>{label}</span><input type="number" required min="0" max="10000000" step="0.01" value={examples[i][j]} /></label>
+              )}
+              {i === 0 && <small>Hours come from step 1.</small>}
+            </details>
+          </fieldset>)}
+        </div>
+        <p class="hint">Open any option to adjust setup, software and support fees. For the agent and custom system, estimate how many hours your team will still spend reviewing work each month.</p>
       </form>
       <p class="sv-intro">First year = setup + 12 × (monthly costs + staff hours per month × hourly rate). All amounts are in US dollars.</p>
     </section>
     <section class="sv-sec">
-      <h2>{social ? 'Give each option the same week' : 'Try three sample files'}</h2>
-      <p class="sv-intro">{social
+      <h2>{booking ? 'Test the exceptions' : social ? 'Give each option the same week' : 'Try three sample files'}</h2>
+      <p class="sv-intro">{booking
+        ? 'Try a missing document, a cancellation and two clients choosing the same time. Check that nobody gets a premature confirmation and that the CRM matches the calendar.'
+        : social
         ? 'Start with one video on Monday. Prepare posts for Instagram, TikTok and Facebook. Change the offer after the first draft. Check that only the approved price goes live. On Friday, count staff minutes and inquiries you can trace to a post.'
         : 'Try a complete set, a duplicate and a form from the wrong year. Record review time and check whether the system ever marks an incomplete case as ready. Price the extra review time before choosing.'}</p>
       <div class="sv-final">
@@ -88,14 +130,16 @@ const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
             <a class="sv-ghost" data-choice="oscar_preview" href="/agents/oscar/#oscar-analytics">Explore the analytics demo</a>
           </div>
         </> : <>
-          <h2>Where does your team still check files by hand?</h2>
-          <p class="sv-final-text">Tell me which portal you use and walk me through a fictional case. Please leave out client names and documents.</p>
+          <h2>{booking ? 'What happens before a client can book?' : 'Where does your team still check files by hand?'}</h2>
+          <p class="sv-final-text">{booking ? 'I offer a review of your booking process. Bring a fictional example, your calendar rules and one exception that takes staff time.' : 'Tell me which portal you use and walk me through a fictional case. Please leave out client names and documents.'}</p>
           <a class="sv-cta" data-choice="workflow_call" href="/#book" data-only-lang="en">Discuss your workflow</a>
           <a class="sv-cta" data-choice="workflow_consult" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>
         </>}
       </div>
       <div class="sv-links">
-        <a href={social ? '/build-vs-buy/ai-document-automation/' : '/build-vs-buy/ai-social-media-manager/'}>{social ? 'AI document automation' : 'AI social media management'}</a>
+        {!social && <a href="/build-vs-buy/ai-social-media-manager/">AI social media management</a>}
+        {!booking && <a href="/build-vs-buy/ai-appointment-booking/">AI appointment booking</a>}
+        {(social || booking) && <a href="/build-vs-buy/ai-document-automation/">AI document automation</a>}
         <a href="/writing/ai-build-vs-buy-line/">How I decide what to build</a>
       </div>
     </section>
@@ -104,14 +148,22 @@ const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
 
 <script>
   const form = document.querySelector<HTMLFormElement>('.calculator')!;
-  const rate = form.querySelector('input')!;
+  const [rate, baseline] = form.querySelectorAll<HTMLInputElement>('.inputs input');
   const cards = [...form.querySelectorAll('fieldset')];
   const currency = new Intl.NumberFormat(document.documentElement.lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
   function update() {
-    const costs = cards.map(card => {
-      const [setup, monthly, hours] = card.querySelectorAll('input');
-      if (![setup, monthly, hours, rate].every(input => input.validity.valid)) return NaN;
-      return Math.round(100 * (setup.valueAsNumber + 12 * (monthly.valueAsNumber + hours.valueAsNumber * rate.valueAsNumber))) / 100;
+    const invalid = form.querySelector<HTMLInputElement>('input:invalid');
+    const costs = cards.map((card, i) => {
+      const [setup, monthly, remaining] = card.querySelectorAll('input');
+      const hours = i === 0 ? baseline : remaining;
+      card.querySelector<HTMLElement>('[data-hours]')!.textContent = hours.validity.valid ? hours.valueAsNumber.toLocaleString(document.documentElement.lang) : '—';
+      const [laborTotal, feesTotal] = card.querySelectorAll('.breakdown b');
+      const valid = [setup, monthly, hours, rate].every(input => input.validity.valid);
+      const labor = Math.round(1200 * hours.valueAsNumber * rate.valueAsNumber);
+      const fees = Math.round(100 * (setup.valueAsNumber + 12 * monthly.valueAsNumber));
+      laborTotal.textContent = valid ? currency.format(labor / 100) : '—';
+      feesTotal.textContent = valid ? currency.format(fees / 100) : '—';
+      return valid ? (labor + fees) / 100 : NaN;
     });
     const low = Math.min(...costs);
     const high = Math.max(...costs);
@@ -127,13 +179,24 @@ const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
     form.querySelector<HTMLElement>('[data-solo]')!.hidden = winners.length !== 1;
     form.querySelector<HTMLElement>('[data-tie]')!.hidden = winners.length < 2;
     form.querySelector<HTMLElement>('[data-error]')!.hidden = winners.length > 0;
-    form.querySelector('strong')!.textContent = winners.length ? winners.join(' / ') + ' · ' + currency.format(low) : '';
+    const saving = form.querySelector<HTMLElement>('[data-saving]')!;
+    saving.hidden = winners.length !== 1;
+    saving.querySelector('b')!.textContent = saving.hidden ? '' : currency.format([...costs].sort((a,b) => a-b)[1] - low);
+    form.querySelector('strong')!.textContent = invalid
+      ? [invalid.closest('fieldset')?.querySelector('legend')?.textContent, invalid.labels?.[0]?.textContent, invalid.validationMessage].filter(Boolean).join(' · ')
+      : winners.join(' / ') + ' · ' + currency.format(low);
   }
   form.addEventListener('input', update);
+  form.querySelectorAll('details').forEach(details => {
+    details.addEventListener('toggle', () => {
+      if (!details.open && details.querySelector('input:invalid')) details.open = true;
+    });
+  });
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('reset', () => requestAnimationFrame(update));
   form.hidden = false;
   update();
+  document.querySelector<HTMLElement>('.fallback')!.hidden = true;
   document.querySelectorAll<HTMLElement>('[data-choice]').forEach(link => {
     link.addEventListener('click', () => {
       (window as any).gtag?.('event', 'comparison_click', { destination: link.dataset.choice });
@@ -158,7 +221,21 @@ const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
   input:invalid { border-color:#ff9fa1 }
   button { cursor:pointer; background:transparent }
   fieldset { min-width:0; margin:0; padding:20px; gap:16px; border-color:#4a4260 }
-  output { font-size:clamp(24px,2.2vw,32px); font-weight:550; margin-top:auto; padding-top:10px }
+  .inputs { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+  .inputs label { background:#1c1730; border-radius:14px; padding:16px; flex-wrap:nowrap }
+  .hint,small { margin:0; color:#c0b9d4; line-height:1.6; max-width:820px }
+  small { display:block; margin-top:10px }
+  form h3 { margin:0 }
+  .breakdown { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; color:#cbc4e0; font-size:14px }
+  .breakdown b { font-weight:550; color:white }
+  details { border-top:1px solid #403853; margin-top:auto }
+  summary { cursor:pointer; color:#d6c9ff; padding:14px 0 4px; font-weight:550 }
+  details label { margin-top:12px }
+  .choices { align-items:start }
+  .result { background:#112425; border-radius:18px; padding:22px }
+  [data-saving] b { display:inline-block; margin-left:5px; color:white }
+  .sv-cta,.sv-ghost { padding-block:10px }
+  output { font-size:clamp(24px,2.2vw,32px); font-weight:550; padding-top:4px }
   .track { height:6px; background:#302b44; border-radius:6px; overflow:hidden }
   .track div { background:#a78bfa; height:100% }
   .best { border-color:#71e7c3 }
@@ -168,8 +245,9 @@ const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
   [data-error] { color:#ffb6b7 }
   .sv-final p { margin:0 }
   @media(max-width:960px) {
-    .choices { grid-template-columns:1fr }
+    .choices,.inputs { grid-template-columns:1fr }
     article { padding:12px 0 }
     .sv-sec { padding-block:28px }
+    .inputs label {flex-wrap:wrap}
   }
 </style>

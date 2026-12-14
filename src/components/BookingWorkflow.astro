@@ -1,0 +1,31 @@
+<section class="sv-sec booking" id="booking-workflow">
+  <span class="sv-eyebrow">AI client coordinator · Example</span>
+  <h2>“Can I see my tax preparer on Friday?”</h2>
+  <p class="sv-intro">Imagine a practice that only books appointments after a staff member checks the documents. The client has two employers and uploaded the same W-2 twice. Here’s how I’d handle that request.</p>
+  <ol>
+    <li><h3>Identify the visit</h3><p>The client calls, texts or fills out a form. The coordinator asks what they need, checks for an existing case and records the preferred day in the CRM.</p></li>
+    <li><h3>Check what’s missing</h3><p>The agent compares the upload list with the case checklist. It flags the duplicate for review and drafts a message for staff to approve.</p>
+      <blockquote>“I see two copies from the same employer. Could you upload the second employer’s W-2 through the client portal? I’ll check Friday availability once the team reviews it.”</blockquote>
+    </li>
+    <li><h3>Offer the right slots</h3><p>Once staff confirm the file is ready, the agent checks the assigned preparer’s calendar. It shows times in the client’s time zone and rechecks the chosen slot before confirming.</p></li>
+    <li><h3>Keep the calendar current</h3><p>Send a reminder with a rescheduling link. If Friday opens up, offer it to the next eligible client on the waitlist. Keep the original appointment until a replacement is confirmed.</p></li>
+    <li><h3>Hand off to the preparer</h3><p>Save the confirmed time and a short case summary in the CRM. Send conflicting records, exceptions and tax questions to a person.</p></li>
+  </ol>
+  <div class="check">
+    <h3>What I’d measure</h3>
+    <p>Of all booked visits, how many clients showed up ready to start? Track that alongside no-shows, staff minutes per booking and time from first contact to a confirmed appointment.</p>
+  </div>
+</section>
+<style>
+  .booking {scroll-margin-top:80px}
+  ol {list-style:none; margin:8px 0; padding:0; counter-reset:step; max-width:980px}
+  li {position:relative; padding:0 0 32px 62px; counter-increment:step}
+  li:not(:last-child):after {content:''; position:absolute; left:20px; top:43px; bottom:3px; border-left:1px solid #63528d}
+  li:before {position:absolute; left:0; top:0; content:counter(step); display:grid; place-items:center; background:#201839; border:1px solid #765aba; border-radius:50%; width:40px; height:40px; color:#dfd1ff; font-family:'Geist Mono Variable',monospace}
+  h3,p {margin:0} h3 {font-size:23px; font-weight:550; letter-spacing:-.02em}
+  p {margin-top:8px; max-width:780px; line-height:1.6; color:#c7c1dc}
+  blockquote,.check {padding:22px; max-width:740px; line-height:1.5; background:#211937; border-radius:18px}
+  blockquote {margin:18px 0 0; border-bottom-left-radius:2px; font-size:18px}
+  .check {background:#112325; max-width:980px} .check h3 {color:#89efd2}
+  @media(max-width:560px){li{padding-left:54px} blockquote{padding:16px;font-size:16px}}
+</style>

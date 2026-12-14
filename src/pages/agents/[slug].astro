@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import OscarWorkflow from '../../components/OscarWorkflow.astro';
 import ServicePage from '../../components/ServicePage.astro';
 import AgentWaitlist from '../../components/AgentWaitlist.astro';
 import { PERSON_ID, SITE, breadcrumbs } from '../../data/person';
@@ -90,6 +91,7 @@ const graph = [
   )}
 
   {isOscar && (
+    <OscarWorkflow onProfile />
     <section id="oscar-analytics" class="sv-sec oscar-preview" aria-labelledby="oscar-analytics-h">
       <div class="oscar-preview-heading">
         <h2 id="oscar-analytics-h">From social posts to product inquiries</h2>
