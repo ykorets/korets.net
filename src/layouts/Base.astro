@@ -6,6 +6,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { person, website } from '../data/person';
+import comparisonAnalytics from '../scripts/comparison-analytics.js?raw';
 import { GA_ID } from '../data/site';
 interface Props { current?: string; bare?: boolean; title: string; description: string; path: string; image?: string; imageAlt?: string; noindex?: boolean; type?: string; jsonld?: string; graph?: object[] }
 const { current = '', bare = false, title, description, path, image = '/img/og-default.jpg?v=2', imageAlt = 'Yaro Korets — Forward Deployed Engineer, Los Angeles', noindex = false, type = 'website', jsonld, graph = [] } = Astro.props;
@@ -56,9 +57,18 @@ const img = new URL(image, Astro.site).href;
     try { granted = localStorage.getItem('korets-consent') === 'yes'; } catch (e) {}
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: granted ? 'granted' : 'denied', wait_for_update: 500 });
     gtag('js', new Date());
-    gtag('config', GA_ID);
+    function analyticsUrl(raw) {
+      if (!raw) return '';
+      try {
+        const url = new URL(raw);
+        url.searchParams.delete('session_id');
+        return url.href;
+      } catch { return ''; }
+    }
+    gtag('config', GA_ID, { page_location: analyticsUrl(location.href), page_referrer: analyticsUrl(document.referrer) });
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
   </script>
+  <script is:inline set:html={comparisonAnalytics} />
   <slot name="head" />
 </head>
 <body>

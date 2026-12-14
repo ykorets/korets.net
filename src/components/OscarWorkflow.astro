@@ -46,7 +46,7 @@ const channels = [
     </dl>
     <p>In this demo, two people asked about shade sails and one about a stretch tent. A repeat submission counts once. I’d film a side-by-side comparison next.</p>
     <p>Tagged links connect visits to a post. If a visitor comes through an untagged link, I leave the source unknown.</p>
-    <a href={onProfile ? '#oscar-analytics' : '/agents/oscar/#oscar-analytics'}>Explore the analytics demo</a>
+    <a data-choice={onProfile ? undefined : "oscar_preview"} href={onProfile ? '#oscar-analytics' : '/agents/oscar/#oscar-analytics'}>Explore the analytics demo</a>
   </div>
   {onProfile ?
     <a href="/build-vs-buy/ai-social-media-manager/#estimate">Compare first-year costs ↓</a> :
