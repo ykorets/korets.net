@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import { OSCAR_JOIN_PATH } from '../../data/agents';
+import '../../styles/service.css';
+
+export function getStaticPaths() {
+  return ['ai-document-automation', 'ai-social-media-manager'].map(slug => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const social = slug === 'ai-social-media-manager';
+const topic = social ? 'AI social media management' : 'AI document automation';
+const description = social
+  ? 'Compare a scheduler, a social media agent and a custom publishing system. Estimate the cost of writing, approvals and reporting for a year.'
+  : 'Compare a client portal, an AI agent and a custom document workflow. Estimate a year of software costs and staff review time.';
+const plans = social ? [
+  ['Use a scheduler', 'If the copy and images are ready, schedule the posts. Keep the calendar you already pay for.'],
+  ['Add an agent', 'If you rewrite each post for three channels, let an agent draft the versions, collect approval and report which posts led to inquiries.'],
+  ['Build your own', 'Consider a custom system when several brands share assets but each has different publishing rights and approval rules.'],
+] : [
+  ['Use your portal', 'Ask the vendor to demonstrate how the portal matches each file to a checklist and flags a duplicate. If it passes, use it.'],
+  ['Add an agent', 'Keep the portal. An agent can compare the files with the checklist and draft a request for what’s missing. A staff member checks it before sending.'],
+  ['Build your own', 'Consider custom rules when several teams need different evidence from the same files. Include the cost of maintaining those rules.'],
+];
+const examples = social ? [[0, 50, 15], [900, 240, 6], [6000, 130, 4]]
+                        : [[500, 300, 15], [3000, 300, 5], [12000, 130, 3]];
+---
+<Base title={`${topic} | Build vs Buy | Yaro Korets`} description={description} path={`/build-vs-buy/${slug}/`} current="Writing">
+  <div class="sv compare">
+    <header class="sv-head">
+      <div aria-hidden="true" class="sv-glow"></div>
+      <div class="sv-head-inner">
+        <a class="sv-eyebrow" href="/writing/ai-build-vs-buy-line/">Build vs Buy</a>
+        <h1>{topic}</h1>
+        <p class="sv-lead">{social
+          ? 'I’d start with a scheduler if posting is the only bottleneck. If your team spends hours turning one idea into posts and tracing leads back to them, I’d test an agent.'
+          : 'I’d try this before replacing your client portal. Upload the same W-2 twice for a client with two employers. Does the portal catch the missing form?'}</p>
+        <div class="sv-ctas"><a class="sv-cta" href="#estimate">Compare first-year costs ↓</a></div>
+      </div>
+    </header>
+    <section class="sv-sec">
+      <h2>Which option fits?</h2>
+      <div class="choices">
+        {plans.map(([name, detail], i) => <article>
+          <span class="sv-eyebrow">0{i + 1}</span>
+          <h3>{name}</h3><p>{detail}</p>
+        </article>)}
+      </div>
+    </section>
+    <section class="sv-sec" id="estimate">
+      <span class="sv-eyebrow">Build vs Buy</span>
+      <h2>What will year one cost?</h2>
+      <p class="sv-intro">These are sample numbers. Enter your own estimates for the same volume of work. Include support and usage fees in monthly costs. Staff time is calculated separately.</p>
+      <form class="calculator" hidden>
+        <div class="controls">
+          <label><span>Staff cost per hour ($)</span><input type="number" min="0" max="100000" step="0.01" value="40" required /></label>
+          <button type="reset">Reset example</button>
+        </div>
+        <div class="choices">
+          {plans.map(([name], i) => <fieldset class="sv-card">
+            <legend id={`plan-${i}`}>{name}</legend>
+            {['Setup ($)', 'Monthly costs ($)', 'Staff hours per month'].map((label, j) =>
+              <label><span>{label}</span><input type="number" required min="0" max="10000000" step="0.01" value={examples[i][j]} /></label>
+            )}
+            <output aria-labelledby={`plan-${i}`} aria-live="off"></output>
+            <div class="track" aria-hidden="true"><div></div></div>
+          </fieldset>)}
+        </div>
+        <div class="result" role="status">
+          <span hidden data-solo>Lowest first-year cost</span>
+          <span hidden data-tie>Equal lowest estimates</span>
+          <span hidden data-error>Check the highlighted fields. Use positive numbers or zero and up to two decimal places.</span>
+          <strong></strong>
+        </div>
+      </form>
+      <p class="sv-intro">First year = setup + 12 × (monthly costs + staff hours per month × hourly rate). All amounts are in US dollars.</p>
+    </section>
+    <section class="sv-sec">
+      <h2>{social ? 'Give each option the same week' : 'Try three sample files'}</h2>
+      <p class="sv-intro">{social
+        ? 'Start with one video on Monday. Prepare posts for Instagram, TikTok and Facebook. Change the offer after the first draft. Check that only the approved price goes live. On Friday, count staff minutes and inquiries you can trace to a post.'
+        : 'Try a complete set, a duplicate and a form from the wrong year. Record review time and check whether the system ever marks an incomplete case as ready. Price the extra review time before choosing.'}</p>
+      <div class="sv-final">
+        {social ? <>
+          <h2>See how I use Oscar</h2>
+          <p class="sv-final-text">I use Oscar to plan posts, adapt them to each channel and review results. Join the waitlist for the hosted version.</p>
+          <div class="sv-ctas">
+            <a class="sv-cta" data-choice="oscar_join" href={OSCAR_JOIN_PATH}>Join the Oscar waitlist</a>
+            <a class="sv-ghost" data-choice="oscar_preview" href="/agents/oscar/#oscar-analytics">Explore the analytics demo</a>
+          </div>
+        </> : <>
+          <h2>Where does your team still check files by hand?</h2>
+          <p class="sv-final-text">Tell me which portal you use and walk me through a fictional case. Please leave out client names and documents.</p>
+          <a class="sv-cta" data-choice="workflow_call" href="/#book" data-only-lang="en">Discuss your workflow</a>
+          <a class="sv-cta" data-choice="workflow_consult" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>
+        </>}
+      </div>
+      <div class="sv-links">
+        <a href={social ? '/build-vs-buy/ai-document-automation/' : '/build-vs-buy/ai-social-media-manager/'}>{social ? 'AI document automation' : 'AI social media management'}</a>
+        <a href="/writing/ai-build-vs-buy-line/">How I decide what to build</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.calculator')!;
+  const rate = form.querySelector('input')!;
+  const cards = [...form.querySelectorAll('fieldset')];
+  const currency = new Intl.NumberFormat(document.documentElement.lang, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+  function update() {
+    const costs = cards.map(card => {
+      const [setup, monthly, hours] = card.querySelectorAll('input');
+      if (![setup, monthly, hours, rate].every(input => input.validity.valid)) return NaN;
+      return Math.round(100 * (setup.valueAsNumber + 12 * (monthly.valueAsNumber + hours.valueAsNumber * rate.valueAsNumber))) / 100;
+    });
+    const low = Math.min(...costs);
+    const high = Math.max(...costs);
+    const winners: string[] = [];
+    cards.forEach((card, i) => {
+      const cost = costs[i];
+      const best = cost === low;
+      card.classList.toggle('best', best);
+      if (best) winners.push(card.querySelector('legend')!.innerText);
+      card.querySelector('output')!.value = Number.isFinite(cost) ? currency.format(cost) : '—';
+      card.querySelector<HTMLElement>('.track div')!.style.width = high ? (100 * cost / high) + '%' : '0%';
+    });
+    form.querySelector<HTMLElement>('[data-solo]')!.hidden = winners.length !== 1;
+    form.querySelector<HTMLElement>('[data-tie]')!.hidden = winners.length < 2;
+    form.querySelector<HTMLElement>('[data-error]')!.hidden = winners.length > 0;
+    form.querySelector('strong')!.textContent = winners.length ? winners.join(' / ') + ' · ' + currency.format(low) : '';
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', () => requestAnimationFrame(update));
+  form.hidden = false;
+  update();
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach(link => {
+    link.addEventListener('click', () => {
+      (window as any).gtag?.('event', 'comparison_click', { destination: link.dataset.choice });
+    });
+  });
+</script>
+
+<style>
+  .compare { overflow-wrap:anywhere }
+  .sv-head-inner { max-width:1000px }
+  .sv-head a.sv-eyebrow { text-underline-offset:5px; align-self:flex-start }
+  .choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
+  article { padding:20px 0; border-top:1px solid #49435c }
+  h3,legend { margin:10px 0; font-size:22px; font-weight:550; letter-spacing:-.02em }
+  article p { margin:0; color:#c6c1d9; line-height:1.6 }
+  #estimate { scroll-margin-top:74px; background:linear-gradient(135deg,#1a1530,transparent); border-radius:26px }
+  form { display:grid; gap:24px }
+  .controls,label { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+  label { font-size:15px; color:#dbd6f3 }
+  input,button { font:inherit; font-size:16px; color:inherit; border:1px solid #82769d; padding:10px; background:#100e1c; border-radius:9px }
+  input { width:112px; max-width:100%; text-align:right; font-variant-numeric:tabular-nums }
+  input:invalid { border-color:#ff9fa1 }
+  button { cursor:pointer; background:transparent }
+  fieldset { min-width:0; margin:0; padding:20px; gap:16px; border-color:#4a4260 }
+  output { font-size:clamp(24px,2.2vw,32px); font-weight:550; margin-top:auto; padding-top:10px }
+  .track { height:6px; background:#302b44; border-radius:6px; overflow:hidden }
+  .track div { background:#a78bfa; height:100% }
+  .best { border-color:#71e7c3 }
+  .best .track div { background:#71e7c3 }
+  .result { display:grid; gap:6px; color:#ccc6da }
+  .result strong { color:#71e7c3; font-size:22px }
+  [data-error] { color:#ffb6b7 }
+  .sv-final p { margin:0 }
+  @media(max-width:960px) {
+    .choices { grid-template-columns:1fr }
+    article { padding:12px 0 }
+    .sv-sec { padding-block:28px }
+  }
+</style>

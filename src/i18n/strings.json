@@ -1931,6 +1931,178 @@
   "en": "Bring a workflow with money, data or deadlines attached. We will look at its business impact, the tools you already use and a first step.",
   "page": "/ai-implementation/"
  },
+ "cd89bc19": {
+  "en": "AI document automation | Build vs Buy | Yaro Korets",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "73883660": {
+  "en": "Compare a client portal, an AI agent and a custom document workflow. Estimate a year of software costs and staff review time.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "4e12fa51": {
+  "en": "Build vs Buy",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "15361d84": {
+  "en": "AI document automation",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "03c73b89": {
+  "en": "I’d try this before replacing your client portal. Upload the same W-2 twice for a client with two employers. Does the portal catch the missing form?",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "eb6c0c2d": {
+  "en": "Compare first-year costs ↓",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "433e34b4": {
+  "en": "Which option fits?",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "f16b5d54": {
+  "en": "Use your portal",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "25b977fc": {
+  "en": "Ask the vendor to demonstrate how the portal matches each file to a checklist and flags a duplicate. If it passes, use it.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "5642921e": {
+  "en": "Add an agent",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "baf005d8": {
+  "en": "Keep the portal. An agent can compare the files with the checklist and draft a request for what’s missing. A staff member checks it before sending.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "f20b3525": {
+  "en": "Build your own",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "36d8cd8a": {
+  "en": "Consider custom rules when several teams need different evidence from the same files. Include the cost of maintaining those rules.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "fe267622": {
+  "en": "What will year one cost?",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "8e2f80fe": {
+  "en": "These are sample numbers. Enter your own estimates for the same volume of work. Include support and usage fees in monthly costs. Staff time is calculated separately.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "658d3181": {
+  "en": "Staff cost per hour ($)",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "81715764": {
+  "en": "Reset example",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "d7095663": {
+  "en": "Setup ($)",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "f768ef64": {
+  "en": "Monthly costs ($)",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "8a235a0c": {
+  "en": "Staff hours per month",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "fb87bc73": {
+  "en": "Lowest first-year cost",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "ad025bb4": {
+  "en": "Equal lowest estimates",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "684059aa": {
+  "en": "Check the highlighted fields. Use positive numbers or zero and up to two decimal places.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "70eafce1": {
+  "en": "First year = setup + 12 × (monthly costs + staff hours per month × hourly rate). All amounts are in US dollars.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "52e54f40": {
+  "en": "Try three sample files",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "cabc3d76": {
+  "en": "Try a complete set, a duplicate and a form from the wrong year. Record review time and check whether the system ever marks an incomplete case as ready. Price the extra review time before choosing.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "3fb2b9e7": {
+  "en": "Where does your team still check files by hand?",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "ea7eeb26": {
+  "en": "Tell me which portal you use and walk me through a fictional case. Please leave out client names and documents.",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "184fa5f9": {
+  "en": "Discuss your workflow",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "61796858": {
+  "en": "AI social media management",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "166bfda1": {
+  "en": "How I decide what to build",
+  "page": "/build-vs-buy/ai-document-automation/"
+ },
+ "a23ed75f": {
+  "en": "AI social media management | Build vs Buy | Yaro Korets",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "0e4e0de0": {
+  "en": "Compare a scheduler, a social media agent and a custom publishing system. Estimate the cost of writing, approvals and reporting for a year.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "f23dcfa1": {
+  "en": "I’d start with a scheduler if posting is the only bottleneck. If your team spends hours turning one idea into posts and tracing leads back to them, I’d test an agent.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "53435615": {
+  "en": "Use a scheduler",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "833ae807": {
+  "en": "If the copy and images are ready, schedule the posts. Keep the calendar you already pay for.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "8067f153": {
+  "en": "If you rewrite each post for three channels, let an agent draft the versions, collect approval and report which posts led to inquiries.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "d7f37e5f": {
+  "en": "Consider a custom system when several brands share assets but each has different publishing rights and approval rules.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "676c24a8": {
+  "en": "Give each option the same week",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "275da94c": {
+  "en": "Start with one video on Monday. Prepare posts for Instagram, TikTok and Facebook. Change the offer after the first draft. Check that only the approved price goes live. On Friday, count staff minutes and inquiries you can trace to a post.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "cb6200e6": {
+  "en": "See how I use Oscar",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "0f02e457": {
+  "en": "I use Oscar to plan posts, adapt them to each channel and review results. Join the waitlist for the hosted version.",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
+ "2c22e3f5": {
+  "en": "Explore the analytics demo",
+  "page": "/build-vs-buy/ai-social-media-manager/"
+ },
  "6cb31de6": {
   "en": "AI-Run Office Case Study: Stretch Tent — Yaro Korets",
   "page": "/case/stretch-tent/"
@@ -4609,6 +4781,10 @@
  },
  "2b52fc94": {
   "en": "AI moved the build-vs.-buy line. The useful question is not “Can we build it?” It is “Which layer is worth owning?”",
+  "page": "/writing/ai-build-vs-buy-line/"
+ },
+ "63dc1007": {
+  "en": "Compare costs for your team",
   "page": "/writing/ai-build-vs-buy-line/"
  },
  "efd0b7d7": {
