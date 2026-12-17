@@ -26,7 +26,8 @@ const faqs = [
 ];
 ---
 <Base
-  noindex
+  langs={['ru', 'uk']}
+  enHref="/#book"
   title="Personal Business AI Consultation ($200 / 60 min) — Yaro Korets"
   description="A 60-minute personal consultation for business owners: find where AI can increase your company's net profit, pick the first step and define how to measure payback."
   path="/consultation/"
@@ -661,8 +662,10 @@ const faqs = [
         return out;
       }
 
+      var apiBase = location.origin + '/' + ['api', 'consultation'].join('/') + '/';
+
       function loadSlots() {
-        fetch('/api/consultation/slots', { headers: { Accept: 'application/json' } })
+        fetch(apiBase + 'slots', { headers: { Accept: 'application/json' } })
           .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
           .then(function (data) {
             if (Array.isArray(data.days) && data.days.length) renderDays(data.days);
@@ -721,7 +724,7 @@ const faqs = [
         if (sid) {
           var tries = 0;
           (function pollStatus() {
-            fetch('/api/consultation/status?session_id=' + encodeURIComponent(sid))
+            fetch(apiBase + 'status?session_id=' + encodeURIComponent(sid))
               .then(function (r) { return r.ok ? r.json() : null; })
               .then(function (st) {
                 if (st?.paid === true) window.comparisonAnalytics?.purchase(sid, st);
@@ -762,7 +765,7 @@ const faqs = [
             notes: form.elements.notes.value.trim(),
             website_hp: form.elements.website_hp ? form.elements.website_hp.value : '',
           };
-          fetch('/api/consultation/checkout', {
+          fetch(apiBase + 'checkout', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(payload),
