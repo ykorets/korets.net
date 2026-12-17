@@ -6,6 +6,7 @@
 
 - [Yaro Korets — home](https://korets.net/): Forward Deployed Engineer, AI deployment for tax and accounting firms, businesses, projects, and booking.
 - [AI implementation services](https://korets.net/ai-implementation/): hands-on AI implementation for small and mid-size businesses in Los Angeles and across the US; process, proof, engagement terms and FAQ.
+- [Personal Business AI Consultation (Русский)](https://korets.net/ru/consultation/) · [Українська](https://korets.net/uk/consultation/): 60-minute 1:1 consultation for business owners on where AI increases net profit ($200, deducted in full from implementation).
 - [AI for event rental companies](https://korets.net/ai-for-event-rental-companies/): AI agents for tent, party and equipment rental businesses: inquiries, call briefs, quotes, invoices.
 - [AI agents with waitlists](https://korets.net/agents/): agents from Yaro's own companies offered as hosted connectors for Claude or ChatGPT; pricing and launch conditions vary by agent.
 - [Hunter](https://korets.net/agents/hunter/): paid ads agent; researches, builds and manages ad campaigns inside the owner's budgets. Waitlist.

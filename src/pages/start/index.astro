@@ -68,7 +68,7 @@ import '../../styles/service.css';
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
       <span>You are on the list. I will email you when your agent launches.</span>
     </p>
-    <p class="st-text"><a class="sv-cta" href={OSCAR_JOIN_PATH}>Join the Oscar waitlist</a> Oscar is planned at {OSCAR_PRICE}.</p>
+    <p class="st-text"><a class="sv-cta" rel="nofollow" href={OSCAR_JOIN_PATH}>Join the Oscar waitlist</a> Oscar is planned at {OSCAR_PRICE}.</p>
     <div class="st-more">
       <span class="st-more-label">What each agent does:</span>
       {agents.map((a) => <a href={`/agents/${a.slug}/`}>{a.name}</a>)}
@@ -133,7 +133,7 @@ import '../../styles/service.css';
       fail(wl, ''); if (btn) btn.disabled = true;
       var note = 'Start page' + (src ? ' | Source: ' + src : '');
       Promise.all(picked.map(function (agent) {
-        return fetch(box.dataset.endpoint + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, email: email, note: note, company: wl.company.value, lang: document.documentElement.lang || '' }) })
+        return fetch(new URL('join', box.dataset.endpoint + '/').href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, email: email, note: note, company: wl.company.value, lang: document.documentElement.lang || '' }) })
           .then(function (r) { if (!r.ok) throw new Error(String(r.status)); });
       })).then(function () {
         done(wl);

@@ -32,6 +32,7 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_robots_parity.py'
       - run: npm ci --no-audit --no-fund
       - run: python3 scripts/build_site.py
+      - run: python3 scripts/check_seo_indexing.py
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate

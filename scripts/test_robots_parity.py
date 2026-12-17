@@ -4,7 +4,7 @@ from robots_parity import KNOWN_CLOUDFLARE_PREFIX as PREFIX, robots_match
 
 
 class RobotsParityTests(unittest.TestCase):
-    owned = b'User-agent: *\nAllow: /\n\nSitemap: https://korets.net/sitemap.xml\n'
+    owned = b'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /cdn-cgi/\n\nSitemap: https://korets.net/sitemap.xml\n'
 
     def test_unmodified_origin(self):
         self.assertTrue(robots_match(self.owned, self.owned))

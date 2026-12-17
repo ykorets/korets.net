@@ -24,3 +24,6 @@
 /hunter-demo/*
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
+
+/writing/feed.xml
+  X-Robots-Tag: noindex, follow

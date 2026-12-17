@@ -118,8 +118,8 @@ const v = c.renderVals();
 
     <section aria-label="Pick a time" style="flex: 1.4 1 560px; min-width: 0; border-radius: 28px; background: #120F20; border: 1px solid rgba(167,139,250,.22); backdrop-filter: blur(14px); padding: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.45); min-height: 640px; position: relative">
       <div id="cal-inline" data-cal-root style="width: 100%; min-height: 620px; overflow: auto; border-radius: 20px"></div>
-      <noscript><p style="padding: 24px">Book at <a href="https://book.korets.net/korets">book.korets.net</a>.</p></noscript>
-      <a class="bk-fallback" href={`https://book.korets.net/${v.calLink}`} style="position: absolute; right: 22px; bottom: 16px; font-size: 13px; color: #8B84A8">Open booking page ↗</a>
+      <noscript><p style="padding: 24px">Book at <a rel="nofollow" href="https://book.korets.net/korets">book.korets.net</a>.</p></noscript>
+      <a class="bk-fallback" rel="nofollow" href={`https://book.korets.net/${v.calLink}`} style="position: absolute; right: 22px; bottom: 16px; font-size: 13px; color: #8B84A8">Open booking page ↗</a>
     </section>
   </div>
 

@@ -8,8 +8,8 @@ import CookieConsent from '../components/CookieConsent.astro';
 import { person, website } from '../data/person';
 import comparisonAnalytics from '../scripts/comparison-analytics.js?raw';
 import { GA_ID } from '../data/site';
-interface Props { current?: string; bare?: boolean; title: string; description: string; path: string; image?: string; imageAlt?: string; noindex?: boolean; type?: string; jsonld?: string; graph?: object[] }
-const { current = '', bare = false, title, description, path, image = '/img/og-default.jpg?v=2', imageAlt = 'Yaro Korets — Forward Deployed Engineer, Los Angeles', noindex = false, type = 'website', jsonld, graph = [] } = Astro.props;
+interface Props { current?: string; bare?: boolean; title: string; description: string; path: string; image?: string; imageAlt?: string; noindex?: boolean; langs?: ('en' | 'uk' | 'ru')[]; enHref?: string; type?: string; jsonld?: string; graph?: object[] }
+const { current = '', bare = false, title, description, path, image = '/img/og-default.jpg?v=2', imageAlt = 'Yaro Korets — Forward Deployed Engineer, Los Angeles', noindex = false, langs = ['en', 'uk', 'ru'], enHref, type = 'website', jsonld, graph = [] } = Astro.props;
 // Every page carries the same Person and WebSite entities, plus anything page-specific.
 const siteGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [person, website, ...graph] });
 const canonical = new URL(path, Astro.site).href;
@@ -24,10 +24,10 @@ const img = new URL(image, Astro.site).href;
   <meta name="description" content={description}>
   <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'}>
   <link rel="canonical" href={canonical}>
-  <link rel="alternate" hreflang="en" href={canonical}>
-  <link rel="alternate" hreflang="uk" href={new URL('/uk' + new URL(canonical).pathname, Astro.site).href}>
-  <link rel="alternate" hreflang="ru" href={new URL('/ru' + new URL(canonical).pathname, Astro.site).href}>
-  <link rel="alternate" hreflang="x-default" href={canonical}>
+  {!noindex && langs.includes('en') && <link rel="alternate" hreflang="en" href={canonical} />}
+  {!noindex && langs.includes('uk') && <link rel="alternate" hreflang="uk" href={new URL('/uk' + new URL(canonical).pathname, Astro.site).href} />}
+  {!noindex && langs.includes('ru') && <link rel="alternate" hreflang="ru" href={new URL('/ru' + new URL(canonical).pathname, Astro.site).href} />}
+  {!noindex && langs.includes('en') && <link rel="alternate" hreflang="x-default" href={canonical} />}
   <link rel="alternate" type="application/rss+xml" title="Yaro Korets — Writing" href="/writing/feed.xml">
   <meta name="theme-color" content="#0B0A12">
   <meta property="og:type" content={type}>
@@ -72,7 +72,7 @@ const img = new URL(image, Astro.site).href;
   <slot name="head" />
 </head>
 <body>
-  {!bare && <SiteHeader current={current} />}
+  {!bare && <SiteHeader current={current} enHref={enHref} />}
   <main id="main"><slot /></main>
   {!bare && <SiteFooter />}
   <CookieConsent />

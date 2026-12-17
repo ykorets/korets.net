@@ -1,13 +1,13 @@
 ---
 import { SOCIAL, SOCIAL_LINKS } from '../data/site';
-interface Props { current?: string }
-const { current = '' } = Astro.props;
+interface Props { current?: string; enHref?: string }
+const { current = '', enHref } = Astro.props;
 // Language switcher. English is the source; scripts/i18n.py builds /uk/ and /ru/ and marks the current one.
 const here = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.') ? Astro.url.pathname : Astro.url.pathname + '/';
 const langs = [
-  { code: 'en', label: 'EN', name: 'English', href: here },
-  { code: 'uk', label: 'UA', name: 'Українська', href: '/uk' + here },
-  { code: 'ru', label: 'RU', name: 'Русский', href: '/ru' + here },
+  { code: 'en', label: 'EN', name: 'English', href: enHref ?? here, fallback: Boolean(enHref) },
+  { code: 'uk', label: 'UA', name: 'Українська', href: '/uk' + here, fallback: false },
+  { code: 'ru', label: 'RU', name: 'Русский', href: '/ru' + here, fallback: false },
 ];
 const links = [
   { label: 'Work with me', href: '/ai-implementation/' },
@@ -30,7 +30,7 @@ const links = [
         ? <a class="sh-cta" href="#consult-book" data-only-lang="ru uk">Choose a time</a>
         : <a class="sh-cta" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>}
     </nav>
-    <div class="sh-lang" translate="no">{langs.map((l) => <a href={l.href} data-lang={l.code} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.code === 'en' ? 'true' : undefined}>{l.label}</a>)}</div>
+    <div class="sh-lang" translate="no">{langs.map((l) => <a href={l.href} data-lang={l.code} hreflang={l.fallback ? undefined : l.code} lang={l.code} title={l.name} aria-current={l.code === 'en' ? 'true' : undefined}>{l.label}</a>)}</div>
     <button class="sh-burger" type="button" aria-label="Open menu" data-close-label="Close menu" aria-expanded="false" aria-controls="sh-menu" data-burger>
       <span></span><span></span>
     </button>

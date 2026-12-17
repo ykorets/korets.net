@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /cdn-cgi/
 
 Sitemap: https://korets.net/sitemap.xml

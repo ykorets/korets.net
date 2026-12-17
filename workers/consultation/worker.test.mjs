@@ -279,6 +279,7 @@ test('full lifecycle: 60m slots from 15m schedule -> 1/day checkout hold -> sign
   // 1. GET /slots filters out isolated 15m slot and returns only genuine 60m window 17:00Z
   const slotsRes = await handler(new Request('https://korets.net/api/consultation/slots'), env);
   assert.equal(slotsRes.status, 200);
+  assert.equal(slotsRes.headers.get('X-Robots-Tag'), 'noindex, nofollow');
   const slotsBody = await slotsRes.json();
   assert.equal(slotsBody.days.length, 1);
   assert.equal(slotsBody.days[0].date, '2026-12-16');

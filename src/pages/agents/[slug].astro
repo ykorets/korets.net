@@ -36,7 +36,7 @@ const graph = [
 <ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} launches at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will email you when the hosted version is ready. ${isOscar ? `The planned price is ${price}.` : `Planned price: ${price}.`}`}>
   <Fragment slot="ctas">
     {isOscar ? (
-      <div id="waitlist"><a class="sv-cta" href={joinPath}>Join the Oscar waitlist</a></div>
+      <div id="waitlist"><a class="sv-cta" rel="nofollow" href={joinPath}>Join the Oscar waitlist</a></div>
     ) : (
       <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} platforms={a.platforms} budgetSteps={a.budgetSteps} />
     )}
@@ -57,7 +57,7 @@ const graph = [
       <h2 id="demo-h">{a.demo.title}</h2>
       <p class="sv-intro">{a.demo.text}</p>
       <div class="ag-demo">
-        <div class="ag-demo-bar"><span></span><span></span><span></span><b>{a.name} dashboard · demo data</b><a href={a.demo.src} target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="ag-demo-bar"><span></span><span></span><span></span><b>{a.name} dashboard · demo data</b><a href={a.demo.src} target="_blank" rel="noopener nofollow">Open full screen ↗</a></div>
         <iframe src={a.demo.src} title={`${a.name} dashboard demo with synthetic data`} loading="lazy"></iframe>
       </div>
       <ul class="ag-demo-points">{a.demo.points.map((pt) => <li>{pt}</li>)}</ul>

@@ -17,6 +17,7 @@ node --test workers/consultation/worker.test.mjs
 python3 -m unittest discover -s scripts -p 'test_robots_parity.py'
 python3 scripts/build_site.py
 python3 scripts/check_comparisons.py
+python3 scripts/check_seo_indexing.py
 node --test scripts/test-comparison-analytics.mjs
 if [ "$mode" = full ]; then
   : # Quick already includes the complete source validation for this site.
