@@ -27,3 +27,11 @@
 
 /writing/feed.xml
   X-Robots-Tag: noindex, follow
+
+# Temporary owner-approved Oscar app mockup (2026-12-23), sample data only. Remove after review.
+/oscar-app-3c0971391f8d8c28452e599f/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY

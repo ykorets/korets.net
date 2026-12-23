@@ -165,5 +165,10 @@
   "cpa/data/founder-context.json",
   "cpa/data/evidence-map.json",
   "cpa/data/research-context.json",
-  "cpa/data/research-notes.md"
+  "cpa/data/research-notes.md",
+  "oscar-app-3c0971391f8d8c28452e599f/icon-180.png",
+  "oscar-app-3c0971391f8d8c28452e599f/icon-512.png",
+  "oscar-app-3c0971391f8d8c28452e599f/index.html",
+  "oscar-app-3c0971391f8d8c28452e599f/manifest.webmanifest",
+  "oscar-app-3c0971391f8d8c28452e599f/sw.js"
 ]
