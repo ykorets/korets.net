@@ -35,3 +35,10 @@
 /fb/ /uk/start/?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
 /x/ /?utm_source=x&utm_medium=social&utm_campaign=bio 302
 /in/ /?utm_source=linkedin&utm_medium=social&utm_campaign=bio 302
+# English profiles: same networks, English start page, counted apart from the Russian ones.
+/ig-en /start/?utm_source=instagram-en&utm_medium=social&utm_campaign=bio 302
+/yt-en /start/?utm_source=youtube-en&utm_medium=social&utm_campaign=bio 302
+/tt-en /start/?utm_source=tiktok-en&utm_medium=social&utm_campaign=bio 302
+/ig-en/ /start/?utm_source=instagram-en&utm_medium=social&utm_campaign=bio 302
+/yt-en/ /start/?utm_source=youtube-en&utm_medium=social&utm_campaign=bio 302
+/tt-en/ /start/?utm_source=tiktok-en&utm_medium=social&utm_campaign=bio 302

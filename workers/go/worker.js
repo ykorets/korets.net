@@ -8,8 +8,9 @@
 // It has no public URL and returns aggregates only: never an email address or a note.
 import { WorkerEntrypoint } from 'cloudflare:workers';
 
-const SLUGS = ['ig', 'th', 'yt', 'tt', 'fb', 'x', 'in'];
-const CHANNELS = { ig: 'instagram', th: 'threads', yt: 'youtube', tt: 'tiktok', fb: 'facebook', x: 'x', in: 'linkedin' };
+const SLUGS = ['ig', 'th', 'yt', 'tt', 'fb', 'x', 'in', 'ig-en', 'yt-en', 'tt-en'];
+const CHANNELS = { ig: 'instagram', th: 'threads', yt: 'youtube', tt: 'tiktok', fb: 'facebook', x: 'x', in: 'linkedin',
+  'ig-en': 'instagram-en', 'yt-en': 'youtube-en', 'tt-en': 'tiktok-en' };
 // Link previews and crawlers fetch the link too; they are counted separately.
 const BOT = /bot\b|bot\/|crawl|spider|facebookexternalhit|facebookcatalog|whatsapp|embedly|preview|curl|wget|python|headless|go-http|okhttp/i;
 const laDay = (date = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(date);
