@@ -32,7 +32,7 @@ const graph = [
 ---
 <Base title={a.metaTitle} description={a.metaDescription} path={path} current="AI Agents" graph={graph}>
 <div class="ag" style={`--sig:${a.color}`}>
-<ServicePage eyebrow={`${a.name} · ${a.role}`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={a.solo ? `Get ${a.name} with Growth Control Solo.` : 'Need email outreach?'} ctaText={a.solo ? `One client database and a team of agents for a one-person business. ${SOLO_PRICE}. Joining the pilot list is free.` : 'Tell me who you sell to. I will tell you where an agent fits and where it does not.'}>
+<ServicePage eyebrow={`${a.name} · ${a.role}`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`Get ${a.name} with Growth Control Solo.`} ctaText={`One client database and a team of agents for a one-person business. ${SOLO_PRICE}. Joining the pilot list is free.`}>
   <Fragment slot="ctas">
     <SoloJoin agent={a} />
     <div class="ag-portrait" aria-hidden="true" set:html={a.svg} />
@@ -98,18 +98,16 @@ const graph = [
     <script>import '../../scripts/oscar-preview.js';</script>
   )}
 
-  {a.solo && (
-    <section class="sv-sec" aria-labelledby="how-h">
-      <h2 id="how-h">How you get {a.name}</h2>
-      <ol class="sv-steps">
-        <li><strong>1. Join the pilot list</strong><span>Tell me about your business on gcsolo.com. It is free, and I will email you if it fits the pilot.</span></li>
-        <li><strong>2. Do the interview</strong><span>We go through your services, prices and rules on a call. Your setup is built from your answers.</span></li>
-        <li><strong>3. Connect your AI assistant</strong><span>Claude, ChatGPT or Muse. You approve the access and set what needs your approval.</span></li>
-        <li><strong>4. Talk to it</strong><span>Ask for a report or give a task in plain language, by text or by voice.</span></li>
-      </ol>
-      <span class="sv-note">I will onboard the first 100 clients myself.</span>
-    </section>
-  )}
+  <section class="sv-sec" aria-labelledby="how-h">
+    <h2 id="how-h">How you get {a.name}</h2>
+    <ol class="sv-steps">
+      <li><strong>1. Join the pilot list</strong><span>Tell me about your business on gcsolo.com. It is free, and I will email you if it fits the pilot.</span></li>
+      <li><strong>2. Do the interview</strong><span>We go through your services, prices and rules on a call. Your setup is built from your answers.</span></li>
+      <li><strong>3. Connect your AI assistant</strong><span>Claude, ChatGPT or Muse. You approve the access and set what needs your approval.</span></li>
+      <li><strong>4. Talk to it</strong><span>Ask for a report or give a task in plain language, by text or by voice.</span></li>
+    </ol>
+    <span class="sv-note">I will onboard the first 100 clients myself.</span>
+  </section>
 
   <section class="sv-sec" aria-labelledby="status-h">
     <h2 id="status-h">Where it stands today</h2>
@@ -129,14 +127,7 @@ const graph = [
     </div>
   </section>
 
-  <Fragment slot="final">
-    {a.solo ? <a class="sv-cta" data-solo={a.slug} href={soloLink(a.slug)}>Join the pilot list</a> : (
-      <>
-        <a class="sv-cta" href="/#book" data-only-lang="en">Book a call</a>
-        <a class="sv-cta" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>
-      </>
-    )}
-  </Fragment>
+  <a slot="final" class="sv-cta" data-solo={a.slug} href={soloLink(a.slug)}>Join the pilot list</a>
 </ServicePage>
 </div>
 </Base>

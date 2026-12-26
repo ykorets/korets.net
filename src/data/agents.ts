@@ -8,8 +8,8 @@ export interface Agent {
   metaTitle: string; metaDescription: string;
   does: { tag: string; title: string; points: string[] }[];
   today: string; notYet: string; fits: string;
-  // How the agent is offered in Growth Control Solo; null = not part of it.
-  solo: { status: 'included' | 'addon'; text: string } | null;
+  // How the agent is offered in Growth Control Solo.
+  solo: { status: 'included' | 'addon'; text: string };
   // A live demo of the agent's own interface, running on synthetic data.
   demo?: { src: string; title: string; text: string; points: string[] };
   // An illustrated conversation: how the agent answers inside the customer's own AI chat.
@@ -19,13 +19,11 @@ export interface Agent {
 }
 
 // Every agent is offered as part of Growth Control Solo, not on its own (src/data/solo.ts).
-const shared = (a: { name: string; solo: Agent['solo'] }) => a.solo ? [
+const shared = (a: { name: string; solo: Agent['solo'] }) => [
   { q: `How do I get ${a.name}?`, a: `I offer ${a.name} only as part of Growth Control Solo. ${a.solo.text}` },
   { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Five agents and your website are included. Add-ons will be priced separately. Joining the pilot list is free, and no card is needed.` },
   { q: 'When can I start?', a: 'Not yet. I am checking demand before building the full version. Join the pilot list, and I will email you if your business fits the pilot.' },
   { q: 'How do I use it?', a: 'You connect your own AI assistant, such as Claude, ChatGPT or Muse, and talk to it in plain language, by text or by voice. We set it up together on a call.' },
-] : [
-  { q: `Can I get ${a.name} now?`, a: `Not yet. ${a.name} is not part of Growth Control Solo, and there is no separate sign-up. If you need outreach for your company, tell me about it on a call.` },
 ];
 const owner = (name: string) => ({ q: 'Who is behind it?', a: `I am Yaro Korets. ${name} is one of the agents that run my own companies.` });
 
@@ -72,25 +70,25 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     ],
   },
   {
-    slug: 'marco', name: 'Marco', role: 'Email outreach agent',
-    solo: null,
-    short: 'Sets up the sending side, finds companies with a reason to talk now, writes short emails and sorts the replies.',
-    title: 'An email outreach agent that starts with', titleAccent: 'deliverability.',
-    lead: 'Marco sets up and watches the sending side first, then finds companies with a reason to talk now, writes a short email in your voice and sorts the replies. It runs outreach for my own companies.',
-    metaTitle: 'Marco: email outreach AI agent for Claude and ChatGPT | Yaro Korets',
-    metaDescription: 'Marco is an AI agent for B2B email outreach: sender health first, signal-based prospecting, short emails in your voice, reply triage. It runs outreach for my own companies.',
+    slug: 'marco', name: 'Marco', role: 'Partner outreach agent',
+    solo: { status: 'addon', text: 'Marco is planned as an add-on. Its price is not set yet.' },
+    short: 'Finds partners who can send you clients, writes to them in your voice and hands you the replies.',
+    title: 'An agent that finds partners who', titleAccent: 'send you clients.',
+    lead: 'A wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.',
+    metaTitle: 'Marco: AI agent that finds referral partners | Yaro Korets',
+    metaDescription: 'Marco is an AI agent that finds businesses that can send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.',
     does: [
-      { tag: 'SENDING', title: 'Sender health first', points: ['Sending domains, SPF, DKIM, DMARC and mailboxes', 'Warm-up, placement tests and per-mailbox limits', 'No campaign starts until the senders pass'] },
-      { tag: 'TARGETS', title: 'Who and when', points: ['Looks for a change in a company that gives a reason to write now', 'Scores prospects and removes duplicates before research', 'Invalid and unknown addresses are removed before sending'] },
-      { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Researches the company before writing', 'First email plus follow-up touches', 'Facts, prices and answers to objections wait for your approval'] },
+      { tag: 'PARTNERS', title: 'Finds who to write to', points: ['Looks for local businesses that serve the same clients you do', 'Photographers: planners, venues, makeup artists', 'Rentals: event agencies, caterers, venues'] },
+      { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Reads about each business before writing', 'One email and a gentle follow-up', 'You approve every email before it goes out'] },
       { tag: 'REPLIES', title: 'Reply triage', points: ['Reads replies and flags the interested ones', 'Interested: the conversation is handed to you', 'Not interested: removed from the list'] },
+      { tag: 'SENDING', title: 'Protects your email', points: ['Sends from a separate domain, not your main one', 'Warm-up and small daily limits', 'Invalid and unknown addresses are removed before sending'] },
     ],
-    today: 'Marco runs email outreach for my own companies today.',
-    notYet: 'Marco is not a bulk mailer. It sends in small daily volumes per mailbox and removes invalid and unknown addresses before sending.',
-    fits: 'B2B companies where one new client is worth real money and the owner or a small sales team does the selling.',
+    today: 'Today Marco runs business email outreach for my own companies. Partner search for one-person businesses is planned on the same base.',
+    notYet: 'Marco does not write to private individuals and does not send bulk mail. It writes only to businesses, a few at a time.',
+    fits: 'People whose clients come through other businesses: photographers, event and rental services, and others who live on referrals.',
     faqs: [
-      { q: 'Will Marco send from my main domain?', a: 'No. Outreach is sent from separate sending domains set up for it, so your main domain’s reputation is not at risk.' },
-      { q: 'Does Marco answer prospects by itself?', a: 'It sorts replies and prepares answers. Anything that states a fact, a price or a promise waits for your approval.' },
+      { q: 'Will Marco send from my main domain?', a: 'No. Outreach is sent from a separate domain set up for it, so your main domain’s reputation is not at risk.' },
+      { q: 'Does Marco answer partners by itself?', a: 'It sorts replies and prepares answers. Anything that states a fact, a price or a promise waits for your approval.' },
     ],
   },
   {
