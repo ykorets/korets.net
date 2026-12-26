@@ -21,7 +21,7 @@ export interface Agent {
 // Every agent is offered as part of Growth Control Solo, not on its own (src/data/solo.ts).
 const shared = (a: { name: string; solo: Agent['solo'] }) => [
   { q: `How do I get ${a.name}?`, a: `I offer ${a.name} only as part of Growth Control Solo. ${a.solo.text}` },
-  { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Five agents and your website are included. Add-ons will be priced separately. Joining the pilot list is free, and no card is needed.` },
+  { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Five agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.` },
   { q: 'When can I start?', a: 'Not yet. I am checking demand before building the full version. Join the pilot list, and I will email you if your business fits the pilot.' },
   { q: 'How do I use it?', a: 'You connect your own AI assistant, such as Claude, ChatGPT or Muse, and talk to it in plain language, by text or by voice. We set it up together on a call.' },
 ];
@@ -71,7 +71,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'marco', name: 'Marco', role: 'Partner outreach agent',
-    solo: { status: 'addon', text: 'Marco is planned as an add-on. Its price is not set yet.' },
+    solo: { status: 'addon', text: 'Marco is planned as an add-on for $50 a month, for up to 30 new partners a month.' },
     short: 'Finds partners who can send you clients, writes to them in your voice and hands you the replies.',
     title: 'An agent that finds partners who', titleAccent: 'send you clients.',
     lead: 'A wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.',
@@ -115,7 +115,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'oscar', name: 'Oscar', role: 'Social media agent',
-    solo: { status: 'addon', text: 'Oscar is planned as an add-on. Its price is not set yet.' },
+    solo: { status: 'addon', text: 'Oscar is planned as an add-on for $100 a month.' },
     short: 'Plans your content, writes the posts, publishes them to your channels and learns from the results.',
     title: 'A social media agent that plans, writes and', titleAccent: 'publishes.',
     lead: 'Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it.',
