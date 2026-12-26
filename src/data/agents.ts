@@ -71,12 +71,12 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'marco', name: 'Marco', role: 'Partner outreach agent',
-    solo: { status: 'addon', text: 'Marco is planned as an add-on for $59 a month, for up to 1,000 emails a month, follow-ups included.' },
-    short: 'Finds partners who can send you clients, writes to them in your voice and hands you the replies.',
-    title: 'An agent that finds partners who', titleAccent: 'send you clients.',
-    lead: 'A wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.',
+    solo: { status: 'addon', text: 'Marco is planned as an add-on for $59 a month, for up to 300 emails a month, follow-ups included.' },
+    short: 'Finds businesses that could send you clients, writes to them in your voice and hands you the replies.',
+    title: 'An agent that writes to businesses that', titleAccent: 'could send you clients.',
+    lead: 'A good wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.',
     metaTitle: 'Marco: AI agent that finds referral partners | Yaro Korets',
-    metaDescription: 'Marco is an AI agent that finds businesses that can send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.',
+    metaDescription: 'Marco is an AI agent that finds businesses that could send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.',
     does: [
       { tag: 'PARTNERS', title: 'Finds who to write to', points: ['Looks for local businesses that serve the same clients you do', 'Photographers: planners, venues, makeup artists', 'Rentals: event agencies, caterers, venues'] },
       { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Reads about each business before writing', 'One email and a gentle follow-up', 'You agree on the message once, Marco does the rest'] },
@@ -87,6 +87,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     notYet: 'Marco does not write to private individuals, only to businesses in your niche, and each email is personal. It starts small: the first weeks go into warming up the sending domain.',
     fits: 'People whose clients come through other businesses: photographers, event and rental services, and others who live on referrals.',
     faqs: [
+      { q: 'Does Marco guarantee partners?', a: 'No. Marco does the work: finds suitable businesses, writes to each one personally and hands you the replies. Whether a partnership starts depends on them and on your offer.' },
       { q: 'Will Marco send from my main domain?', a: 'No. Outreach is sent from a separate domain set up for it, so your main domain’s reputation is not at risk.' },
       { q: 'Does Marco answer partners by itself?', a: 'It sorts replies and prepares answers. Anything that states a fact, a price or a promise waits for your approval.' },
     ],

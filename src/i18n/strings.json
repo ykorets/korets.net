@@ -495,8 +495,8 @@
   "en": "Marco",
   "page": "/agents/figaro/"
  },
- "2744d26b": {
-  "en": "Finds partners who can send you clients, writes to them in your voice and hands you the replies.",
+ "c5179baf": {
+  "en": "Finds businesses that could send you clients, writes to them in your voice and hands you the replies.",
   "page": "/agents/figaro/"
  },
  "1eeca8c0": {
@@ -943,24 +943,24 @@
   "en": "Marco: AI agent that finds referral partners | Yaro Korets",
   "page": "/agents/marco/"
  },
- "839ee97c": {
-  "en": "Marco is an AI agent that finds businesses that can send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.",
+ "94a6ee71": {
+  "en": "Marco is an AI agent that finds businesses that could send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.",
   "page": "/agents/marco/"
  },
  "70467b30": {
   "en": "Marco · Partner outreach agent",
   "page": "/agents/marco/"
  },
- "322f9168": {
-  "en": "An agent that finds partners who <1>send you clients.</1>",
+ "b38b0622": {
+  "en": "An agent that writes to businesses that <1>could send you clients.</1>",
   "page": "/agents/marco/"
  },
- "91d03ac3": {
-  "en": "A wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.",
+ "53480720": {
+  "en": "A good wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.",
   "page": "/agents/marco/"
  },
- "fc5f045c": {
-  "en": "Marco is planned as an add-on for $59 a month, for up to 1,000 emails a month, follow-ups included.",
+ "fd9f6b8c": {
+  "en": "Marco is planned as an add-on for $59 a month, for up to 300 emails a month, follow-ups included.",
   "page": "/agents/marco/"
  },
  "6c5caa10": {
@@ -1071,8 +1071,16 @@
   "en": "How do I get Marco?",
   "page": "/agents/marco/"
  },
- "0b66df62": {
-  "en": "I offer Marco only as part of Growth Control Solo. Marco is planned as an add-on for $59 a month, for up to 1,000 emails a month, follow-ups included.",
+ "f9acfbef": {
+  "en": "I offer Marco only as part of Growth Control Solo. Marco is planned as an add-on for $59 a month, for up to 300 emails a month, follow-ups included.",
+  "page": "/agents/marco/"
+ },
+ "26f2e03d": {
+  "en": "Does Marco guarantee partners?",
+  "page": "/agents/marco/"
+ },
+ "ff3a5871": {
+  "en": "No. Marco does the work: finds suitable businesses, writes to each one personally and hands you the replies. Whether a partnership starts depends on them and on your offer.",
   "page": "/agents/marco/"
  },
  "67f954a3": {
@@ -4831,8 +4839,8 @@
   "en": "Sends your contracts for signature and tracks who signed",
   "page": "/start/"
  },
- "d387e13d": {
-  "en": "Planned as add-ons: social media for $99 a month, finding partners for $59 a month, and search. An agent for finances is in development. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.",
+ "56621e9f": {
+  "en": "Planned as add-ons: social media for $99 a month, emails to potential partners for $59 a month, and search. An agent for finances is in development. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.",
   "page": "/start/"
  },
  "33cdd09e": {
