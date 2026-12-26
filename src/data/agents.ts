@@ -79,7 +79,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     metaDescription: 'Marco is an AI agent that finds businesses that can send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.',
     does: [
       { tag: 'PARTNERS', title: 'Finds who to write to', points: ['Looks for local businesses that serve the same clients you do', 'Photographers: planners, venues, makeup artists', 'Rentals: event agencies, caterers, venues'] },
-      { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Reads about each business before writing', 'One email and a gentle follow-up', 'You approve every email before it goes out'] },
+      { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Reads about each business before writing', 'One email and a gentle follow-up', 'You agree on the message once, Marco does the rest'] },
       { tag: 'REPLIES', title: 'Reply triage', points: ['Reads replies and flags the interested ones', 'Interested: the conversation is handed to you', 'Not interested: removed from the list'] },
       { tag: 'SENDING', title: 'Protects your email', points: ['Sends from a separate domain, not your main one', 'Warm-up and small daily limits', 'Invalid and unknown addresses are removed before sending'] },
     ],
