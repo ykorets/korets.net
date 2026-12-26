@@ -88,6 +88,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     fits: 'People whose clients come through other businesses: photographers, event and rental services, and others who live on referrals.',
     faqs: [
       { q: 'Does Marco guarantee partners?', a: 'No. Marco does the work: finds suitable businesses, writes to each one personally and hands you the replies. Whether a partnership starts depends on them and on your offer.' },
+      { q: 'Can I turn Marco on and off?', a: 'Yes. Marco works best in waves: turn it on before your season, and turn it off when you have enough conversations. You pay only for the months it is on. Start a few weeks early, because the sending domain needs time to warm up.' },
       { q: 'Will Marco send from my main domain?', a: 'No. Outreach is sent from a separate domain set up for it, so your main domain’s reputation is not at risk.' },
       { q: 'Does Marco answer partners by itself?', a: 'It sorts replies and prepares answers. Anything that states a fact, a price or a promise waits for your approval.' },
     ],
