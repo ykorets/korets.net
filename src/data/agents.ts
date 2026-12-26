@@ -71,7 +71,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'marco', name: 'Marco', role: 'Partner outreach agent',
-    solo: { status: 'addon', text: 'Marco is planned as an add-on for $59 a month, for up to 30 new partners a month.' },
+    solo: { status: 'addon', text: 'Marco is planned as an add-on for $59 a month, for up to 1,000 emails a month, follow-ups included.' },
     short: 'Finds partners who can send you clients, writes to them in your voice and hands you the replies.',
     title: 'An agent that finds partners who', titleAccent: 'send you clients.',
     lead: 'A wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.',
@@ -81,10 +81,10 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
       { tag: 'PARTNERS', title: 'Finds who to write to', points: ['Looks for local businesses that serve the same clients you do', 'Photographers: planners, venues, makeup artists', 'Rentals: event agencies, caterers, venues'] },
       { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Reads about each business before writing', 'One email and a gentle follow-up', 'You agree on the message once, Marco does the rest'] },
       { tag: 'REPLIES', title: 'Reply triage', points: ['Reads replies and flags the interested ones', 'Interested: the conversation is handed to you', 'Not interested: removed from the list'] },
-      { tag: 'SENDING', title: 'Protects your email', points: ['Sends from a separate domain, not your main one', 'Warm-up and small daily limits', 'Invalid and unknown addresses are removed before sending'] },
+      { tag: 'SENDING', title: 'Protects your email', points: ['Sends from a separate domain, not your main one', 'Warm-up first, then a steady daily volume', 'Invalid and unknown addresses are removed before sending'] },
     ],
     today: 'Today Marco runs business email outreach for my own companies. Partner search for one-person businesses is planned on the same base.',
-    notYet: 'Marco does not write to private individuals and does not send bulk mail. It writes only to businesses, a few at a time.',
+    notYet: 'Marco does not write to private individuals, only to businesses in your niche, and each email is personal. It starts small: the first weeks go into warming up the sending domain.',
     fits: 'People whose clients come through other businesses: photographers, event and rental services, and others who live on referrals.',
     faqs: [
       { q: 'Will Marco send from my main domain?', a: 'No. Outreach is sent from a separate domain set up for it, so your main domain’s reputation is not at risk.' },
