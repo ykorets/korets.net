@@ -9,7 +9,7 @@ const graph = [
   breadcrumbs([['Home', '/'], ['AI agents', '/agents/']]),
 ];
 ---
-<Base title="AI agents you run from Claude or ChatGPT | Yaro Korets" description="Hunter, Figaro and Oscar run my own companies. I offer them to one-person businesses through Growth Control Solo, with one client database for all of them." path="/agents/" current="AI Agents" graph={graph}>
+<Base title="AI agents you run from Claude or ChatGPT | Yaro Korets" description="Hunter, Figaro, Oscar and Marco run my own companies. I offer them to one-person businesses through Growth Control Solo, with one client database for all of them." path="/agents/" current="AI Agents" graph={graph}>
 <div class="sv agi">
   <section class="sv-head">
     <div aria-hidden="true" class="sv-glow"></div>
@@ -32,7 +32,7 @@ const graph = [
           <span class="sv-tag">{a.role.toUpperCase()}</span>
           <h2 class="agi-name">{a.name}</h2>
           <p>{a.short}</p>
-          <span class="agi-solo">{a.solo ? (a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo') : 'Not in Growth Control Solo yet'}</span>
+          <span class="agi-solo">{a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo'}</span>
           <a class="sv-ghost agi-cta" href={`/agents/${a.slug}/`}>About {a.name}</a>
         </article>
       ))}

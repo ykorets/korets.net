@@ -487,16 +487,16 @@
   "en": "About Hunter →",
   "page": "/agents/figaro/"
  },
- "38dac276": {
-  "en": "EMAIL OUTREACH AGENT",
+ "6fd8d024": {
+  "en": "PARTNER OUTREACH AGENT",
   "page": "/agents/figaro/"
  },
  "bf38aa53": {
   "en": "Marco",
   "page": "/agents/figaro/"
  },
- "743c443f": {
-  "en": "Sets up the sending side, finds companies with a reason to talk now, writes short emails and sorts the replies.",
+ "2744d26b": {
+  "en": "Finds partners who can send you clients, writes to them in your voice and hands you the replies.",
   "page": "/agents/figaro/"
  },
  "1eeca8c0": {
@@ -891,8 +891,8 @@
   "en": "AI agents you run from Claude or ChatGPT | Yaro Korets",
   "page": "/agents/"
  },
- "068f10b0": {
-  "en": "Hunter, Figaro and Oscar run my own companies. I offer them to one-person businesses through Growth Control Solo, with one client database for all of them.",
+ "2d579a70": {
+  "en": "Hunter, Figaro, Oscar and Marco run my own companies. I offer them to one-person businesses through Growth Control Solo, with one client database for all of them.",
   "page": "/agents/"
  },
  "64acf7e2": {
@@ -919,8 +919,8 @@
   "en": "About Hunter",
   "page": "/agents/"
  },
- "6a45a829": {
-  "en": "Not in Growth Control Solo yet",
+ "c6850be1": {
+  "en": "Add-on in Growth Control Solo",
   "page": "/agents/"
  },
  "437e57eb": {
@@ -931,10 +931,6 @@
   "en": "About Figaro",
   "page": "/agents/"
  },
- "c6850be1": {
-  "en": "Add-on in Growth Control Solo",
-  "page": "/agents/"
- },
  "52dfbeee": {
   "en": "About Oscar",
   "page": "/agents/"
@@ -943,72 +939,52 @@
   "en": "These agents run my own companies first. The full Growth Control Solo team is on <1>gcsolo.com</1>.",
   "page": "/agents/"
  },
- "f84943ba": {
-  "en": "Marco: email outreach AI agent for Claude and ChatGPT | Yaro Korets",
+ "baa49fa4": {
+  "en": "Marco: AI agent that finds referral partners | Yaro Korets",
   "page": "/agents/marco/"
  },
- "57397aa6": {
-  "en": "Marco is an AI agent for B2B email outreach: sender health first, signal-based prospecting, short emails in your voice, reply triage. It runs outreach for my own companies.",
+ "839ee97c": {
+  "en": "Marco is an AI agent that finds businesses that can send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.",
   "page": "/agents/marco/"
  },
- "9928976c": {
-  "en": "Marco · Email outreach agent",
+ "70467b30": {
+  "en": "Marco · Partner outreach agent",
   "page": "/agents/marco/"
  },
- "f8dde4d6": {
-  "en": "An email outreach agent that starts with <1>deliverability.</1>",
+ "322f9168": {
+  "en": "An agent that finds partners who <1>send you clients.</1>",
   "page": "/agents/marco/"
  },
- "44dc9011": {
-  "en": "Marco sets up and watches the sending side first, then finds companies with a reason to talk now, writes a short email in your voice and sorts the replies. It runs outreach for my own companies.",
+ "91d03ac3": {
+  "en": "A wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.",
   "page": "/agents/marco/"
  },
- "2e655b4a": {
-  "en": "There is no separate sign-up for Marco. If you need email outreach for your company, tell me about it.",
+ "3748860e": {
+  "en": "Marco is planned as an add-on. Its price is not set yet.",
   "page": "/agents/marco/"
  },
  "6c5caa10": {
   "en": "What Marco does",
   "page": "/agents/marco/"
  },
- "0a11d16b": {
-  "en": "SENDING",
+ "c4b3ce7b": {
+  "en": "PARTNERS",
   "page": "/agents/marco/"
  },
- "068e60c3": {
-  "en": "Sender health first",
+ "a0fc6400": {
+  "en": "Finds who to write to",
   "page": "/agents/marco/"
  },
- "7c79e91d": {
-  "en": "Sending domains, SPF, DKIM, DMARC and mailboxes",
+ "17a5a3da": {
+  "en": "Looks for local businesses that serve the same clients you do",
   "page": "/agents/marco/"
  },
- "659d650e": {
-  "en": "Warm-up, placement tests and per-mailbox limits",
+ "cb99d289": {
+  "en": "Photographers: planners, venues, makeup artists",
   "page": "/agents/marco/"
  },
- "b15ca85a": {
-  "en": "No campaign starts until the senders pass",
-  "page": "/agents/marco/"
- },
- "4da0e4d4": {
-  "en": "TARGETS",
-  "page": "/agents/marco/"
- },
- "829f8cba": {
-  "en": "Who and when",
-  "page": "/agents/marco/"
- },
- "f86fa972": {
-  "en": "Looks for a change in a company that gives a reason to write now",
-  "page": "/agents/marco/"
- },
- "fab744cb": {
-  "en": "Scores prospects and removes duplicates before research",
-  "page": "/agents/marco/"
- },
- "b75c9023": {
-  "en": "Invalid and unknown addresses are removed before sending",
+ "13050380": {
+  "en": "Rentals: event agencies, caterers, venues",
   "page": "/agents/marco/"
  },
  "cfc6df92": {
@@ -1019,16 +995,16 @@
   "en": "Short emails in your voice",
   "page": "/agents/marco/"
  },
- "869466dd": {
-  "en": "Researches the company before writing",
+ "9616ebee": {
+  "en": "Reads about each business before writing",
   "page": "/agents/marco/"
  },
- "9486fc83": {
-  "en": "First email plus follow-up touches",
+ "228be9e3": {
+  "en": "One email and a gentle follow-up",
   "page": "/agents/marco/"
  },
- "4d903d39": {
-  "en": "Facts, prices and answers to objections wait for your approval",
+ "208aa7a8": {
+  "en": "You approve every email before it goes out",
   "page": "/agents/marco/"
  },
  "7538caa1": {
@@ -1051,40 +1027,64 @@
   "en": "Not interested: removed from the list",
   "page": "/agents/marco/"
  },
- "065b1ac9": {
-  "en": "Marco runs email outreach for my own companies today.",
+ "0a11d16b": {
+  "en": "SENDING",
   "page": "/agents/marco/"
  },
- "7ccf3e09": {
-  "en": "Marco is not a bulk mailer. It sends in small daily volumes per mailbox and removes invalid and unknown addresses before sending.",
+ "1ff2de66": {
+  "en": "Protects your email",
   "page": "/agents/marco/"
  },
- "324e9ee2": {
-  "en": "B2B companies where one new client is worth real money and the owner or a small sales team does the selling.",
+ "ea1aa188": {
+  "en": "Sends from a separate domain, not your main one",
+  "page": "/agents/marco/"
+ },
+ "ddb4b2b4": {
+  "en": "Warm-up and small daily limits",
+  "page": "/agents/marco/"
+ },
+ "b75c9023": {
+  "en": "Invalid and unknown addresses are removed before sending",
+  "page": "/agents/marco/"
+ },
+ "f34ffc3c": {
+  "en": "How you get Marco",
+  "page": "/agents/marco/"
+ },
+ "8e5e3a86": {
+  "en": "Today Marco runs business email outreach for my own companies. Partner search for one-person businesses is planned on the same base.",
+  "page": "/agents/marco/"
+ },
+ "c28379b0": {
+  "en": "Marco does not write to private individuals and does not send bulk mail. It writes only to businesses, a few at a time.",
+  "page": "/agents/marco/"
+ },
+ "ffb60df0": {
+  "en": "People whose clients come through other businesses: photographers, event and rental services, and others who live on referrals.",
   "page": "/agents/marco/"
  },
  "e25d0296": {
   "en": "Questions about Marco",
   "page": "/agents/marco/"
  },
- "4c3865b5": {
-  "en": "Can I get Marco now?",
+ "6d25a853": {
+  "en": "How do I get Marco?",
   "page": "/agents/marco/"
  },
- "30bef379": {
-  "en": "Not yet. Marco is not part of Growth Control Solo, and there is no separate sign-up. If you need outreach for your company, tell me about it on a call.",
+ "56f9d705": {
+  "en": "I offer Marco only as part of Growth Control Solo. Marco is planned as an add-on. Its price is not set yet.",
   "page": "/agents/marco/"
  },
  "67f954a3": {
   "en": "Will Marco send from my main domain?",
   "page": "/agents/marco/"
  },
- "652ed14c": {
-  "en": "No. Outreach is sent from separate sending domains set up for it, so your main domain’s reputation is not at risk.",
+ "06084698": {
+  "en": "No. Outreach is sent from a separate domain set up for it, so your main domain’s reputation is not at risk.",
   "page": "/agents/marco/"
  },
- "260c388e": {
-  "en": "Does Marco answer prospects by itself?",
+ "df6b7a6a": {
+  "en": "Does Marco answer partners by itself?",
   "page": "/agents/marco/"
  },
  "70c0cbfd": {
@@ -1095,12 +1095,8 @@
   "en": "I am Yaro Korets. Marco is one of the agents that run my own companies.",
   "page": "/agents/marco/"
  },
- "6465d140": {
-  "en": "Need email outreach?",
-  "page": "/agents/marco/"
- },
- "03ab7407": {
-  "en": "Tell me who you sell to. I will tell you where an agent fits and where it does not.",
+ "4da86206": {
+  "en": "Get Marco with Growth Control Solo.",
   "page": "/agents/marco/"
  },
  "bf62d217": {
@@ -4835,8 +4831,8 @@
   "en": "Watches unpaid deposits",
   "page": "/start/"
  },
- "514e3ed7": {
-  "en": "Planned as add-ons: social media, finances, contracts and search. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.",
+ "3682f32f": {
+  "en": "Planned as add-ons: social media, finances, contracts, search and finding partners. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.",
   "page": "/start/"
  },
  "33cdd09e": {

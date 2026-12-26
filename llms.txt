@@ -11,7 +11,7 @@
 - [Growth Control Solo](https://gcsolo.com/): Yaro's CRM and AI agent team for solo service providers, run from Claude, ChatGPT or Muse; $297 for the first 3 months, then $99 a month. Pilot list open.
 - [AI agents](https://korets.net/agents/): agents from Yaro's own companies, offered as part of Growth Control Solo.
 - [Hunter](https://korets.net/agents/hunter/): paid ads agent; researches, builds and manages ad campaigns inside the owner's budgets. Included in Growth Control Solo; review by a top marketer, twice a month, is a $200 a month add-on.
-- [Marco](https://korets.net/agents/marco/): email outreach agent; sender health first, signal-based prospecting, short emails, reply triage. Not part of Growth Control Solo yet.
+- [Marco](https://korets.net/agents/marco/): partner outreach agent; finds businesses that can send clients, writes short personal emails, sorts replies. Planned add-on in Growth Control Solo.
 - [Figaro](https://korets.net/agents/figaro/): lead response agent; answers Yelp, website, call and text inquiries and follows up. Follow-up is included in Growth Control Solo; calls and texts are a planned add-on.
 - [Oscar](https://korets.net/agents/oscar/): social media agent; content plan, posts in the owner's voice, publishing to YouTube, Instagram, TikTok and Facebook, analytics. Planned add-on in Growth Control Solo.
 - [Case study: Stretch Tent](https://korets.net/case/stretch-tent/): an event rental company whose office runs on AI agents; 261 inquiries and $41,250 booked from August to December 6, 2026, only install crews are human (first-party CRM figures).
