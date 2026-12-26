@@ -30,4 +30,3 @@ html[lang="ru"] [data-soc-lang]:not([data-soc-lang~="ru"]){display:none!importan
 
 /* Phones: long words in headlines wrap instead of widening the page. */
 h1,h2,h3{overflow-wrap:break-word}
-@media (max-width:400px){h1{hyphens:auto;-webkit-hyphens:auto}}
