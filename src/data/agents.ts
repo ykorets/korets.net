@@ -32,7 +32,7 @@ const owner = (name: string) => ({ q: 'Who is behind it?', a: `I am Yaro Korets.
 const base: Omit<Agent, 'color' | 'svg'>[] = [
   {
     slug: 'hunter', name: 'Hunter', role: 'Paid ads agent',
-    solo: { status: 'included', text: 'Hunter is included in the plan, and you run it yourself. If you want an experienced marketer to review its work, that is a paid add-on. Your ad budget is paid separately.' },
+    solo: { status: 'included', text: 'Hunter is included in the plan, and you run it yourself. For $200 a month more, a top marketer reviews its work twice a month: approves or rejects each hypothesis and explains why. Your ad budget is paid separately.' },
     short: 'Researches, builds and manages search and social ad campaigns within the budgets you set.',
     title: 'A paid ads agent you run from', titleAccent: 'Claude or ChatGPT.',
     lead: 'Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies.',
