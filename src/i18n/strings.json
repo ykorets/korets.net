@@ -535,8 +535,8 @@
   "en": "What does it cost?",
   "page": "/agents/figaro/"
  },
- "d773ad50": {
-  "en": "Growth Control Solo costs $297 for the first 3 months, then $99 a month. Five agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.",
+ "58a70ed4": {
+  "en": "Growth Control Solo costs $297 for the first 3 months, then $99 a month. Six agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.",
   "page": "/agents/figaro/"
  },
  "d99813ae": {
@@ -911,8 +911,8 @@
   "en": "Each agent does one job. I offer them through Growth Control Solo: one subscription, one client database, and your own Claude, ChatGPT or Muse to run it from.",
   "page": "/agents/"
  },
- "639d8b92": {
-  "en": "$297 for the first 3 months, then $99 a month. Five agents and your website are included. Joining the list is free.",
+ "13f84aa7": {
+  "en": "$297 for the first 3 months, then $99 a month. Six agents and your website are included. Joining the list is free.",
   "page": "/agents/"
  },
  "b657a41f": {
@@ -959,8 +959,8 @@
   "en": "A wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.",
   "page": "/agents/marco/"
  },
- "ca43b020": {
-  "en": "Marco is planned as an add-on for $50 a month, for up to 30 new partners a month.",
+ "5e70d36b": {
+  "en": "Marco is planned as an add-on for $59 a month, for up to 30 new partners a month.",
   "page": "/agents/marco/"
  },
  "6c5caa10": {
@@ -1071,8 +1071,8 @@
   "en": "How do I get Marco?",
   "page": "/agents/marco/"
  },
- "e93661c6": {
-  "en": "I offer Marco only as part of Growth Control Solo. Marco is planned as an add-on for $50 a month, for up to 30 new partners a month.",
+ "9631f922": {
+  "en": "I offer Marco only as part of Growth Control Solo. Marco is planned as an add-on for $59 a month, for up to 30 new partners a month.",
   "page": "/agents/marco/"
  },
  "67f954a3": {
@@ -1119,8 +1119,8 @@
   "en": "Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it.",
   "page": "/agents/oscar/"
  },
- "1ffb299c": {
-  "en": "Oscar is planned as an add-on for $100 a month.",
+ "4fb69a48": {
+  "en": "Oscar is planned as an add-on for $99 a month. It will also come out as a separate mobile app.",
   "page": "/agents/oscar/"
  },
  "f579759e": {
@@ -1353,10 +1353,6 @@
  },
  "98fce3ad": {
   "en": "How do I get Oscar?",
-  "page": "/agents/oscar/"
- },
- "e7fc631d": {
-  "en": "I offer Oscar only as part of Growth Control Solo. Oscar is planned as an add-on for $100 a month.",
   "page": "/agents/oscar/"
  },
  "bb2328e1": {
@@ -4043,8 +4039,8 @@
   "en": "$297 for the first 3 months, then $99 a month",
   "page": "/"
  },
- "2293c1f2": {
-  "en": "Five agents and your website are included.",
+ "cc3a6cd9": {
+  "en": "Six agents and your website are included.",
   "page": "/"
  },
  "946c9605": {
@@ -4803,8 +4799,8 @@
   "en": "$297 for the first 3 months, then $99 a month. The pilot has not started yet. Joining the list is free, no card needed.",
   "page": "/start/"
  },
- "7ff7417a": {
-  "en": "Five agents and your website are in the plan.",
+ "bf5a36a9": {
+  "en": "Six agents and your website are in the plan.",
   "page": "/start/"
  },
  "6e59d455": {
@@ -4831,8 +4827,12 @@
   "en": "Watches unpaid deposits",
   "page": "/start/"
  },
- "10a868e2": {
-  "en": "Planned as add-ons: social media for $100 a month, finding partners for $50 a month, plus finances, contracts and search. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.",
+ "9531a578": {
+  "en": "Sends your contracts for signature and tracks who signed",
+  "page": "/start/"
+ },
+ "d387e13d": {
+  "en": "Planned as add-ons: social media for $99 a month, finding partners for $59 a month, and search. An agent for finances is in development. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.",
   "page": "/start/"
  },
  "33cdd09e": {
