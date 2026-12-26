@@ -71,7 +71,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'marco', name: 'Marco', role: 'Partner outreach agent',
-    solo: { status: 'addon', text: 'Marco is planned as an add-on for $59 a month, for up to 300 emails a month, follow-ups included.' },
+    solo: { status: 'addon', text: 'Marco is planned as an add-on for $59 a month. It writes to up to 300 businesses a month, up to 3 emails each.' },
     short: 'Finds businesses that could send you clients, writes to them in your voice and hands you the replies.',
     title: 'An agent that writes to businesses that', titleAccent: 'could send you clients.',
     lead: 'A good wedding planner can bring a photographer several jobs a year. Marco finds planners, venues, caterers and other businesses that already serve your clients, writes each one a short personal email and hands you the replies.',
@@ -79,7 +79,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     metaDescription: 'Marco is an AI agent that finds businesses that could send you clients, writes them short personal emails and sorts the replies. Planned as an add-on in Growth Control Solo.',
     does: [
       { tag: 'PARTNERS', title: 'Finds who to write to', points: ['Looks for local businesses that serve the same clients you do', 'Photographers: planners, venues, makeup artists', 'Rentals: event agencies, caterers, venues'] },
-      { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Reads about each business before writing', 'One email and a gentle follow-up', 'You agree on the message once, Marco does the rest'] },
+      { tag: 'MESSAGE', title: 'Short emails in your voice', points: ['Reads about each business before writing', 'Up to 3 emails to each business, then it stops', 'You agree on the message once, Marco does the rest'] },
       { tag: 'REPLIES', title: 'Reply triage', points: ['Reads replies and flags the interested ones', 'Interested: the conversation is handed to you', 'Not interested: removed from the list'] },
       { tag: 'SENDING', title: 'Protects your email', points: ['Sends from a separate domain, not your main one', 'Warm-up first, then a steady daily volume', 'Invalid and unknown addresses are removed before sending'] },
     ],
