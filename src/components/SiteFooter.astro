@@ -1,4 +1,5 @@
 ---
+import { soloLink } from '../data/solo';
 import { NEWSLETTER_ENDPOINT, SOCIAL, SOCIAL_LINKS } from '../data/site';
 // Simple line icons, drawn for this site (not the platforms' logos).
 const ICONS: Record<string, string> = {
@@ -45,7 +46,8 @@ const ICONS: Record<string, string> = {
         <nav aria-label="Site" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
           <a href="/ai-implementation/" style="color: #C9C3DE; text-decoration: none">AI implementation</a>
           <a href="/ai-for-event-rental-companies/" style="color: #C9C3DE; text-decoration: none">AI for event rental companies</a>
-          <a href="/agents/" style="color: #C9C3DE; text-decoration: none">AI agents: waitlists</a>
+          <a href="/agents/" style="color: #C9C3DE; text-decoration: none">AI agents</a>
+          <a data-solo="footer" href={soloLink('footer', false)} style="color: #C9C3DE; text-decoration: none">Growth Control Solo</a>
           <a href="/case/stretch-tent/" style="color: #C9C3DE; text-decoration: none">Case study: Stretch Tent</a>
           <a href="/writing/" style="color: #C9C3DE; text-decoration: none">Writing</a>
         </nav>

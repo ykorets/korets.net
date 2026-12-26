@@ -19,13 +19,13 @@ function visitor(consent = 'yes') {
   };
   return { events, open, store };
 }
-test('one calculation, click and successful Oscar submission', () => {
+test('one calculation, click and one Growth Control Solo click from Oscar', () => {
   const {open, events} = visitor();
   const page = open('/uk/build-vs-buy/ai-social-media-manager/');
   page.calculate(); page.calculate(); page.click('oscar_join');
-  const join = open('/uk/agents/oscar/join/');
-  join.waitlist('oscar'); join.waitlist('oscar');
-  assert.deepEqual(events.map(e => e.name), ['calculator_use','comparison_click','generate_lead']);
+  const oscar = open('/uk/agents/oscar/');
+  oscar.solo('oscar'); oscar.solo('oscar');
+  assert.deepEqual(events.map(e => e.name), ['calculator_use','comparison_click','select_content']);
   assert.ok(events.every(e => e.comparison_topic === 'ai-social-media-manager' && e.calculator_used === 'yes'));
 });
 test('only accepted free calls count, with no customer data', () => {
@@ -60,6 +60,6 @@ test('no cross-page storage without consent, no attribution to unrelated forms',
   assert.equal(store.size,0);
   const other = visitor();
   other.open('/build-vs-buy/ai-social-media-manager/').click('oscar_preview');
-  other.open('/agents/hunter/').waitlist('hunter');
+  other.open('/agents/hunter/').solo('hunter');
   assert.equal(other.events.at(-1).comparison_topic,undefined);
 });

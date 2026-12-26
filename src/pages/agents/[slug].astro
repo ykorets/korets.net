@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import OscarWorkflow from '../../components/OscarWorkflow.astro';
 import ServicePage from '../../components/ServicePage.astro';
-import AgentWaitlist from '../../components/AgentWaitlist.astro';
+import SoloJoin from '../../components/SoloJoin.astro';
 import { PERSON_ID, SITE, breadcrumbs } from '../../data/person';
 import '../../styles/oscar-preview.css';
-import { agents, WAITLIST_GOAL, PLANNED_PRICE, OSCAR_PRICE, OSCAR_JOIN_PATH } from '../../data/agents';
+import { agents } from '../../data/agents';
+import { soloLink, SOLO_PRICE } from '../../data/solo';
 
 export function getStaticPaths() {
   return agents.map((agent) => ({ params: { slug: agent.slug }, props: { agent } }));
@@ -14,8 +15,6 @@ const { agent: a } = Astro.props;
 const others = agents.filter((x) => x.slug !== a.slug);
 const path = `/agents/${a.slug}/`;
 const isOscar = a.slug === 'oscar';
-const joinPath = isOscar ? OSCAR_JOIN_PATH : '#waitlist';
-const price = isOscar ? OSCAR_PRICE : `about ${PLANNED_PRICE} a month per business`;
 const graph = [
   {
     '@type': 'SoftwareApplication',
@@ -33,13 +32,9 @@ const graph = [
 ---
 <Base title={a.metaTitle} description={a.metaDescription} path={path} current="AI Agents" graph={graph}>
 <div class="ag" style={`--sig:${a.color}`}>
-<ServicePage eyebrow={`${a.name} · ${a.role} · Waitlist`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`${a.name} launches at ${WAITLIST_GOAL} businesses.`} ctaText={`Leave your email. It is free, and I will email you when the hosted version is ready. ${isOscar ? `The planned price is ${price}.` : `Planned price: ${price}.`}`}>
+<ServicePage eyebrow={`${a.name} · ${a.role}`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={a.solo ? `Get ${a.name} with Growth Control Solo.` : 'Need email outreach?'} ctaText={a.solo ? `One client database and a team of agents for a one-person business. ${SOLO_PRICE}. Joining the pilot list is free.` : 'Tell me who you sell to. I will tell you where an agent fits and where it does not.'}>
   <Fragment slot="ctas">
-    {isOscar ? (
-      <div id="waitlist"><a class="sv-cta" rel="nofollow" href={joinPath}>Join the Oscar waitlist</a></div>
-    ) : (
-      <AgentWaitlist slug={a.slug} name={a.name} noteLabel={a.noteLabel} notePlaceholder={a.notePlaceholder} platforms={a.platforms} budgetSteps={a.budgetSteps} />
-    )}
+    <SoloJoin agent={a} />
     <div class="ag-portrait" aria-hidden="true" set:html={a.svg} />
   </Fragment>
 
@@ -103,16 +98,18 @@ const graph = [
     <script>import '../../scripts/oscar-preview.js';</script>
   )}
 
-  <section class="sv-sec" aria-labelledby="how-h">
-    <h2 id="how-h">How the hosted version works</h2>
-    <ol class="sv-steps">
-      <li><strong>1. Join the waitlist</strong><span>Leave your email. When {WAITLIST_GOAL} businesses are on the list, I build the hosted version.</span></li>
-      <li><strong>2. Connect {a.name}</strong><span>Add it as a connector to your own Claude or ChatGPT and sign in to your accounts.</span></li>
-      <li><strong>3. Set the rules</strong><span>You approve the plan and the limits. {a.name} works within them.</span></li>
-      <li><strong>4. Talk to it</strong><span>Ask for a report or give a task in plain language, by text or by voice.</span></li>
-    </ol>
-    <span class="sv-note">I will connect the first few businesses myself.</span>
-  </section>
+  {a.solo && (
+    <section class="sv-sec" aria-labelledby="how-h">
+      <h2 id="how-h">How you get {a.name}</h2>
+      <ol class="sv-steps">
+        <li><strong>1. Join the pilot list</strong><span>Tell me about your business on gcsolo.com. It is free, and I will email you if it fits the pilot.</span></li>
+        <li><strong>2. Do the interview</strong><span>We go through your services, prices and rules on a call. Your setup is built from your answers.</span></li>
+        <li><strong>3. Connect your AI assistant</strong><span>Claude, ChatGPT or Muse. You approve the access and set what needs your approval.</span></li>
+        <li><strong>4. Talk to it</strong><span>Ask for a report or give a task in plain language, by text or by voice.</span></li>
+      </ol>
+      <span class="sv-note">I will onboard the first 100 clients myself.</span>
+    </section>
+  )}
 
   <section class="sv-sec" aria-labelledby="status-h">
     <h2 id="status-h">Where it stands today</h2>
@@ -124,15 +121,22 @@ const graph = [
   </section>
 
   <section class="sv-sec" aria-labelledby="more-h">
-    <h2 id="more-h">Other agents with a waitlist</h2>
+    <h2 id="more-h">Other agents</h2>
     <div class="sv-grid">
       {others.map((o) => (
-        <article class="sv-card"><span class="sv-tag">{o.role.toUpperCase()}</span><h3>{o.name}</h3><p>{o.short}</p><a href={`/agents/${o.slug}/`}>{o.name} waitlist →</a></article>
+        <article class="sv-card"><span class="sv-tag">{o.role.toUpperCase()}</span><h3>{o.name}</h3><p>{o.short}</p><a href={`/agents/${o.slug}/`}>About {o.name} →</a></article>
       ))}
     </div>
   </section>
 
-  <a slot="final" class="sv-cta" href={joinPath}>Join the {a.name} waitlist</a>
+  <Fragment slot="final">
+    {a.solo ? <a class="sv-cta" data-solo={a.slug} href={soloLink(a.slug)}>Join the pilot list</a> : (
+      <>
+        <a class="sv-cta" href="/#book" data-only-lang="en">Book a call</a>
+        <a class="sv-cta" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>
+      </>
+    )}
+  </Fragment>
 </ServicePage>
 </div>
 </Base>

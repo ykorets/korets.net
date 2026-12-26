@@ -15,6 +15,10 @@
 /marco /agents/marco/ 302
 /figaro /agents/figaro/ 302
 /oscar /agents/oscar/ 302
+# Agent sign-ups moved to Growth Control Solo (Dec 2026); the old Oscar form leads to its page.
+/agents/oscar/join/ /agents/oscar/ 301
+/uk/agents/oscar/join/ /uk/agents/oscar/ 301
+/ru/agents/oscar/join/ /ru/agents/oscar/ 301
 # Paid 1:1 consultation is offered only on /ru/consultation/ and /uk/consultation/; English visitors keep the free intro call.
 /consultation /#book 302
 /consultation/ /#book 302

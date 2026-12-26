@@ -40,7 +40,6 @@ for lang in ('ru', 'uk'):
 noindex_rel = [
     '404.html', 'ru/404.html', 'uk/404.html',
     'start/index.html', 'ru/start/index.html', 'uk/start/index.html',
-    'agents/oscar/join/index.html', 'ru/agents/oscar/join/index.html', 'uk/agents/oscar/join/index.html',
 ]
 for rel in noindex_rel:
     p = DIST / rel

@@ -215,8 +215,12 @@
   "en": "AI for event rental companies",
   "page": "/404.html"
  },
- "287a4fed": {
-  "en": "AI agents: waitlists",
+ "2b51b10f": {
+  "en": "AI agents",
+  "page": "/404.html"
+ },
+ "76ae628b": {
+  "en": "Growth Control Solo",
   "page": "/404.html"
  },
  "7e080ce9": {
@@ -259,92 +263,44 @@
   "en": "A 60-minute 1:1 session for business owners · $200.",
   "page": "/404.html"
  },
- "610874c7": {
-  "en": "Figaro: lead response AI agent for Claude and ChatGPT — waitlist",
+ "d6a0faed": {
+  "en": "Figaro: lead response AI agent for Claude and ChatGPT | Yaro Korets",
   "page": "/agents/figaro/"
  },
- "21dd895b": {
-  "en": "Figaro is an AI agent that answers inquiries from Yelp, website forms, calls and texts, follows up and keeps the CRM current. Join the waitlist for the hosted version.",
+ "fd729987": {
+  "en": "Figaro is an AI agent that answers inquiries from Yelp, website forms, calls and texts, follows up and keeps the CRM current. Part of Growth Control Solo.",
   "page": "/agents/figaro/"
  },
- "876d355f": {
-  "en": "Figaro waitlist progress",
-  "page": "/agents/figaro/"
- },
- "1224a9c1": {
-  "en": "Yelp, website form and phone calls",
-  "page": "/agents/figaro/"
- },
- "c32939ef": {
-  "en": "businesses on the list. Be the first.",
-  "page": "/agents/figaro/"
- },
- "897dcea0": {
-  "en": "businesses on the list. Goal reached.",
-  "page": "/agents/figaro/"
- },
- "81a9246b": {
-  "en": "business on the list",
-  "page": "/agents/figaro/"
- },
- "3bd25fe5": {
-  "en": "businesses on the list",
-  "page": "/agents/figaro/"
- },
- "1f6df70e": {
-  "en": "a month",
-  "page": "/agents/figaro/"
- },
- "d2306dd8": {
-  "en": "Please enter a valid email address.",
-  "page": "/agents/figaro/"
- },
- "df431ca5": {
-  "en": "Too many tries. Please wait a minute and try again.",
-  "page": "/agents/figaro/"
- },
- "516cd3ca": {
-  "en": "Something went wrong. Please try again or email yaroslav@korets.net.",
-  "page": "/agents/figaro/"
- },
- "59757dd2": {
-  "en": "Figaro · Lead response agent · Waitlist",
+ "782b1aed": {
+  "en": "Figaro · Lead response agent",
   "page": "/agents/figaro/"
  },
  "1958c601": {
   "en": "A lead response agent that answers <1>every inquiry.</1>",
   "page": "/agents/figaro/"
  },
- "d74ed430": {
-  "en": "Figaro answers new inquiries from Yelp, your website, calls and texts within minutes, keeps the follow-up going and records everything in the CRM. It handles inquiries for my own company. A hosted version launches when 10 businesses are on the list.",
+ "4bd4751b": {
+  "en": "Figaro answers new inquiries from Yelp, your website, calls and texts within minutes, keeps the follow-up going and records everything in the CRM. It handles inquiries for my own company.",
   "page": "/agents/figaro/"
  },
- "5c73374d": {
-  "en": "<1>–</1> of 10",
+ "dbf91f5f": {
+  "en": "Included in Growth Control Solo",
   "page": "/agents/figaro/"
  },
- "43205764": {
-  "en": "Work email",
+ "9d215ddd": {
+  "en": "Following up with every lead is included in the plan. Answering calls and texts is a planned add-on.",
   "page": "/agents/figaro/"
  },
- "97685dd4": {
-  "en": "Join the Figaro waitlist",
+ "87786703": {
+  "en": "Join the pilot list",
   "page": "/agents/figaro/"
  },
- "a24532d9": {
-  "en": "Where do your inquiries come from? (optional)",
+ "bb46d0b1": {
+  "en": "See Growth Control Solo",
   "page": "/agents/figaro/"
  },
- "3b19a76f": {
-  "en": "Company<1/>",
-  "page": "/agents/figaro/"
- },
- "61503836": {
-  "en": "Free to join. No payment now. Planned price: about $49 a month per business. <1>Privacy</1>",
-  "page": "/agents/figaro/"
- },
- "e20fef07": {
-  "en": "You are on the Figaro list. I will email you when it launches.",
+ "be17dc85": {
+  "en": "$297 for the first 3 months, then $99 a month. Joining the list is free, no card needed.",
   "page": "/agents/figaro/"
  },
  "f2c73e3e": {
@@ -431,32 +387,32 @@
   "en": "No review request before the work is finished",
   "page": "/agents/figaro/"
  },
- "3673497e": {
-  "en": "How the hosted version works",
+ "7bd3a18b": {
+  "en": "How you get Figaro",
   "page": "/agents/figaro/"
  },
- "18c2b66e": {
-  "en": "1. Join the waitlist",
+ "a0b4da59": {
+  "en": "1. Join the pilot list",
   "page": "/agents/figaro/"
  },
- "9ab7c206": {
-  "en": "Leave your email. When 10 businesses are on the list, I build the hosted version.",
+ "3fe60cc4": {
+  "en": "Tell me about your business on gcsolo.com. It is free, and I will email you if it fits the pilot.",
   "page": "/agents/figaro/"
  },
- "fc6fe2ed": {
-  "en": "2. Connect Figaro",
+ "43c03476": {
+  "en": "2. Do the interview",
   "page": "/agents/figaro/"
  },
- "0f8ba227": {
-  "en": "Add it as a connector to your own Claude or ChatGPT and sign in to your accounts.",
+ "eb93ad45": {
+  "en": "We go through your services, prices and rules on a call. Your setup is built from your answers.",
   "page": "/agents/figaro/"
  },
- "1f1c290d": {
-  "en": "3. Set the rules",
+ "198b74d7": {
+  "en": "3. Connect your AI assistant",
   "page": "/agents/figaro/"
  },
- "0c97cdc6": {
-  "en": "You approve the plan and the limits. Figaro works within them.",
+ "2cdc8e25": {
+  "en": "Claude, ChatGPT or Muse. You approve the access and set what needs your approval.",
   "page": "/agents/figaro/"
  },
  "ff85df60": {
@@ -467,8 +423,8 @@
   "en": "Ask for a report or give a task in plain language, by text or by voice.",
   "page": "/agents/figaro/"
  },
- "37c3b8de": {
-  "en": "I will connect the first few businesses myself.",
+ "5e04e1d7": {
+  "en": "I will onboard the first 100 clients myself.",
   "page": "/agents/figaro/"
  },
  "2057a642": {
@@ -483,8 +439,8 @@
   "en": "Running in my companies",
   "page": "/agents/figaro/"
  },
- "32f27ef4": {
-  "en": "Figaro is in early access. Today it handles Stretch Tent’s inquiries from Yelp, website forms, calls and texts, with a voice agent and the CRM, in English. Tell me in the form where your inquiries come from.",
+ "287df51b": {
+  "en": "Figaro is in early access. Today it handles Stretch Tent’s inquiries from Yelp, website forms, calls and texts, with a voice agent and the CRM, in English.",
   "page": "/agents/figaro/"
  },
  "9a3ad696": {
@@ -511,8 +467,8 @@
   "en": "Local service businesses where the first company to answer usually gets the job: rentals, home services, contractors.",
   "page": "/agents/figaro/"
  },
- "cb99b560": {
-  "en": "Other agents with a waitlist",
+ "6f441b71": {
+  "en": "Other agents",
   "page": "/agents/figaro/"
  },
  "50693b10": {
@@ -527,8 +483,8 @@
   "en": "Researches, builds and manages search and social ad campaigns within the budgets you set.",
   "page": "/agents/figaro/"
  },
- "69bb0843": {
-  "en": "Hunter waitlist →",
+ "b4af2e38": {
+  "en": "About Hunter →",
   "page": "/agents/figaro/"
  },
  "38dac276": {
@@ -543,8 +499,8 @@
   "en": "Sets up the sending side, finds companies with a reason to talk now, writes short emails and sorts the replies.",
   "page": "/agents/figaro/"
  },
- "6e24ceff": {
-  "en": "Marco waitlist →",
+ "1eeca8c0": {
+  "en": "About Marco →",
   "page": "/agents/figaro/"
  },
  "1f913aec": {
@@ -559,36 +515,44 @@
   "en": "Plans your content, writes the posts, publishes them to your channels and learns from the results.",
   "page": "/agents/figaro/"
  },
- "cc9e02a4": {
-  "en": "Oscar waitlist →",
+ "9469a62d": {
+  "en": "About Oscar →",
   "page": "/agents/figaro/"
  },
  "2457d70e": {
   "en": "Questions about Figaro",
   "page": "/agents/figaro/"
  },
- "9e34e937": {
-  "en": "When does Figaro launch?",
+ "6c92c727": {
+  "en": "How do I get Figaro?",
   "page": "/agents/figaro/"
  },
- "d7b967fb": {
-  "en": "When 10 businesses are on its waitlist. Building a hosted version takes real work, so I build it when there is clear demand. The counter on this page is the live number.",
+ "61230fab": {
+  "en": "I offer Figaro only as part of Growth Control Solo. Following up with every lead is included in the plan. Answering calls and texts is a planned add-on.",
   "page": "/agents/figaro/"
  },
- "25dc202c": {
-  "en": "What will it cost?",
+ "ed90bcad": {
+  "en": "What does it cost?",
   "page": "/agents/figaro/"
  },
- "cee07034": {
-  "en": "The planned price is about $49 a month per business. Joining the waitlist costs nothing and commits you to nothing.",
+ "ae23166e": {
+  "en": "Growth Control Solo costs $297 for the first 3 months, then $99 a month. Four agents and your website are included. Add-ons will be priced separately. Joining the pilot list is free, and no card is needed.",
+  "page": "/agents/figaro/"
+ },
+ "d99813ae": {
+  "en": "When can I start?",
+  "page": "/agents/figaro/"
+ },
+ "3d3aba92": {
+  "en": "Not yet. I am checking demand before building the full version. Join the pilot list, and I will email you if your business fits the pilot.",
   "page": "/agents/figaro/"
  },
  "b05b322d": {
   "en": "How do I use it?",
   "page": "/agents/figaro/"
  },
- "86ae25db": {
-  "en": "You add Figaro as a connector to your own Claude or ChatGPT and sign in to your accounts. Then you talk to it in plain language, by text or by voice. I will connect the first few businesses myself.",
+ "52efccc3": {
+  "en": "You connect your own AI assistant, such as Claude, ChatGPT or Muse, and talk to it in plain language, by text or by voice. We set it up together on a call.",
   "page": "/agents/figaro/"
  },
  "f368ee24": {
@@ -611,28 +575,24 @@
   "en": "Who is behind it?",
   "page": "/agents/figaro/"
  },
- "d959a5d4": {
-  "en": "I am Yaro Korets. Figaro is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
+ "2b7119fa": {
+  "en": "I am Yaro Korets. Figaro is one of the agents that run my own companies.",
   "page": "/agents/figaro/"
  },
- "6f99ee94": {
-  "en": "Figaro launches at 10 businesses.",
+ "2f567861": {
+  "en": "Get Figaro with Growth Control Solo.",
   "page": "/agents/figaro/"
  },
- "7016be84": {
-  "en": "Leave your email. It is free, and I will email you when the hosted version is ready. Planned price: about $49 a month per business.",
+ "d3259211": {
+  "en": "One client database and a team of agents for a one-person business. $297 for the first 3 months, then $99 a month. Joining the pilot list is free.",
   "page": "/agents/figaro/"
  },
- "cbe5567b": {
-  "en": "Hunter: paid ads AI agent for Claude and ChatGPT — waitlist",
+ "73dbe158": {
+  "en": "Hunter: paid ads AI agent for Claude and ChatGPT | Yaro Korets",
   "page": "/agents/hunter/"
  },
- "de44d0a1": {
-  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Join the waitlist for the hosted version you connect to Claude or ChatGPT.",
-  "page": "/agents/hunter/"
- },
- "22ecadde": {
-  "en": "Hunter waitlist progress",
+ "d62e6298": {
+  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Planned as an add-on in Growth Control Solo.",
   "page": "/agents/hunter/"
  },
  "4cd3fae8": {
@@ -643,64 +603,24 @@
   "en": "Illustration of a chat with Hunter",
   "page": "/agents/hunter/"
  },
- "f33ae391": {
-  "en": "Hunter · Paid ads agent · Waitlist",
+ "c20c34a4": {
+  "en": "Hunter · Paid ads agent",
   "page": "/agents/hunter/"
  },
  "6a5d59b7": {
   "en": "A paid ads agent you run from <1>Claude or ChatGPT.</1>",
   "page": "/agents/hunter/"
  },
- "07d0cdcc": {
-  "en": "Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies. A hosted version launches when 10 businesses are on the list.",
+ "7ce79b5b": {
+  "en": "Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies.",
   "page": "/agents/hunter/"
  },
- "51ab90be": {
-  "en": "Join the Hunter waitlist",
+ "c6850be1": {
+  "en": "Add-on in Growth Control Solo",
   "page": "/agents/hunter/"
  },
- "b1523a82": {
-  "en": "Where do you advertise?",
-  "page": "/agents/hunter/"
- },
- "14076a7d": {
-  "en": "Google Ads",
-  "page": "/agents/hunter/"
- },
- "f7268d0a": {
-  "en": "Microsoft Ads (Bing)",
-  "page": "/agents/hunter/"
- },
- "07289deb": {
-  "en": "Meta (Facebook, Instagram)",
-  "page": "/agents/hunter/"
- },
- "93c1974d": {
-  "en": "ChatGPT ads (OpenAI)",
-  "page": "/agents/hunter/"
- },
- "a45a7994": {
-  "en": "Pinterest",
-  "page": "/agents/hunter/"
- },
- "acecf65d": {
-  "en": "Yelp",
-  "page": "/agents/hunter/"
- },
- "6e6a6f20": {
-  "en": "Other",
-  "page": "/agents/hunter/"
- },
- "63e9e8d5": {
-  "en": "Monthly ad budget",
-  "page": "/agents/hunter/"
- },
- "99c15c0f": {
-  "en": "Move the slider",
-  "page": "/agents/hunter/"
- },
- "54299a23": {
-  "en": "You are on the Hunter list. I will email you when it launches.",
+ "f4fb1028": {
+  "en": "Hunter is planned as an add-on. Its price is not set yet, and your ad budget is paid separately.",
   "page": "/agents/hunter/"
  },
  "d15e7c89": {
@@ -903,16 +823,12 @@
   "en": "Illustration with example data. Hunter works as a connector in Claude and in ChatGPT; the chat looks like the app you use.",
   "page": "/agents/hunter/"
  },
- "a2e0dd8b": {
-  "en": "2. Connect Hunter",
+ "214e7fbf": {
+  "en": "How you get Hunter",
   "page": "/agents/hunter/"
  },
- "5e759207": {
-  "en": "You approve the plan and the limits. Hunter works within them.",
-  "page": "/agents/hunter/"
- },
- "48a4679a": {
-  "en": "In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp. Select where you advertise in the form: the waitlist decides which platforms the hosted version launches with.",
+ "ffc9ff3e": {
+  "en": "In my companies Hunter works with Google Ads, Microsoft Ads, Meta, ChatGPT ads, Pinterest and Yelp.",
   "page": "/agents/hunter/"
  },
  "17e1b9c3": {
@@ -935,20 +851,20 @@
   "en": "Answers new inquiries from Yelp, website forms, calls and texts, and follows up until there is an answer.",
   "page": "/agents/hunter/"
  },
- "37971f1d": {
-  "en": "Figaro waitlist →",
+ "91fb2ac2": {
+  "en": "About Figaro →",
   "page": "/agents/hunter/"
  },
  "2adb71a4": {
   "en": "Questions about Hunter",
   "page": "/agents/hunter/"
  },
- "88c13b1a": {
-  "en": "When does Hunter launch?",
+ "a7a805da": {
+  "en": "How do I get Hunter?",
   "page": "/agents/hunter/"
  },
- "b4daa252": {
-  "en": "You add Hunter as a connector to your own Claude or ChatGPT and sign in to your accounts. Then you talk to it in plain language, by text or by voice. I will connect the first few businesses myself.",
+ "f7f782d8": {
+  "en": "I offer Hunter only as part of Growth Control Solo. Hunter is planned as an add-on. Its price is not set yet, and your ad budget is paid separately.",
   "page": "/agents/hunter/"
  },
  "c9ad8f0d": {
@@ -967,96 +883,88 @@
   "en": "No. Hunter explains each proposal in plain language: what it wants to change, why, and what it expects. You accept or reject.",
   "page": "/agents/hunter/"
  },
- "24cd84f6": {
-  "en": "I am Yaro Korets. Hunter is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
+ "b789b5de": {
+  "en": "I am Yaro Korets. Hunter is one of the agents that run my own companies.",
   "page": "/agents/hunter/"
  },
- "578b6e4e": {
-  "en": "Hunter launches at 10 businesses.",
+ "9993f319": {
+  "en": "Get Hunter with Growth Control Solo.",
   "page": "/agents/hunter/"
  },
- "acf99fb2": {
-  "en": "AI agents you connect to Claude or ChatGPT — waitlists | Yaro Korets",
+ "1e6bef9f": {
+  "en": "AI agents you run from Claude or ChatGPT | Yaro Korets",
   "page": "/agents/"
  },
- "0b5958c5": {
-  "en": "Hunter, Marco, Figaro and Oscar run my own companies. Join a waitlist: each agent launches as a hosted connector when 10 businesses want it.",
+ "068f10b0": {
+  "en": "Hunter, Figaro and Oscar run my own companies. I offer them to one-person businesses through Growth Control Solo, with one client database for all of them.",
   "page": "/agents/"
  },
  "64acf7e2": {
   "en": "Agents",
   "page": "/agents/"
  },
- "58fc7458": {
-  "en": "AI agents · Hosted connectors · Waitlists",
+ "eb6f3fa8": {
+  "en": "AI agents · Growth Control Solo",
   "page": "/agents/"
  },
  "aa4e4c75": {
   "en": "The agents that run my companies, <1>for yours.</1>",
   "page": "/agents/"
  },
- "e0e34a3e": {
-  "en": "Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when 10 businesses are on its waitlist. Oscar is planned at $200 USD per person. For the other agents, the planned price is about $49 a month per business, per agent.",
+ "f58e6aff": {
+  "en": "Each agent does one job. I offer them through Growth Control Solo: one subscription, one client database, and your own Claude, ChatGPT or Muse to run it from.",
   "page": "/agents/"
  },
- "b2ed2271": {
-  "en": "Hunter waitlist",
+ "98df210a": {
+  "en": "$297 for the first 3 months, then $99 a month. Four agents and your website are included. Joining the list is free.",
   "page": "/agents/"
  },
- "edb9f106": {
-  "en": "Marco waitlist",
+ "b657a41f": {
+  "en": "About Hunter",
   "page": "/agents/"
  },
- "4b4859f8": {
-  "en": "Figaro waitlist",
+ "6a45a829": {
+  "en": "Not in Growth Control Solo yet",
   "page": "/agents/"
  },
- "06b9d047": {
-  "en": "Oscar waitlist",
+ "437e57eb": {
+  "en": "About Marco",
   "page": "/agents/"
  },
- "c681bc44": {
-  "en": "These agents run my own companies first. The full team is on <1>growthcontrol.app</1>.",
+ "f6e1e495": {
+  "en": "About Figaro",
   "page": "/agents/"
  },
- "9cc3b2c3": {
-  "en": "Marco: email outreach AI agent for Claude and ChatGPT — waitlist",
+ "52dfbeee": {
+  "en": "About Oscar",
+  "page": "/agents/"
+ },
+ "cbf47d5d": {
+  "en": "These agents run my own companies first. The full Growth Control Solo team is on <1>gcsolo.com</1>.",
+  "page": "/agents/"
+ },
+ "f84943ba": {
+  "en": "Marco: email outreach AI agent for Claude and ChatGPT | Yaro Korets",
   "page": "/agents/marco/"
  },
- "cd256c5d": {
-  "en": "Marco is an AI agent for B2B email outreach: sender health first, signal-based prospecting, short emails in your voice, reply triage. Join the waitlist for the hosted version.",
+ "57397aa6": {
+  "en": "Marco is an AI agent for B2B email outreach: sender health first, signal-based prospecting, short emails in your voice, reply triage. It runs outreach for my own companies.",
   "page": "/agents/marco/"
  },
- "2676df8c": {
-  "en": "Marco waitlist progress",
-  "page": "/agents/marco/"
- },
- "2d499497": {
-  "en": "Property managers in Southern California",
-  "page": "/agents/marco/"
- },
- "be16cc48": {
-  "en": "Marco · Email outreach agent · Waitlist",
+ "9928976c": {
+  "en": "Marco · Email outreach agent",
   "page": "/agents/marco/"
  },
  "f8dde4d6": {
   "en": "An email outreach agent that starts with <1>deliverability.</1>",
   "page": "/agents/marco/"
  },
- "19827b36": {
-  "en": "Marco sets up and watches the sending side first, then finds companies with a reason to talk now, writes a short email in your voice and sorts the replies. It runs outreach for my own companies. A hosted version launches when 10 businesses are on the list.",
+ "44dc9011": {
+  "en": "Marco sets up and watches the sending side first, then finds companies with a reason to talk now, writes a short email in your voice and sorts the replies. It runs outreach for my own companies.",
   "page": "/agents/marco/"
  },
- "6f2e83c4": {
-  "en": "Join the Marco waitlist",
-  "page": "/agents/marco/"
- },
- "41ddfd0e": {
-  "en": "Who do you sell to? (optional)",
-  "page": "/agents/marco/"
- },
- "daa63416": {
-  "en": "You are on the Marco list. I will email you when it launches.",
+ "2e655b4a": {
+  "en": "There is no separate sign-up for Marco. If you need email outreach for your company, tell me about it.",
   "page": "/agents/marco/"
  },
  "6c5caa10": {
@@ -1143,16 +1051,8 @@
   "en": "Not interested: removed from the list",
   "page": "/agents/marco/"
  },
- "21a3f058": {
-  "en": "2. Connect Marco",
-  "page": "/agents/marco/"
- },
- "4c7d2a28": {
-  "en": "You approve the plan and the limits. Marco works within them.",
-  "page": "/agents/marco/"
- },
- "d44d65a2": {
-  "en": "Marco runs email outreach for my own companies today. Tell me in the form who you sell to, so I know which lists and signals matter first.",
+ "065b1ac9": {
+  "en": "Marco runs email outreach for my own companies today.",
   "page": "/agents/marco/"
  },
  "7ccf3e09": {
@@ -1167,12 +1067,12 @@
   "en": "Questions about Marco",
   "page": "/agents/marco/"
  },
- "c5c79b9a": {
-  "en": "When does Marco launch?",
+ "4c3865b5": {
+  "en": "Can I get Marco now?",
   "page": "/agents/marco/"
  },
- "1c07454b": {
-  "en": "You add Marco as a connector to your own Claude or ChatGPT and sign in to your accounts. Then you talk to it in plain language, by text or by voice. I will connect the first few businesses myself.",
+ "30bef379": {
+  "en": "Not yet. Marco is not part of Growth Control Solo, and there is no separate sign-up. If you need outreach for your company, tell me about it on a call.",
   "page": "/agents/marco/"
  },
  "67f954a3": {
@@ -1191,36 +1091,40 @@
   "en": "It sorts replies and prepares answers. Anything that states a fact, a price or a promise waits for your approval.",
   "page": "/agents/marco/"
  },
- "bb929c22": {
-  "en": "I am Yaro Korets. Marco is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
+ "8affb312": {
+  "en": "I am Yaro Korets. Marco is one of the agents that run my own companies.",
   "page": "/agents/marco/"
  },
- "df1bb65e": {
-  "en": "Marco launches at 10 businesses.",
+ "6465d140": {
+  "en": "Need email outreach?",
   "page": "/agents/marco/"
  },
- "38799726": {
-  "en": "Oscar: social media AI agent for Claude and ChatGPT — waitlist",
+ "03ab7407": {
+  "en": "Tell me who you sell to. I will tell you where an agent fits and where it does not.",
+  "page": "/agents/marco/"
+ },
+ "bf62d217": {
+  "en": "Oscar: social media AI agent for Claude and ChatGPT | Yaro Korets",
   "page": "/agents/oscar/"
  },
- "2eb3d9c9": {
-  "en": "Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. Join the waitlist for the hosted version.",
+ "e11fa267": {
+  "en": "Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. Planned as an add-on in Growth Control Solo.",
   "page": "/agents/oscar/"
  },
- "7becf78c": {
-  "en": "Oscar · Social media agent · Waitlist",
+ "3b6c8418": {
+  "en": "Oscar · Social media agent",
   "page": "/agents/oscar/"
  },
  "2c07dbc0": {
   "en": "A social media agent that plans, writes and <1>publishes.</1>",
   "page": "/agents/oscar/"
  },
- "7cdc4b1e": {
-  "en": "Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it. A hosted version launches when 10 businesses are on the list.",
+ "9e790243": {
+  "en": "Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it.",
   "page": "/agents/oscar/"
  },
- "f6ad7f23": {
-  "en": "Join the Oscar waitlist",
+ "715a98a0": {
+  "en": "Oscar is planned as an add-on. Its price is not set yet.",
   "page": "/agents/oscar/"
  },
  "f579759e": {
@@ -1431,16 +1335,12 @@
   "en": "Explore Oscar’s analytics dashboard in development. This example follows a patio reel through to website sessions and inquiries about Shade Sail and Stretch Tent.",
   "page": "/agents/oscar/"
  },
- "41c927e4": {
-  "en": "2. Connect Oscar",
+ "7f9a57ed": {
+  "en": "How you get Oscar",
   "page": "/agents/oscar/"
  },
- "e4278d86": {
-  "en": "You approve the plan and the limits. Oscar works within them.",
-  "page": "/agents/oscar/"
- },
- "3159cd39": {
-  "en": "I run my own channels through Oscar: YouTube, Instagram, TikTok and Facebook. The YouTube tools are the most complete today. Tell me in the form which channels you run, so I know which to support first.",
+ "608e5f5e": {
+  "en": "I run my own channels through Oscar: YouTube, Instagram, TikTok and Facebook. The YouTube tools are the most complete today.",
   "page": "/agents/oscar/"
  },
  "64e9bfb0": {
@@ -1455,28 +1355,20 @@
   "en": "Questions about Oscar",
   "page": "/agents/oscar/"
  },
- "531d53dc": {
-  "en": "When does Oscar launch?",
+ "98fce3ad": {
+  "en": "How do I get Oscar?",
   "page": "/agents/oscar/"
  },
- "2bac712c": {
-  "en": "When 10 businesses are on its waitlist. Building a hosted version takes real work, so I build it when there is clear demand. The signup page shows the live number.",
-  "page": "/agents/oscar/"
- },
- "51fcefd0": {
-  "en": "The planned price is $200 USD per person. Joining the waitlist costs nothing and commits you to nothing.",
-  "page": "/agents/oscar/"
- },
- "46128d27": {
-  "en": "You add Oscar as a connector to your own Claude or ChatGPT and sign in to your accounts. Then you talk to it in plain language, by text or by voice. I will connect the first few businesses myself.",
+ "9a13b681": {
+  "en": "I offer Oscar only as part of Growth Control Solo. Oscar is planned as an add-on. Its price is not set yet.",
   "page": "/agents/oscar/"
  },
  "bb2328e1": {
   "en": "Which channels does Oscar publish to?",
   "page": "/agents/oscar/"
  },
- "5fe93b75": {
-  "en": "YouTube, Instagram, TikTok and Facebook. The waitlist answers tell me which channels to support first in the hosted version.",
+ "c9c4b828": {
+  "en": "YouTube, Instagram, TikTok and Facebook. Channel availability in Growth Control Solo will depend on the rollout.",
   "page": "/agents/oscar/"
  },
  "11c1d575": {
@@ -1487,53 +1379,13 @@
   "en": "No. You film. Oscar plans, writes, prepares the edit brief, publishes and reads the results.",
   "page": "/agents/oscar/"
  },
- "19b47c8d": {
-  "en": "I am Yaro Korets. Oscar is one of the agents that run my own companies, and I sell the same agents to clients through Growth Control.",
+ "8f1850da": {
+  "en": "I am Yaro Korets. Oscar is one of the agents that run my own companies.",
   "page": "/agents/oscar/"
  },
- "d1c460d4": {
-  "en": "Oscar launches at 10 businesses.",
+ "a358c8e8": {
+  "en": "Get Oscar with Growth Control Solo.",
   "page": "/agents/oscar/"
- },
- "12a3e882": {
-  "en": "Leave your email. It is free, and I will email you when the hosted version is ready. The planned price is $200 USD per person.",
-  "page": "/agents/oscar/"
- },
- "b4384370": {
-  "en": "Join the Oscar waitlist | Yaro Korets",
-  "page": "/agents/oscar/join/"
- },
- "e439f7d4": {
-  "en": "Sign up to hear when Oscar, the social media agent, launches.",
-  "page": "/agents/oscar/join/"
- },
- "686c04b4": {
-  "en": "Oscar waitlist progress",
-  "page": "/agents/oscar/join/"
- },
- "4b72eeb8": {
-  "en": "YouTube and Instagram, two videos a week",
-  "page": "/agents/oscar/join/"
- },
- "25bc9e59": {
-  "en": "Leave your email to hear when Oscar is ready to plan, write and publish your social content.",
-  "page": "/agents/oscar/join/"
- },
- "36bf6cf0": {
-  "en": "Which channels do you run? (optional)",
-  "page": "/agents/oscar/join/"
- },
- "ff34a9d9": {
-  "en": "Free to join. No payment now. Planned price: $200 USD per person. <1>Privacy</1>",
-  "page": "/agents/oscar/join/"
- },
- "e6d90e1e": {
-  "en": "You are on the Oscar list. I will email you when it launches.",
-  "page": "/agents/oscar/join/"
- },
- "52dfbeee": {
-  "en": "About Oscar",
-  "page": "/agents/oscar/join/"
  },
  "6a48a4ae": {
   "en": "AI for Event Rental Companies — Yaro Korets",
@@ -2459,8 +2311,8 @@
   "en": "What I use today",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
- "b960a8e1": {
-  "en": "I use Oscar with YouTube, Instagram, TikTok and Facebook. YouTube has the most complete toolset. I still shoot the footage and handle comments. The hosted version is on a waitlist. Channel availability for customers will depend on the rollout.",
+ "a66a4364": {
+  "en": "I use Oscar with YouTube, Instagram, TikTok and Facebook. YouTube has the most complete toolset. I still shoot the footage and handle comments. Oscar is a planned add-on in Growth Control Solo. Channel availability for customers will depend on the rollout.",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "33c7fae9": {
@@ -2515,8 +2367,8 @@
   "en": "See how I use Oscar",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
- "0f02e457": {
-  "en": "I use Oscar to plan posts, adapt them to each channel and review results. Join the waitlist for the hosted version.",
+ "0a8ed3fb": {
+  "en": "I use Oscar to plan posts, adapt them to each channel and review results. It is a planned add-on in Growth Control Solo.",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "6cb31de6": {
@@ -3163,6 +3015,10 @@
   "en": "Your name",
   "page": "/consultation/"
  },
+ "43205764": {
+  "en": "Work email",
+  "page": "/consultation/"
+ },
  "7c8c6558": {
   "en": "Company or website",
   "page": "/consultation/"
@@ -3695,6 +3551,10 @@
   "en": "Marketing & data",
   "page": "/cv/"
  },
+ "14076a7d": {
+  "en": "Google Ads",
+  "page": "/cv/"
+ },
  "4a0168f8": {
   "en": "Microsoft Ads",
   "page": "/cv/"
@@ -3713,6 +3573,10 @@
  },
  "1f6da3a1": {
   "en": "Search Console",
+  "page": "/cv/"
+ },
+ "acecf65d": {
+  "en": "Yelp",
   "page": "/cv/"
  },
  "077fb860": {
@@ -4171,6 +4035,26 @@
   "en": "Read the case<1/>",
   "page": "/"
  },
+ "ae52c435": {
+  "en": "FOUNDER · PILOT",
+  "page": "/"
+ },
+ "53e8a26b": {
+  "en": "The CRM built for your AI assistant. For photographers, event and rental businesses, and others who work for themselves: one client database and a team of AI agents you run from Claude, ChatGPT or Muse.",
+  "page": "/"
+ },
+ "71a5e4b9": {
+  "en": "$297 for the first 3 months, then $99 a month",
+  "page": "/"
+ },
+ "7a76c0de": {
+  "en": "Four agents and your website are included.",
+  "page": "/"
+ },
+ "946c9605": {
+  "en": "gcsolo.com<1/>",
+  "page": "/"
+ },
  "8deca41a": {
   "en": "AI PROJECTS",
   "page": "/"
@@ -4199,8 +4083,8 @@
   "en": "Meet the agents<1/>",
   "page": "/"
  },
- "65dd7b17": {
-  "en": "Waitlist →",
+ "22fafc39": {
+  "en": "Details →",
   "page": "/"
  },
  "9dd35083": {
@@ -4839,8 +4723,8 @@
   "en": "This is a personal site. It runs no ads and no advertising pixels. Here is everything it does with data.",
   "page": "/privacy/"
  },
- "bccc7165": {
-  "en": "Last updated December 6, 2026",
+ "7c7df142": {
+  "en": "Last updated December 25, 2026",
   "page": "/privacy/"
  },
  "18073f2b": {
@@ -4851,8 +4735,8 @@
   "en": "<1>Newsletter.</1> If you subscribe, your email address is stored to send updates, no more than quarterly. Every email has an unsubscribe link.",
   "page": "/privacy/"
  },
- "09b936b3": {
-  "en": "<1>Agent waitlists.</1> If you join a waitlist on the agents pages, your email address and the optional answers you give in the form are stored, with the name of the agent. They are used to tell you when that agent launches and to ask about your setup. Each page shows only the number of sign-ups, never who signed up.",
+ "7bcc770d": {
+  "en": "<1>Agent waitlists.</1> This site no longer takes waitlist sign-ups. If you joined one earlier, your email address, the name of the agent and the optional answers you gave are still stored, to tell you when that agent is available and to ask about your setup. Sign-ups for Growth Control Solo happen on gcsolo.com, which has its own privacy policy. Links to it carry the name of the page and of the social profile you came from.",
   "page": "/privacy/"
  },
  "131bf538": {
@@ -4903,8 +4787,8 @@
   "en": "Yaro Korets — AI agents that run my companies",
   "page": "/start/"
  },
- "47892497": {
-  "en": "I build businesses in California with AI agents and show how it works. Book a personal business consultation, join an agent waitlist or get email updates.",
+ "b9eb1d0e": {
+  "en": "I build businesses in California with AI agents and show how it works. Book a personal business consultation, join the Growth Control Solo pilot or get email updates.",
   "page": "/start/"
  },
  "79aa6dab": {
@@ -4919,52 +4803,20 @@
   "en": "I am Yaro Korets. My agents run the advertising, outreach, inquiries and social media of my own companies. Here I show how it works and offer the same agents to other businesses.",
   "page": "/start/"
  },
- "0f7a9ed0": {
-  "en": "Agent waitlists",
+ "2682dc23": {
+  "en": "Hire AI agents for your business.",
   "page": "/start/"
  },
- "169d825b": {
-  "en": "Pick the agents you want.",
+ "b214a9a9": {
+  "en": "For people who run a business on their own. A team of AI agents and one client database they all work from. You run them from your own Claude, ChatGPT or Muse.",
   "page": "/start/"
  },
- "bfb4998a": {
-  "en": "You connect an agent to your own Claude or ChatGPT and talk to it in plain language. Each agent launches when 10 businesses are on its list.",
+ "b38fac80": {
+  "en": "Joining the list is free, no card needed. Four agents and your website are included, the others are planned as add-ons.",
   "page": "/start/"
  },
- "7c793c94": {
-  "en": "Paid ads agent",
-  "page": "/start/"
- },
- "c41de354": {
-  "en": "Email outreach agent",
-  "page": "/start/"
- },
- "533db6c2": {
-  "en": "Lead response agent",
-  "page": "/start/"
- },
- "939951e5": {
-  "en": "Join the waitlist",
-  "page": "/start/"
- },
- "e8cb1cce": {
-  "en": "Pick at least one agent.",
-  "page": "/start/"
- },
- "b7fa4ecd": {
-  "en": "Free to join. No payment now. Planned price: about $49 a month per business, per agent. <1>Privacy</1>",
-  "page": "/start/"
- },
- "04fcbcdf": {
-  "en": "You are on the list. I will email you when your agent launches.",
-  "page": "/start/"
- },
- "9fd29885": {
-  "en": "<1>Join the Oscar waitlist</1> Oscar is planned at $200 USD per person.",
-  "page": "/start/"
- },
- "2b7543fd": {
-  "en": "What each agent does:",
+ "d4030974": {
+  "en": "What the agents do:",
   "page": "/start/"
  },
  "895fc833": {
@@ -4975,8 +4827,16 @@
   "en": "Not ready for an agent? Follow the build.",
   "page": "/start/"
  },
- "a9b52d24": {
-  "en": "I email when an agent launches or a new case study is out. Rarely, and only with news.",
+ "ef6abeb8": {
+  "en": "I email when a new agent is ready or a new case study is out. Rarely, and only with news.",
+  "page": "/start/"
+ },
+ "d2306dd8": {
+  "en": "Please enter a valid email address.",
+  "page": "/start/"
+ },
+ "516cd3ca": {
+  "en": "Something went wrong. Please try again or email yaroslav@korets.net.",
   "page": "/start/"
  },
  "d0973478": {
@@ -5017,14 +4877,6 @@
  },
  "8050b452": {
   "en": "Details and available times",
-  "page": "/start/"
- },
- "6f5e20cd": {
-  "en": "Already know which agent you need?",
-  "page": "/start/"
- },
- "fac7f0e7": {
-  "en": "Pick the task you want to hand over to AI. I will email you as soon as access to that agent opens. You connect it to your own Claude or ChatGPT and talk to it in plain language.",
   "page": "/start/"
  },
  "9c44ead0": {

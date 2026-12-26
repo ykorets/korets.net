@@ -266,6 +266,9 @@ def localize(source, lang, catalog, url, pages, missing):
             path = re.split(r'[?#]', a['href'])[0]
             if (path if path.endswith('/') else path + '/') in pages:
                 set_attr(el, 'href', f'/{lang}' + a['href'])
+        elif el.tag == 'a' and a.get('href', '').startswith('https://gcsolo.com/?'):
+            # Growth Control Solo has the same language editions.
+            set_attr(el, 'href', a['href'].replace('https://gcsolo.com/', f'https://gcsolo.com/{lang}/', 1))
         elif el.tag == 'script' and a.get('type') == 'application/ld+json' and url.startswith('/build-vs-buy/'):
             graph = json.loads(el.children[0].text)
             for page in graph.get('@graph', []):
