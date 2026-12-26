@@ -21,7 +21,7 @@ export interface Agent {
 // Every agent is offered as part of Growth Control Solo, not on its own (src/data/solo.ts).
 const shared = (a: { name: string; solo: Agent['solo'] }) => a.solo ? [
   { q: `How do I get ${a.name}?`, a: `I offer ${a.name} only as part of Growth Control Solo. ${a.solo.text}` },
-  { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Four agents and your website are included. Add-ons will be priced separately. Joining the pilot list is free, and no card is needed.` },
+  { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Five agents and your website are included. Add-ons will be priced separately. Joining the pilot list is free, and no card is needed.` },
   { q: 'When can I start?', a: 'Not yet. I am checking demand before building the full version. Join the pilot list, and I will email you if your business fits the pilot.' },
   { q: 'How do I use it?', a: 'You connect your own AI assistant, such as Claude, ChatGPT or Muse, and talk to it in plain language, by text or by voice. We set it up together on a call.' },
 ] : [
@@ -32,12 +32,12 @@ const owner = (name: string) => ({ q: 'Who is behind it?', a: `I am Yaro Korets.
 const base: Omit<Agent, 'color' | 'svg'>[] = [
   {
     slug: 'hunter', name: 'Hunter', role: 'Paid ads agent',
-    solo: { status: 'addon', text: 'Hunter is planned as an add-on. Its price is not set yet, and your ad budget is paid separately.' },
+    solo: { status: 'included', text: 'Hunter is included in the plan, and you run it yourself. If you want an experienced marketer to review its work, that is a paid add-on. Your ad budget is paid separately.' },
     short: 'Researches, builds and manages search and social ad campaigns within the budgets you set.',
     title: 'A paid ads agent you run from', titleAccent: 'Claude or ChatGPT.',
     lead: 'Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies.',
     metaTitle: 'Hunter: paid ads AI agent for Claude and ChatGPT | Yaro Korets',
-    metaDescription: 'Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Planned as an add-on in Growth Control Solo.',
+    metaDescription: 'Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Included in Growth Control Solo.',
     does: [
       { tag: 'RESEARCH', title: 'Research and strategy', points: ['Studies your services, prices and competitors', 'Proposes which service to sell, at what price, on which platform', 'Nothing launches until you approve the strategy'] },
       { tag: 'BUILD', title: 'Campaigns and ads', points: ['Builds campaigns, ad groups, keywords and ad copy', 'Works within the approved strategy and your budgets', 'Blocks the platforms’ auto-applied recommendations'] },

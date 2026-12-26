@@ -535,8 +535,8 @@
   "en": "What does it cost?",
   "page": "/agents/figaro/"
  },
- "ae23166e": {
-  "en": "Growth Control Solo costs $297 for the first 3 months, then $99 a month. Four agents and your website are included. Add-ons will be priced separately. Joining the pilot list is free, and no card is needed.",
+ "fbe6c2db": {
+  "en": "Growth Control Solo costs $297 for the first 3 months, then $99 a month. Five agents and your website are included. Add-ons will be priced separately. Joining the pilot list is free, and no card is needed.",
   "page": "/agents/figaro/"
  },
  "d99813ae": {
@@ -591,8 +591,8 @@
   "en": "Hunter: paid ads AI agent for Claude and ChatGPT | Yaro Korets",
   "page": "/agents/hunter/"
  },
- "d62e6298": {
-  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Planned as an add-on in Growth Control Solo.",
+ "4ff8b23a": {
+  "en": "Hunter is an AI agent that researches, builds and manages paid ad campaigns within your budgets. Included in Growth Control Solo.",
   "page": "/agents/hunter/"
  },
  "4cd3fae8": {
@@ -615,12 +615,8 @@
   "en": "Hunter researches your market, proposes a strategy, then builds and manages your ad campaigns within the budgets you set. It runs the advertising for my own companies.",
   "page": "/agents/hunter/"
  },
- "c6850be1": {
-  "en": "Add-on in Growth Control Solo",
-  "page": "/agents/hunter/"
- },
- "f4fb1028": {
-  "en": "Hunter is planned as an add-on. Its price is not set yet, and your ad budget is paid separately.",
+ "508c59ea": {
+  "en": "Hunter is included in the plan, and you run it yourself. If you want an experienced marketer to review its work, that is a paid add-on. Your ad budget is paid separately.",
   "page": "/agents/hunter/"
  },
  "d15e7c89": {
@@ -863,8 +859,8 @@
   "en": "How do I get Hunter?",
   "page": "/agents/hunter/"
  },
- "f7f782d8": {
-  "en": "I offer Hunter only as part of Growth Control Solo. Hunter is planned as an add-on. Its price is not set yet, and your ad budget is paid separately.",
+ "24998f38": {
+  "en": "I offer Hunter only as part of Growth Control Solo. Hunter is included in the plan, and you run it yourself. If you want an experienced marketer to review its work, that is a paid add-on. Your ad budget is paid separately.",
   "page": "/agents/hunter/"
  },
  "c9ad8f0d": {
@@ -915,8 +911,8 @@
   "en": "Each agent does one job. I offer them through Growth Control Solo: one subscription, one client database, and your own Claude, ChatGPT or Muse to run it from.",
   "page": "/agents/"
  },
- "98df210a": {
-  "en": "$297 for the first 3 months, then $99 a month. Four agents and your website are included. Joining the list is free.",
+ "639d8b92": {
+  "en": "$297 for the first 3 months, then $99 a month. Five agents and your website are included. Joining the list is free.",
   "page": "/agents/"
  },
  "b657a41f": {
@@ -933,6 +929,10 @@
  },
  "f6e1e495": {
   "en": "About Figaro",
+  "page": "/agents/"
+ },
+ "c6850be1": {
+  "en": "Add-on in Growth Control Solo",
   "page": "/agents/"
  },
  "52dfbeee": {
@@ -4047,8 +4047,8 @@
   "en": "$297 for the first 3 months, then $99 a month",
   "page": "/"
  },
- "7a76c0de": {
-  "en": "Four agents and your website are included.",
+ "2293c1f2": {
+  "en": "Five agents and your website are included.",
   "page": "/"
  },
  "946c9605": {
@@ -4783,40 +4783,92 @@
   "en": "You can ask to see, correct or delete what I hold about you, or unsubscribe at any time. Email <1>yaroslav@korets.net</1> and I will reply within 30 days.",
   "page": "/privacy/"
  },
- "85c16ccb": {
-  "en": "Yaro Korets — AI agents that run my companies",
+ "2febc2fb": {
+  "en": "Growth Control Solo: AI agents for your business | Yaro Korets",
   "page": "/start/"
  },
- "b9eb1d0e": {
-  "en": "I build businesses in California with AI agents and show how it works. Book a personal business consultation, join the Growth Control Solo pilot or get email updates.",
+ "0999b886": {
+  "en": "AI agents run my companies. Growth Control Solo gives a one-person business the same kind of team, with one client database, run from Claude, ChatGPT or Muse.",
   "page": "/start/"
  },
  "79aa6dab": {
   "en": "korets.net",
   "page": "/start/"
  },
- "24bbff26": {
-  "en": "I build businesses in California <1>with AI agents.</1>",
+ "b1e641a2": {
+  "en": "AI agents run my companies. <1>Hire them for yours.</1>",
   "page": "/start/"
  },
- "795e1745": {
-  "en": "I am Yaro Korets. My agents run the advertising, outreach, inquiries and social media of my own companies. Here I show how it works and offer the same agents to other businesses.",
+ "e05af984": {
+  "en": "I am Yaro Korets. Growth Control Solo is for people who work for themselves: photographers, event and rental businesses, and other services. You get a team of AI agents and one client database, and you run them from your own Claude, ChatGPT or Muse.",
   "page": "/start/"
  },
- "2682dc23": {
-  "en": "Hire AI agents for your business.",
+ "b0637f60": {
+  "en": "$297 for the first 3 months, then $99 a month. The pilot has not started yet. Joining the list is free, no card needed.",
   "page": "/start/"
  },
- "b214a9a9": {
-  "en": "For people who run a business on their own. A team of AI agents and one client database they all work from. You run them from your own Claude, ChatGPT or Muse.",
+ "7ff7417a": {
+  "en": "Five agents and your website are in the plan.",
   "page": "/start/"
  },
- "b38fac80": {
-  "en": "Joining the list is free, no card needed. Four agents and your website are included, the others are planned as add-ons.",
+ "6e59d455": {
+  "en": "Runs your ads instead of an agency",
   "page": "/start/"
  },
- "d4030974": {
-  "en": "What the agents do:",
+ "80d63402": {
+  "en": "Follows up with every lead",
+  "page": "/start/"
+ },
+ "ca72b00a": {
+  "en": "Builds your website with a form and a booking calendar",
+  "page": "/start/"
+ },
+ "e1ae4570": {
+  "en": "Mateo",
+  "page": "/start/"
+ },
+ "de3d3c88": {
+  "en": "Tracks promises, asks for reviews, invites clients back",
+  "page": "/start/"
+ },
+ "2f1281ca": {
+  "en": "Watches unpaid deposits",
+  "page": "/start/"
+ },
+ "62e83bbe": {
+  "en": "Planned as add-ons: social media, finances, contracts and search. An experienced marketer can also review Hunter’s work for an extra fee. Ad spend is separate.",
+  "page": "/start/"
+ },
+ "33cdd09e": {
+  "en": "Tested on my own company",
+  "page": "/start/"
+ },
+ "01d060ca": {
+  "en": "261 inquiries and $41,250 in booked jobs.",
+  "page": "/start/"
+ },
+ "f3a9c800": {
+  "en": "That is Stretch Tent, my event rental company in California, from August to December 6, 2026. AI agents run the office. Only the install crews are human.",
+  "page": "/start/"
+ },
+ "752cf446": {
+  "en": "Read the case",
+  "page": "/start/"
+ },
+ "7d9259d1": {
+  "en": "Tax and accounting firms",
+  "page": "/start/"
+ },
+ "a4db3eee": {
+  "en": "Own a tax or accounting firm?",
+  "page": "/start/"
+ },
+ "73f5d0df": {
+  "en": "Growth Control Solo is for one-person businesses. For firms with a team I build Growth Control: agents that work in the systems you already use.",
+  "page": "/start/"
+ },
+ "0f499706": {
+  "en": "See Growth Control",
   "page": "/start/"
  },
  "895fc833": {
@@ -4847,8 +4899,8 @@
   "en": "A call",
   "page": "/start/"
  },
- "7a8c1c85": {
-  "en": "Own a practice or a company, or invest?",
+ "ed04698a": {
+  "en": "Have a bigger company, or invest?",
   "page": "/start/"
  },
  "824fab77": {
@@ -4867,12 +4919,12 @@
   "en": "Personal consultation for business owners",
   "page": "/start/"
  },
- "a1e193f4": {
-  "en": "Where to start with AI in your company?",
+ "071ab4de": {
+  "en": "Have a team and a bigger company?",
   "page": "/start/"
  },
- "b557211b": {
-  "en": "In one hour we examine how your business earns money, where AI can increase net profit, and how agents give you live telemetry of your company — like in Formula 1 — so you discuss live data with an AI model and give it tools to act.",
+ "ba74fc59": {
+  "en": "In one hour we examine how your business earns money, where AI can increase net profit, and what to start with.",
   "page": "/start/"
  },
  "8050b452": {
