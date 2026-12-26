@@ -4,7 +4,7 @@ import { breadcrumbs, PERSON_ID, SITE } from '../../data/person';
 import OscarWorkflow from '../../components/OscarWorkflow.astro';
 import BookingWorkflow from '../../components/BookingWorkflow.astro';
 import Base from '../../layouts/Base.astro';
-import { OSCAR_JOIN_PATH } from '../../data/agents';
+import { soloLink } from '../../data/solo';
 import '../../styles/service.css';
 
 export function getStaticPaths() {
@@ -167,9 +167,9 @@ const usd = (v: number) => '$' + v.toLocaleString('en-US');
       <div class="sv-final">
         {social ? <>
           <h2>See how I use Oscar</h2>
-          <p class="sv-final-text">I use Oscar to plan posts, adapt them to each channel and review results. Join the waitlist for the hosted version.</p>
+          <p class="sv-final-text">I use Oscar to plan posts, adapt them to each channel and review results. It is a planned add-on in Growth Control Solo.</p>
           <div class="sv-ctas">
-            <a class="sv-cta" rel="nofollow" data-choice="oscar_join" href={OSCAR_JOIN_PATH}>Join the Oscar waitlist</a>
+            <a class="sv-cta" data-choice="oscar_join" data-solo="oscar" href={soloLink('oscar')}>Join the pilot list</a>
             <a class="sv-ghost" data-choice="oscar_preview" href="/agents/oscar/#oscar-analytics">Explore the analytics demo</a>
           </div>
         </> : <>

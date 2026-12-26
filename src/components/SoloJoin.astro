@@ -1,0 +1,39 @@
+---
+// Sign-up card on an agent page: the agent comes with Growth Control Solo, not on its own.
+import { soloLink, SOLO_PRICE } from '../data/solo';
+import type { Agent } from '../data/agents';
+interface Props { agent: Agent }
+const { agent: a } = Astro.props;
+---
+<div class="sj" id="join">
+  {a.solo ? (
+    <>
+      <span class="sj-tag">{a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo'}</span>
+      <p class="sj-text">{a.solo.text}</p>
+      <div class="sj-row">
+        <a class="sv-cta" data-solo={a.slug} href={soloLink(a.slug)}>Join the pilot list</a>
+        <a class="sv-ghost" data-solo={a.slug} href={soloLink(a.slug, false)}>See Growth Control Solo</a>
+      </div>
+      <span class="sj-fine">{SOLO_PRICE}. Joining the list is free, no card needed.</span>
+    </>
+  ) : (
+    <>
+      <span class="sj-tag">Not in Growth Control Solo yet</span>
+      <p class="sj-text">There is no separate sign-up for {a.name}. If you need email outreach for your company, tell me about it.</p>
+      <div class="sj-row">
+        <a class="sv-cta" href="/#book" data-only-lang="en">Book a call</a>
+        <a class="sv-cta" href="/consultation/" data-consult-link data-only-lang="ru uk">Consultation</a>
+        <a class="sv-ghost" data-solo={a.slug} href={soloLink(a.slug, false)}>See Growth Control Solo</a>
+      </div>
+    </>
+  )}
+</div>
+
+<style is:global>
+.sj{width:100%;max-width:640px;border-radius:24px;background:rgba(20,17,36,.9);border:1px solid rgba(167,139,250,.3);padding:24px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:96px}
+.sj-tag{align-self:flex-start;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;color:#E9E3FF;padding:7px 12px;border-radius:999px;background:rgba(124,92,250,.3)}
+.sj-text{margin:0;font-size:17px;line-height:1.55;color:#E4E0F5}
+.sj-row{display:flex;flex-wrap:wrap;gap:10px}
+.sj-fine{font-size:14px;line-height:1.5;color:#A9A3C2}
+@media (max-width:640px){.sj{padding:20px}.sj-row a{flex:1 1 100%;justify-content:center}}
+</style>

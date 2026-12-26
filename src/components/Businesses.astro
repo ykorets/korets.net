@@ -1,5 +1,6 @@
 ---
 // Generated from the approved design canvas (Businesses.dc.html); edit freely.
+import { soloLink, SOLO_PRICE } from '../data/solo';
 const { state = {}, props: p = {} } = Astro.props;
 class DCLogic { constructor(props) { this.props = props || {}; this.state = {}; } setState() {} componentDidMount() {} }
 class Component extends DCLogic {
@@ -98,6 +99,22 @@ const v = c.renderVals();
           Read the case
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 5 7 7-7 7"></path></svg>
         </a>
+      </article>
+
+      <article class="bz-tile bz-solo" style="grid-column: 1 / -1; position: relative; overflow: hidden; border-radius: 28px; background: linear-gradient(200deg, rgba(109,74,246,.2) 0%, rgba(20,17,36,.92) 50%); border: 1px solid rgba(167,139,250,.25); padding: 32px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <span style="align-self: flex-start; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; color: #E9E3FF; padding: 6px 10px; border-radius: 999px; background: rgba(124,92,250,.3)">FOUNDER · PILOT</span>
+          <h3 style="margin: 0; font-size: 40px; line-height: 1; letter-spacing: -0.03em; font-weight: 600">Growth Control Solo</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C3DE">The CRM built for your AI assistant. For photographers, event and rental businesses, and others who work for themselves: one client database and a team of AI agents you run from Claude, ChatGPT or Muse.</p>
+        </div>
+        <div style="flex: 0 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 16px; line-height: 1.5; color: #F4F2FF">{SOLO_PRICE}</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #A9A3C2">Four agents and your website are included.</span>
+          <a class="bz-link" data-solo="home" href={soloLink('home', false)} style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: #EDE9FE; text-decoration: none; min-height: 44px">
+            gcsolo.com
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </a>
+        </div>
       </article>
 
     </div>

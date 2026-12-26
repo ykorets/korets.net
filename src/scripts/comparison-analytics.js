@@ -1,4 +1,4 @@
-// Loaded before the inline waitlist, Cal and checkout handlers. Never read form values.
+// Loaded before the inline Cal and checkout handlers. Never read form values.
 (() => {
   const key = 'korets-comparison-v1';
   const topic = location.pathname.match(/^\/(?:uk\/|ru\/)?build-vs-buy\/(ai-(?:document-automation|appointment-booking|social-media-manager))\/$/)?.[1];
@@ -47,11 +47,12 @@
       }
       send('comparison_click', { comparison_topic: topic, calculator_used: used ? 'yes' : 'no', destination });
     },
-    waitlist(agent) {
-      if (seen.has(agent)) return;
-      seen.add(agent);
-      const source = agent === 'oscar' ? context('oscar') : {};
-      send('generate_lead', { ...source, waitlist: agent, lead_type: 'waitlist' });
+    solo(page) {
+      if (seen.has(page)) return;
+      seen.add(page);
+      const source = page === 'oscar' ? context('oscar') : {};
+      // A click through to gcsolo.com; the sign-up itself is counted there.
+      send('select_content', { ...source, content_type: 'growth_control_solo', content_id: page });
       if (source.comparison_topic) clear();
     },
     call(data) {

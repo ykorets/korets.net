@@ -1,21 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE, breadcrumbs } from '../../data/person';
-import { agents, WAITLIST_GOAL, PLANNED_PRICE, OSCAR_PRICE } from '../../data/agents';
+import { agents } from '../../data/agents';
+import { soloLink, SOLO_PRICE } from '../../data/solo';
 import '../../styles/service.css';
 const graph = [
-  { '@type': 'ItemList', name: 'AI agents with a waitlist', itemListElement: agents.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.name} — ${a.role}`, url: `${SITE}/agents/${a.slug}/` })) },
+  { '@type': 'ItemList', name: 'AI agents', itemListElement: agents.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.name} — ${a.role}`, url: `${SITE}/agents/${a.slug}/` })) },
   breadcrumbs([['Home', '/'], ['AI agents', '/agents/']]),
 ];
 ---
-<Base title="AI agents you connect to Claude or ChatGPT — waitlists | Yaro Korets" description="Hunter, Marco, Figaro and Oscar run my own companies. Join a waitlist: each agent launches as a hosted connector when 10 businesses want it." path="/agents/" current="AI Agents" graph={graph}>
+<Base title="AI agents you run from Claude or ChatGPT | Yaro Korets" description="Hunter, Figaro and Oscar run my own companies. I offer them to one-person businesses through Growth Control Solo, with one client database for all of them." path="/agents/" current="AI Agents" graph={graph}>
 <div class="sv agi">
   <section class="sv-head">
     <div aria-hidden="true" class="sv-glow"></div>
     <div class="sv-head-inner">
-      <span class="sv-eyebrow">AI agents · Hosted connectors · Waitlists</span>
+      <span class="sv-eyebrow">AI agents · Growth Control Solo</span>
       <h1>The agents that run my companies, <span class="sv-grad">for yours.</span></h1>
-      <p class="sv-lead">Each agent does one job. You connect it to your own Claude or ChatGPT and talk to it in plain language. I launch an agent when {WAITLIST_GOAL} businesses are on its waitlist. Oscar is planned at {OSCAR_PRICE}. For the other agents, the planned price is about {PLANNED_PRICE} a month per business, per agent.</p>
+      <p class="sv-lead">Each agent does one job. I offer them through Growth Control Solo: one subscription, one client database, and your own Claude, ChatGPT or Muse to run it from.</p>
+      <div class="sv-ctas">
+        <a class="sv-cta" data-solo="agents" href={soloLink('agents')}>Join the pilot list</a>
+        <a class="sv-ghost" data-solo="agents" href={soloLink('agents', false)}>See Growth Control Solo</a>
+      </div>
+      <span class="sv-note">{SOLO_PRICE}. Four agents and your website are included. Joining the list is free.</span>
     </div>
   </section>
   <section class="sv-sec" aria-label="Agents">
@@ -26,11 +32,12 @@ const graph = [
           <span class="sv-tag">{a.role.toUpperCase()}</span>
           <h2 class="agi-name">{a.name}</h2>
           <p>{a.short}</p>
-          <a class="sv-cta agi-cta" href={`/agents/${a.slug}/`}>{a.name} waitlist</a>
+          <span class="agi-solo">{a.solo ? (a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo') : 'Not in Growth Control Solo yet'}</span>
+          <a class="sv-ghost agi-cta" href={`/agents/${a.slug}/`}>About {a.name}</a>
         </article>
       ))}
     </div>
-    <span class="sv-note">These agents run my own companies first. The full team is on <a href="https://growthcontrol.app">growthcontrol.app</a>.</span>
+    <span class="sv-note">These agents run my own companies first. The full Growth Control Solo team is on <a data-solo="agents" href={soloLink('agents', false)}>gcsolo.com</a>.</span>
   </section>
 </div>
 </Base>
@@ -42,5 +49,6 @@ const graph = [
 .agi-portrait{color:var(--sig);max-width:170px}
 .agi-portrait svg{width:100%!important;height:auto!important;display:block}
 .agi-portrait .pj-face path{stroke-dasharray:none}
+.agi-solo{font-size:14px;color:#C4B5FD}
 .agi-cta{align-self:flex-start;margin-top:6px}
 </style>
