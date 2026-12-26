@@ -32,7 +32,7 @@ const graph = [
           <span class="sv-tag">{a.role.toUpperCase()}</span>
           <h2 class="agi-name">{a.name}</h2>
           <p>{a.short}</p>
-          <span class="agi-solo">{a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo'}</span>
+          <span class="agi-solo">{a.slug === 'oscar' ? 'iPhone app, or an add-on in Growth Control Solo' : a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo'}</span>
           <a class="sv-ghost agi-cta" href={`/agents/${a.slug}/`}>About {a.name}</a>
         </article>
       ))}

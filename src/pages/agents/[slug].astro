@@ -6,7 +6,7 @@ import SoloJoin from '../../components/SoloJoin.astro';
 import { PERSON_ID, SITE, breadcrumbs } from '../../data/person';
 import '../../styles/oscar-preview.css';
 import { agents } from '../../data/agents';
-import { soloLink, SOLO_PRICE } from '../../data/solo';
+import { oscarLink, soloLink, SOLO_PRICE } from '../../data/solo';
 
 export function getStaticPaths() {
   return agents.map((agent) => ({ params: { slug: agent.slug }, props: { agent } }));
@@ -32,7 +32,7 @@ const graph = [
 ---
 <Base title={a.metaTitle} description={a.metaDescription} path={path} current="AI Agents" graph={graph}>
 <div class="ag" style={`--sig:${a.color}`}>
-<ServicePage eyebrow={`${a.name} · ${a.role}`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={`Get ${a.name} with Growth Control Solo.`} ctaText={`One client database and a team of agents for a one-person business. ${SOLO_PRICE}. Joining the pilot list is free.`}>
+<ServicePage eyebrow={`${a.name} · ${a.role}`} title={a.title} titleAccent={a.titleAccent} lead={a.lead} faqs={a.faqs} faqTitle={`Questions about ${a.name}`} ctaTitle={isOscar ? 'Get Oscar on your iPhone.' : `Get ${a.name} with Growth Control Solo.`} ctaText={isOscar ? 'Record once and get videos and posts for your channels. $99 a month. Joining the waitlist is free.' : `One client database and a team of agents for a one-person business. ${SOLO_PRICE}. Joining the pilot list is free.`}>
   <Fragment slot="ctas">
     <SoloJoin agent={a} />
     <div class="ag-portrait" aria-hidden="true" set:html={a.svg} />
@@ -100,13 +100,18 @@ const graph = [
 
   <section class="sv-sec" aria-labelledby="how-h">
     <h2 id="how-h">How you get {a.name}</h2>
-    <ol class="sv-steps">
+    {isOscar ? <ol class="sv-steps">
+      <li><strong>1. Join the waitlist</strong><span>Leave your email on oscar.gcsolo.com. It is free.</span></li>
+      <li><strong>2. Get your invitation</strong><span>I will email you when there is a place, with what is included and the price.</span></li>
+      <li><strong>3. Record on your iPhone</strong><span>Answer one question in your own words, in as many takes as you need.</span></li>
+      <li><strong>4. Approve and publish</strong><span>You check the text, the video and each post before it goes out.</span></li>
+    </ol> : <ol class="sv-steps">
       <li><strong>1. Join the pilot list</strong><span>Tell me about your business on gcsolo.com. It is free, and I will email you if it fits the pilot.</span></li>
       <li><strong>2. Do the interview</strong><span>We go through your services, prices and rules on a call. Your setup is built from your answers.</span></li>
       <li><strong>3. Connect your AI assistant</strong><span>Claude, ChatGPT or Muse. You approve the access and set what needs your approval.</span></li>
       <li><strong>4. Talk to it</strong><span>Ask for a report or give a task in plain language, by text or by voice.</span></li>
-    </ol>
-    <span class="sv-note">I will onboard the first 100 clients myself.</span>
+    </ol>}
+    {!isOscar && <span class="sv-note">I will onboard the first 100 clients myself.</span>}
   </section>
 
   <section class="sv-sec" aria-labelledby="status-h">
@@ -127,7 +132,7 @@ const graph = [
     </div>
   </section>
 
-  <a slot="final" class="sv-cta" data-solo={a.slug} href={soloLink(a.slug)}>Join the pilot list</a>
+  <a slot="final" class="sv-cta" data-solo={isOscar ? 'oscar-app' : a.slug} href={isOscar ? oscarLink('oscar') : soloLink(a.slug)}>{isOscar ? 'Join the Oscar waitlist' : 'Join the pilot list'}</a>
 </ServicePage>
 </div>
 </Base>

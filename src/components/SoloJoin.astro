@@ -1,18 +1,21 @@
 ---
-// Sign-up card on an agent page: the agent comes with Growth Control Solo, not on its own.
-import { soloLink, SOLO_PRICE } from '../data/solo';
+// Sign-up card on an agent page: the agent comes with Growth Control Solo, not on its own. Oscar is the exception: it has its own site and waitlist.
+import { oscarLink, soloLink, SOLO_PRICE } from '../data/solo';
 import type { Agent } from '../data/agents';
 interface Props { agent: Agent }
 const { agent: a } = Astro.props;
+const own = a.slug === 'oscar';
 ---
 <div class="sj" id="join">
-  <span class="sj-tag">{a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo'}</span>
+  <span class="sj-tag">{own ? 'iPhone app' : a.solo.status === 'included' ? 'Included in Growth Control Solo' : 'Add-on in Growth Control Solo'}</span>
   <p class="sj-text">{a.solo.text}</p>
   <div class="sj-row">
-    <a class="sv-cta" data-solo={a.slug} href={soloLink(a.slug)}>Join the pilot list</a>
+    {own ? <a class="sv-cta" data-solo="oscar-app" href={oscarLink('oscar')}>Join the Oscar waitlist</a> :
+    <a class="sv-cta" data-solo={a.slug} href={soloLink(a.slug)}>Join the pilot list</a>}
     <a class="sv-ghost" data-solo={a.slug} href={soloLink(a.slug, false)}>See Growth Control Solo</a>
   </div>
-  <span class="sj-fine">{SOLO_PRICE}. Joining the list is free, no card needed.</span>
+  {own ? <span class="sj-fine">Joining the waitlist is free, no card needed.</span> :
+  <span class="sj-fine">{SOLO_PRICE}. Joining the list is free, no card needed.</span>}
 </div>
 
 <style is:global>

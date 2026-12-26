@@ -931,6 +931,10 @@
   "en": "About Figaro",
   "page": "/agents/"
  },
+ "e2bd8dd5": {
+  "en": "iPhone app, or an add-on in Growth Control Solo",
+  "page": "/agents/"
+ },
  "52dfbeee": {
   "en": "About Oscar",
   "page": "/agents/"
@@ -1119,8 +1123,8 @@
   "en": "Oscar: social media AI agent for Claude and ChatGPT | Yaro Korets",
   "page": "/agents/oscar/"
  },
- "e11fa267": {
-  "en": "Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. Planned as an add-on in Growth Control Solo.",
+ "1b1fe23e": {
+  "en": "Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. $99 a month. Join the waitlist.",
   "page": "/agents/oscar/"
  },
  "3b6c8418": {
@@ -1135,8 +1139,20 @@
   "en": "Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it.",
   "page": "/agents/oscar/"
  },
- "4fb69a48": {
-  "en": "Oscar is planned as an add-on for $99 a month. It will also come out as a separate mobile app.",
+ "b0ad932b": {
+  "en": "iPhone app",
+  "page": "/agents/oscar/"
+ },
+ "a288d9fa": {
+  "en": "Oscar is an iPhone app with its own waitlist. It costs $99 a month. It will also be an add-on in Growth Control Solo.",
+  "page": "/agents/oscar/"
+ },
+ "f6ad7f23": {
+  "en": "Join the Oscar waitlist",
+  "page": "/agents/oscar/"
+ },
+ "1066a062": {
+  "en": "Joining the waitlist is free, no card needed.",
   "page": "/agents/oscar/"
  },
  "f579759e": {
@@ -1351,6 +1367,38 @@
   "en": "How you get Oscar",
   "page": "/agents/oscar/"
  },
+ "18c2b66e": {
+  "en": "1. Join the waitlist",
+  "page": "/agents/oscar/"
+ },
+ "fd935e51": {
+  "en": "Leave your email on oscar.gcsolo.com. It is free.",
+  "page": "/agents/oscar/"
+ },
+ "ca40a962": {
+  "en": "2. Get your invitation",
+  "page": "/agents/oscar/"
+ },
+ "f89e7bf9": {
+  "en": "I will email you when there is a place, with what is included and the price.",
+  "page": "/agents/oscar/"
+ },
+ "fbd6fc08": {
+  "en": "3. Record on your iPhone",
+  "page": "/agents/oscar/"
+ },
+ "7a195aaa": {
+  "en": "Answer one question in your own words, in as many takes as you need.",
+  "page": "/agents/oscar/"
+ },
+ "34ba0e03": {
+  "en": "4. Approve and publish",
+  "page": "/agents/oscar/"
+ },
+ "f5b08ac2": {
+  "en": "You check the text, the video and each post before it goes out.",
+  "page": "/agents/oscar/"
+ },
  "608e5f5e": {
   "en": "I run my own channels through Oscar: YouTube, Instagram, TikTok and Facebook. The YouTube tools are the most complete today.",
   "page": "/agents/oscar/"
@@ -1371,28 +1419,48 @@
   "en": "How do I get Oscar?",
   "page": "/agents/oscar/"
  },
+ "dec0e1ff": {
+  "en": "Join the waitlist on oscar.gcsolo.com. Oscar is an iPhone app of its own, and you do not need Growth Control Solo to use it. It will also be an add-on in Growth Control Solo.",
+  "page": "/agents/oscar/"
+ },
+ "d0f4a28b": {
+  "en": "$99 a month, on its own or as an add-on in Growth Control Solo. Joining the waitlist is free, and no card is needed.",
+  "page": "/agents/oscar/"
+ },
+ "acd88aa7": {
+  "en": "Not yet. Oscar is invite-only and is not in the App Store. I will email you when there is a place.",
+  "page": "/agents/oscar/"
+ },
+ "84be9e58": {
+  "en": "You record one answer on your iPhone. Oscar prepares the videos and posts, and you approve each one before it goes out.",
+  "page": "/agents/oscar/"
+ },
  "bb2328e1": {
   "en": "Which channels does Oscar publish to?",
   "page": "/agents/oscar/"
  },
- "c9c4b828": {
-  "en": "YouTube, Instagram, TikTok and Facebook. Channel availability in Growth Control Solo will depend on the rollout.",
+ "77852783": {
+  "en": "Oscar prepares videos for Instagram, YouTube and TikTok, and posts for LinkedIn, Facebook, X and Threads. You approve each one.",
   "page": "/agents/oscar/"
  },
  "11c1d575": {
   "en": "Does Oscar make the videos?",
   "page": "/agents/oscar/"
  },
- "12b8ee7e": {
-  "en": "No. You film. Oscar plans, writes, prepares the edit brief, publishes and reads the results.",
+ "feae5123": {
+  "en": "You film, and Oscar edits. It cuts pauses and repeats, adds captions and makes a version for each video platform.",
   "page": "/agents/oscar/"
  },
  "8f1850da": {
   "en": "I am Yaro Korets. Oscar is one of the agents that run my own companies.",
   "page": "/agents/oscar/"
  },
- "a358c8e8": {
-  "en": "Get Oscar with Growth Control Solo.",
+ "cfeb5bcf": {
+  "en": "Get Oscar on your iPhone.",
+  "page": "/agents/oscar/"
+ },
+ "ceed528f": {
+  "en": "Record once and get videos and posts for your channels. $99 a month. Joining the waitlist is free.",
   "page": "/agents/oscar/"
  },
  "6a48a4ae": {
@@ -2319,8 +2387,8 @@
   "en": "What I use today",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
- "a66a4364": {
-  "en": "I use Oscar with YouTube, Instagram, TikTok and Facebook. YouTube has the most complete toolset. I still shoot the footage and handle comments. Oscar is a planned add-on in Growth Control Solo. Channel availability for customers will depend on the rollout.",
+ "32c80146": {
+  "en": "I use Oscar with YouTube, Instagram, TikTok and Facebook. YouTube has the most complete toolset. I still shoot the footage and handle comments. Oscar is becoming an iPhone app with its own waitlist, and which channels are ready will be in your invitation.",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "33c7fae9": {
@@ -2375,8 +2443,8 @@
   "en": "See how I use Oscar",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
- "0a8ed3fb": {
-  "en": "I use Oscar to plan posts, adapt them to each channel and review results. It is a planned add-on in Growth Control Solo.",
+ "9ebf05b7": {
+  "en": "I use Oscar to plan posts, adapt them to each channel and review results. It is an iPhone app for $99 a month, and the waitlist is open.",
   "page": "/build-vs-buy/ai-social-media-manager/"
  },
  "6cb31de6": {
