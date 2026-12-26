@@ -1,5 +1,6 @@
 ---
 // Generated from the approved design canvas (Projects.dc.html); edit freely.
+import { oscarLink } from '../data/solo';
 const { state = {}, props: p = {} } = Astro.props;
 class DCLogic { constructor(props) { this.props = props || {}; this.state = {}; } setState() {} componentDidMount() {} }
 class Component extends DCLogic {
@@ -125,6 +126,33 @@ const v = c.renderVals();
           </li>
         </ul>
         </div>
+      </article>
+
+      <article class="pj-tile" style="grid-column: 1 / -1; position: relative; overflow: hidden; border-radius: 28px; background: linear-gradient(200deg, rgba(43,63,240,.42) 0%, rgba(20,17,36,.92) 60%); border: 1px solid rgba(167,139,250,.25); padding: 32px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+        <div style="flex: 0 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; color: #E9E3FF; padding: 6px 10px; border-radius: 999px; background: rgba(124,92,250,.3)">
+            <span class="pj-blink" style="width: 6px; height: 6px; border-radius: 50%; background: #FF4A26; display: inline-block"></span>
+            IPHONE APP · WAITLIST OPEN
+          </span>
+          <h3 style="margin: 0; font-size: 40px; line-height: 1; letter-spacing: -0.03em; font-weight: 600">Oscar by Growth Control</h3>
+          <p style="margin: 0; font-size: 20px; line-height: 1.4; color: #F4F2FF">You talk. Oscar makes the videos and posts.</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C3DE; max-width: 560px">Record one answer on your iPhone and get seven pieces of content, each adapted to its platform. Nothing goes out without your approval. I built it for my own business and run my own channels with it.</p>
+          <ul class="pj-seven" aria-label="What one recording becomes" style="list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px">
+            {['Instagram', 'YouTube', 'TikTok', 'LinkedIn', 'Facebook', 'X', 'Threads'].map((name, i) => (
+              <li class="pj-stage" style={`animation-delay: ${(i * 0.6).toFixed(1)}s; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02); color: #A9A3C2; display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 500`}>
+                <span>{name}</span><span style="font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 11px; font-weight: 400">{i < 3 ? 'video' : 'post'}</span>
+              </li>
+            ))}
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 6px">
+            <a class="pj-link" data-solo="oscar-app" href={oscarLink('home', false)} style="display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: #EDE9FE; text-decoration: none; min-height: 44px">
+              oscar.gcsolo.com
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+            </a>
+            <span style="font-size: 14px; line-height: 1.5; color: #A9A3C2">$99 a month. Joining the waitlist is free.</span>
+          </div>
+        </div>
+        <div class="pj-o" aria-hidden="true"><i><img loading="lazy" decoding="async" src="/img/oscar-yaro.webp" alt="" width="400" height="621"></i><b></b></div>
       </article>
 
       <article class="pj-tile" style="grid-column: 1 / -1; position: relative; overflow: hidden; border-radius: 28px; background: linear-gradient(160deg, rgba(109,74,246,.2) 0%, rgba(20,17,36,.92) 50%); border: 1px solid rgba(167,139,250,.25); padding: 32px; display: flex; flex-direction: column; gap: 28px">
@@ -289,6 +317,11 @@ const v = c.renderVals();
 .motion .pj-skel{animation:pj-skel 1.8s ease-in-out infinite}
 .motion .pj-check{opacity:0;animation:pj-check 5s ease-in-out infinite}
 .motion .pj-blink{animation:pj-blink 1.6s ease-in-out infinite}
+.pj-o{position:relative;flex:0 0 auto;width:min(250px,70vw);aspect-ratio:1/1.163;margin:0 auto 26px;border-radius:50%;background:#fff}
+.pj-o i{position:absolute;inset:5.3% 14.3%;border-radius:50%;overflow:hidden;transform:rotate(-9deg);background:#0D1533}
+.pj-o img{position:absolute;inset:-14%;width:128%;height:128%;max-width:none;object-fit:cover;transform:rotate(9deg)}
+.pj-o b{position:absolute;left:50%;bottom:-26px;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:linear-gradient(#fff,#C4CBE6);box-shadow:0 8px 16px rgba(8,14,70,.45)}
+.pj-o b::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 22%,#FF8A63,#FF4A26 48%,#DF2F10)}
 @keyframes pj-stage{0%,100%{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02);color:#A9A3C2}6%,18%{border-color:rgba(167,139,250,.75);background:rgba(124,92,250,.22);color:#FFFFFF}26%{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02);color:#A9A3C2}}
 @keyframes pj-run{0%{left:0%;opacity:0}4%{opacity:1}96%{opacity:1}100%{left:100%;opacity:0}}
 @keyframes pj-skel{0%,100%{opacity:.35}50%{opacity:.8}}

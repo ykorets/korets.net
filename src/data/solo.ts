@@ -5,8 +5,8 @@ export const SOLO_URL = 'https://gcsolo.com/';
 export const SOLO_PRICE = '$297 for the first 3 months, then $99 a month';
 
 /** Oscar has its own site and waitlist. scripts/i18n.py points these links at /uk/ and /ru/ there. */
-export const oscarLink = (content: string) =>
-  `https://oscar.gcsolo.com/?utm_source=korets.net&utm_medium=referral&utm_campaign=agents&utm_content=${content}#price`;
+export const oscarLink = (content: string, waitlist = true) =>
+  `https://oscar.gcsolo.com/?utm_source=korets.net&utm_medium=referral&utm_campaign=agents&utm_content=${content}${waitlist ? '#price' : ''}`;
 
 /** Link to Growth Control Solo. `content` names the page or agent that sent the visitor. */
 export const soloLink = (content: string, pilot = true) =>
