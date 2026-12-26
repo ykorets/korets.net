@@ -50,9 +50,9 @@
     solo(page) {
       if (seen.has(page)) return;
       seen.add(page);
-      const source = page === 'oscar' ? context('oscar') : {};
-      // A click through to gcsolo.com; the sign-up itself is counted there.
-      send('select_content', { ...source, content_type: 'growth_control_solo', content_id: page });
+      const source = page === 'oscar-app' ? context('oscar') : {};
+      // A click through to gcsolo.com or oscar.gcsolo.com; the sign-up itself is counted there.
+      send('select_content', { ...source, content_type: page === 'oscar-app' ? 'oscar_waitlist' : 'growth_control_solo', content_id: page });
       if (source.comparison_topic) clear();
     },
     call(data) {

@@ -19,12 +19,12 @@ function visitor(consent = 'yes') {
   };
   return { events, open, store };
 }
-test('one calculation, click and one Growth Control Solo click from Oscar', () => {
+test('one calculation, click and one waitlist click from Oscar', () => {
   const {open, events} = visitor();
   const page = open('/uk/build-vs-buy/ai-social-media-manager/');
   page.calculate(); page.calculate(); page.click('oscar_join');
   const oscar = open('/uk/agents/oscar/');
-  oscar.solo('oscar'); oscar.solo('oscar');
+  oscar.solo('oscar-app'); oscar.solo('oscar-app');
   assert.deepEqual(events.map(e => e.name), ['calculator_use','comparison_click','select_content']);
   assert.ok(events.every(e => e.comparison_topic === 'ai-social-media-manager' && e.calculator_used === 'yes'));
 });

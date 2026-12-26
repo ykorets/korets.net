@@ -18,12 +18,18 @@ export interface Agent {
   color: string; svg: string;
 }
 
-// Agents are offered as part of Growth Control Solo (src/data/solo.ts). Oscar will also be a separate mobile app.
+// Agents are offered as part of Growth Control Solo (src/data/solo.ts). Oscar is also an app of its own, with its own waitlist.
 const shared = (a: { name: string; slug: string; solo: Agent['solo'] }) => [
-  { q: `How do I get ${a.name}?`, a: `${a.slug === 'oscar' ? '' : `I offer ${a.name} only as part of Growth Control Solo. `}${a.solo.text}` },
+  { q: `How do I get ${a.name}?`, a: `I offer ${a.name} only as part of Growth Control Solo. ${a.solo.text}` },
   { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Six agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.` },
   { q: 'When can I start?', a: 'Not yet. I am checking demand before building the full version. Join the pilot list, and I will email you if your business fits the pilot.' },
   { q: 'How do I use it?', a: 'You connect your own AI assistant, such as Claude, ChatGPT or Muse, and talk to it in plain language, by text or by voice. We set it up together on a call.' },
+];
+const oscarApp = [
+  { q: 'How do I get Oscar?', a: 'Join the waitlist on oscar.gcsolo.com. Oscar is an iPhone app of its own, and you do not need Growth Control Solo to use it. It will also be an add-on in Growth Control Solo.' },
+  { q: 'What does it cost?', a: '$99 a month, on its own or as an add-on in Growth Control Solo. Joining the waitlist is free, and no card is needed.' },
+  { q: 'When can I start?', a: 'Not yet. Oscar is invite-only and is not in the App Store. I will email you when there is a place.' },
+  { q: 'How do I use it?', a: 'You record one answer on your iPhone. Oscar prepares the videos and posts, and you approve each one before it goes out.' },
 ];
 const owner = (name: string) => ({ q: 'Who is behind it?', a: `I am Yaro Korets. ${name} is one of the agents that run my own companies.` });
 
@@ -117,12 +123,12 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'oscar', name: 'Oscar', role: 'Social media agent',
-    solo: { status: 'addon', text: 'Oscar is planned as an add-on for $99 a month. It will also come out as a separate mobile app.' },
+    solo: { status: 'addon', text: 'Oscar is an iPhone app with its own waitlist. It costs $99 a month. It will also be an add-on in Growth Control Solo.' },
     short: 'Plans your content, writes the posts, publishes them to your channels and learns from the results.',
     title: 'A social media agent that plans, writes and', titleAccent: 'publishes.',
     lead: 'Oscar keeps the content plan, writes posts in your voice, publishes them to your channels and reads the results to decide what comes next. I run my own channels through it.',
     metaTitle: 'Oscar: social media AI agent for Claude and ChatGPT | Yaro Korets',
-    metaDescription: 'Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. Planned as an add-on in Growth Control Solo.',
+    metaDescription: 'Oscar is an AI agent that plans social content, writes posts in your voice, publishes to your channels and reads the analytics. $99 a month. Join the waitlist.',
     does: [
       { tag: 'STRATEGY', title: 'The content plan', points: ['Channels, topics and audiences: what, where, when and how often', 'Keeps a bank of your ideas and picks the most timely one', 'Updates the plan as results come in'] },
       { tag: 'CONTENT', title: 'Posts in your voice', points: ['Writes posts from your ideas and notes', 'Writes the brief for the video edit and checks the result', 'Uses what the analytics show is working'] },
@@ -133,14 +139,14 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
     notYet: 'Oscar does not film for you, and replying to comments is not part of the first version.',
     fits: 'Owners and small teams who want to publish regularly without a social media manager.',
     faqs: [
-      { q: 'Which channels does Oscar publish to?', a: 'YouTube, Instagram, TikTok and Facebook. Channel availability in Growth Control Solo will depend on the rollout.' },
-      { q: 'Does Oscar make the videos?', a: 'No. You film. Oscar plans, writes, prepares the edit brief, publishes and reads the results.' },
+      { q: 'Which channels does Oscar publish to?', a: 'Oscar prepares videos for Instagram, YouTube and TikTok, and posts for LinkedIn, Facebook, X and Threads. You approve each one.' },
+      { q: 'Does Oscar make the videos?', a: 'You film, and Oscar edits. It cuts pauses and repeats, adds captions and makes a version for each video platform.' },
     ],
   },
 ];
 
 export const agents: Agent[] = base.map((a) => ({
   ...a,
-  faqs: [...shared(a), ...a.faqs, owner(a.name)],
+  faqs: [...(a.slug === 'oscar' ? oscarApp : shared(a)), ...a.faqs, owner(a.name)],
   ...(portraits as Record<string, { color: string; svg: string }>)[a.slug],
 }));
