@@ -13,6 +13,7 @@ const team = [
   { name: 'Leo', color: '#f3bb71', job: 'Builds your website with a form and a booking calendar' },
   { name: 'Mateo', color: '#9eb6f6', job: 'Tracks promises, asks for reviews, invites clients back' },
   { name: 'Pacioli', color: '#83dcc7', job: 'Watches unpaid deposits' },
+  { name: 'Atticus', color: '#d4a2da', job: 'Sends your contracts for signature and tracks who signed' },
 ];
 ---
 <Base bare noindex title="Growth Control Solo: AI agents for your business | Yaro Korets" description="AI agents run my companies. Growth Control Solo gives a one-person business the same kind of team, with one client database, run from Claude, ChatGPT or Muse." path="/start/">
@@ -34,11 +35,11 @@ const team = [
 
   <section class="st-box st-box-main" aria-labelledby="st-agents-h">
     <span class="sv-eyebrow">Growth Control Solo</span>
-    <h2 id="st-agents-h">Five agents and your website are in the plan.</h2>
+    <h2 id="st-agents-h">Six agents and your website are in the plan.</h2>
     <ul class="st-team">
       {team.map((a) => <li style={`--sig:${a.color}`}><b>{a.name}</b><span>{a.job}</span></li>)}
     </ul>
-    <p class="st-text">Planned as add-ons: social media for $100 a month, finding partners for $50 a month, plus finances, contracts and search. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.</p>
+    <p class="st-text">Planned as add-ons: social media for $99 a month, finding partners for $59 a month, and search. An agent for finances is in development. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.</p>
     <a class="st-btn st-btn-ghost st-call" data-solo="start" href={soloLink('start', false)}>See Growth Control Solo</a>
   </section>
 
