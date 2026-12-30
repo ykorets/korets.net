@@ -4899,8 +4899,8 @@
   "en": "Growth Control Solo: AI agents for your business | Yaro Korets",
   "page": "/start/"
  },
- "0999b886": {
-  "en": "AI agents run my companies. Growth Control Solo gives a one-person business the same kind of team, with one client database, run from Claude, ChatGPT or Muse.",
+ "0cd2f5fa": {
+  "en": "Growth Control Solo gives small US service businesses six AI agents, a website and a database for clients, jobs and payments. You close the sale.",
   "page": "/start/"
  },
  "79aa6dab": {
@@ -4911,8 +4911,16 @@
   "en": "AI agents run my companies. <1>Hire them for yours.</1>",
   "page": "/start/"
  },
- "e05af984": {
-  "en": "I am Yaro Korets. Growth Control Solo is for people who work for themselves: photographers, event and rental businesses, and other services. You get a team of AI agents and one client database, and you run them from your own Claude, ChatGPT or Muse.",
+ "dc3a74f0": {
+  "en": "<1>Growth Control Solo</1> is for people who work for themselves or run a small service business in the US.",
+  "page": "/start/"
+ },
+ "01878638": {
+  "en": "Do you shoot weddings, plan events, rent out equipment or consult online? While you’re with a client, your agents reply to new inquiries and find out what each person needs. You step in to close the sale.",
+  "page": "/start/"
+ },
+ "82496276": {
+  "en": "Join the Solo pilot list",
   "page": "/start/"
  },
  "b0637f60": {
@@ -4923,48 +4931,88 @@
   "en": "Six agents and your website are in the plan.",
   "page": "/start/"
  },
- "6e59d455": {
-  "en": "Runs your ads instead of an agency",
+ "dd87a816": {
+  "en": "You get a database for your business. Your agents can see each client’s messages, jobs and payments, so you don’t have to retype dates, prices and terms on contracts and invoices.",
   "page": "/start/"
  },
- "80d63402": {
-  "en": "Follows up with every lead",
+ "22865387": {
+  "en": "Runs your ads instead of an agency.",
   "page": "/start/"
  },
- "ca72b00a": {
-  "en": "Builds your website with a form and a booking calendar",
+ "29376a9b": {
+  "en": "Keeps the conversation going, asks about dates and budget, then hands you the details when the client is ready to talk.",
+  "page": "/start/"
+ },
+ "cf0ba6b9": {
+  "en": "Builds and updates your website with an inquiry form and booking calendar. New landing pages for ads are an extra.",
   "page": "/start/"
  },
  "e1ae4570": {
   "en": "Mateo",
   "page": "/start/"
  },
- "de3d3c88": {
-  "en": "Tracks promises, asks for reviews, invites clients back",
+ "882d6a30": {
+  "en": "Reminds you what you promised, asks clients for reviews and invites them back.",
   "page": "/start/"
  },
- "2f1281ca": {
-  "en": "Watches unpaid deposits",
+ "c8d7d4ea": {
+  "en": "Tracks deposits. With the billing add-on, it sends invoices, collects payments and flags overdue balances.",
   "page": "/start/"
  },
- "9531a578": {
-  "en": "Sends your contracts for signature and tracks who signed",
+ "3b7ff8a5": {
+  "en": "Sends contracts for signature, tracks who signed and reminds anyone who hasn’t.",
   "page": "/start/"
  },
- "56621e9f": {
-  "en": "Planned as add-ons: social media for $99 a month, emails to potential partners for $59 a month, and search. An agent for finances is in development. A top marketer can review Hunter’s work twice a month for $200 a month more. Ad spend is separate.",
+ "1e777f69": {
+  "en": "How you’ll work with your agents",
   "page": "/start/"
  },
- "33cdd09e": {
-  "en": "Tested on my own company",
+ "70bf8f82": {
+  "en": "Connect your own AI assistant, such as ChatGPT, Claude or Muse. Ask it, “Who signed the contract but hasn’t paid the deposit yet?”",
   "page": "/start/"
  },
- "01d060ca": {
-  "en": "261 inquiries and $41,250 in booked jobs.",
+ "dc1753cf": {
+  "en": "We’re planning a mobile app for Solo. Choose any agent to see which clients and tasks it’s handling, what it’s done and what needs your attention.",
   "page": "/start/"
  },
- "f3a9c800": {
-  "en": "That is Stretch Tent, my event rental company in California, from August to December 6, 2026. AI agents run the office. Only the install crews are human.",
+ "91bf3876": {
+  "en": "Planned add-ons",
+  "page": "/start/"
+ },
+ "cc7b6333": {
+  "en": "<1>Diego (Atlas) · $99/month</1> Helps people and AI agents find your site. Checks how you appear on Google and whether AI assistants recommend you, then suggests improvements (SEO and GEO).",
+  "page": "/start/"
+ },
+ "093f2a51": {
+  "en": "<1>Marco · $59/month</1> Finds potential partners and emails them on your behalf.",
+  "page": "/start/"
+ },
+ "e05494cf": {
+  "en": "Ad spend is separate. For $200 a month, a marketing specialist reviews Hunter’s work twice a month. Cosimo, the finance agent, is in development.",
+  "page": "/start/"
+ },
+ "3ff10325": {
+  "en": "Oscar for iOS",
+  "page": "/start/"
+ },
+ "94f61d4e": {
+  "en": "Oscar drafts and schedules social posts and tracks comments and reviews. You’ll be able to use it as a standalone iPhone app without Solo or add it to Solo for $99 a month.",
+  "page": "/start/"
+ },
+ "492c2fb8": {
+  "en": "I’m Yaro Korets from Los Angeles.",
+  "page": "/start/"
+ },
+ "97e26c86": {
+  "en": "I run Stretch Tent, a stretch tent rental business here in LA. AI agents handle all the office work, from the first inquiry to tracking payments. My crews set up the tents.",
+  "page": "/start/"
+ },
+ "bdb42294": {
+  "en": "From August through December 6, 2026, Stretch Tent received 261 inquiries and booked $41,250 in rentals.",
+  "page": "/start/"
+ },
+ "56ddb3cb": {
+  "en": "I also build AI tools that automate work for accounting firms. I built Growth Control Solo for my own business. Now I’m offering it to other business owners.",
   "page": "/start/"
  },
  "752cf446": {
