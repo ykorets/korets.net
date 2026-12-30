@@ -4943,8 +4943,8 @@
   "en": "Keeps the conversation going, asks about dates and budget, then hands you the details when the client is ready to talk.",
   "page": "/start/"
  },
- "cf0ba6b9": {
-  "en": "Builds and updates your website with an inquiry form and booking calendar. New landing pages for ads are an extra.",
+ "b54e212f": {
+  "en": "Builds and updates your website, sets up an inquiry form and booking calendar, and creates landing pages for your ads.",
   "page": "/start/"
  },
  "e1ae4570": {
@@ -4955,8 +4955,8 @@
   "en": "Reminds you what you promised, asks clients for reviews and invites them back.",
   "page": "/start/"
  },
- "c8d7d4ea": {
-  "en": "Tracks deposits. With the billing add-on, it sends invoices, collects payments and flags overdue balances.",
+ "cce5b44a": {
+  "en": "Sends invoices, collects payments and follows up on overdue balances.",
   "page": "/start/"
  },
  "3b7ff8a5": {
@@ -4979,8 +4979,8 @@
   "en": "Planned add-ons",
   "page": "/start/"
  },
- "cc7b6333": {
-  "en": "<1>Diego (Atlas) · $99/month</1> Helps people and AI agents find your site. Checks how you appear on Google and whether AI assistants recommend you, then suggests improvements (SEO and GEO).",
+ "b103fb7c": {
+  "en": "<1>Diego · $99/month</1> Manages your Business Profile on Google Search and Maps. Helps people find your site in search results and checks whether AI assistants recommend your business (SEO and GEO).",
   "page": "/start/"
  },
  "093f2a51": {
