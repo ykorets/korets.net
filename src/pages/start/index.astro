@@ -3,20 +3,21 @@
 // Growth Control Solo leads in every language (owner, Dec 25, 2026), then proof.
 // EN then points tax firms to Growth Control; RU/UK offers the paid consultation. Email updates and a call come last.
 import Base from '../../layouts/Base.astro';
-import { oscarLink, soloLink, SOLO_PRICE } from '../../data/solo';
+import { oscarLink, soloLink } from '../../data/solo';
 import { NEWSLETTER_ENDPOINT } from '../../data/site';
 import '../../styles/service.css';
-// The agents included in the Growth Control Solo plan (PP-1537).
+// The agents included in the Growth Control Solo plan (PP-1716).
 const team = [
   { name: 'Hunter', color: '#ff7765', job: 'Runs your ads instead of an agency.' },
-  { name: 'Figaro', color: '#e5c84f', job: 'Keeps the conversation going, asks about dates and budget, then hands you the details when the client is ready to talk.' },
-  { name: 'Leo', color: '#f3bb71', job: 'Builds and updates your website with an inquiry form and booking calendar. New landing pages for ads are an extra.' },
-  { name: 'Mateo', color: '#9eb6f6', job: 'Reminds you what you promised, asks clients for reviews and invites them back.' },
-  { name: 'Pacioli', color: '#83dcc7', job: 'Tracks deposits. With the billing add-on, it sends invoices, collects payments and flags overdue balances.' },
-  { name: 'Atticus', color: '#d4a2da', job: 'Sends contracts for signature, tracks who signed and reminds anyone who hasn’t.' },
+  { name: 'Figaro', color: '#e5c84f', job: 'Qualifies leads and brings you into the conversation to close the sale.' },
+  { name: 'Leo', color: '#f3bb71', job: 'Builds and updates your site and landing pages for ads.' },
+  { name: 'Diego', color: '#8dc6f2', job: 'Manages your Google Business Profile on Search and Maps and checks your visibility in search and AI answers (SEO and GEO).' },
+  { name: 'Mateo', color: '#9eb6f6', job: 'Tracks promises, asks for reviews and brings clients back.' },
+  { name: 'Pacioli', color: '#83dcc7', job: 'Sends invoices, collects payments and follows up on overdue balances.' },
+  { name: 'Atticus', color: '#d4a2da', job: 'Sends contracts for signature and reminds clients to sign.' },
 ];
 ---
-<Base bare noindex title="Growth Control Solo: AI agents for your business | Yaro Korets" description="Growth Control Solo gives small US service businesses six AI agents, a website and a database for clients, jobs and payments. You close the sale." path="/start/">
+<Base bare noindex title="Growth Control Solo: AI agents for your business | Yaro Korets" description="Growth Control Solo gives small US service businesses seven AI agents, a website and a database for clients, jobs and payments. You close the sale." path="/start/">
 <div class="sv st">
   <header class="st-top">
     <a class="st-logo" href="/" aria-label="Yaro Korets, home">YK<i>.</i></a>
@@ -27,32 +28,28 @@ const team = [
     <div class="st-me-text">
       <h1>AI agents run my companies. <span class="sv-grad">Hire them for yours.</span></h1>
       <p class="sv-lead"><strong>Growth Control Solo</strong> is for people who work for themselves or run a small service business in the US.</p>
-      <p class="sv-lead">Do you shoot weddings, plan events, rent out equipment or consult online? While you’re with a client, your agents reply to new inquiries and find out what each person needs. You step in to close the sale.</p>
-      <a class="sv-cta st-btn st-call" data-solo="start" href={soloLink('start')}>Join the Solo pilot list</a>
-      <span class="st-fine">{SOLO_PRICE}. The pilot has not started yet. Joining the list is free, no card needed.</span>
+      <p class="sv-lead">Shooting a wedding, setting up a rental or consulting online? Your agents reply to new inquiries while you work. You close the sale.</p>
+      <strong class="st-price">From $99 a month</strong>
+      <a class="sv-cta st-btn st-call" data-solo="start" href={soloLink('start', false)}>See plans and join the pilot</a>
     </div>
   </section>
 
   <section class="st-box st-box-main" aria-labelledby="st-agents-h">
-    <span class="sv-eyebrow">Growth Control Solo</span>
-    <h2 id="st-agents-h">Six agents and your website are in the plan.</h2>
-    <p class="st-text">You get a database for your business. Your agents can see each client’s messages, jobs and payments, so you don’t have to retype dates, prices and terms on contracts and invoices.</p>
-    <ul class="st-team">
-      {team.map((a) => <li style={`--sig:${a.color}`}><b>{a.name}</b><span>{a.job}</span></li>)}
-    </ul>
-    <h3>How you’ll work with your agents</h3>
-    <p class="st-text">Connect your own AI assistant, such as ChatGPT, Claude or Muse. Ask it, “Who signed the contract but hasn’t paid the deposit yet?”</p>
-    <p class="st-text">We’re planning a mobile app for Solo. Choose any agent to see which clients and tasks it’s handling, what it’s done and what needs your attention.</p>
-    <h3>Planned add-ons</h3>
-    <p class="st-text st-extra"><strong>Diego (Atlas) · $99/month</strong> Helps people and AI agents find your site. Checks how you appear on Google and whether AI assistants recommend you, then suggests improvements (SEO and GEO).</p>
-    <p class="st-text st-extra"><strong>Marco · $59/month</strong> Finds potential partners and emails them on your behalf.</p>
-    <p class="st-credit-note">Ad spend is separate. For $200 a month, a marketing specialist reviews Hunter’s work twice a month. Cosimo, the finance agent, is in development.</p>
-    <a class="st-btn st-btn-ghost st-call" data-solo="start" href={soloLink('start', false)}>See Growth Control Solo</a>
+    <h2 id="st-agents-h">Seven agents, a website and a database for your business</h2>
+    <p class="st-text">Your agents share client messages, orders and payment records. Connect your own AI assistant. A planned Solo mobile app will let you see what each agent is working on.</p>
+    <details class="st-roles">
+      <summary>What each agent does</summary>
+      <ul class="st-team">
+        {team.map((a) => <li style={`--sig:${a.color}`}><b>{a.name}</b><span>{a.job}</span></li>)}
+      </ul>
+    </details>
+    <p class="st-credit-note">You can also add Marco to find partners or have an experienced marketer review Hunter’s campaigns.</p>
+    <a class="st-btn st-btn-ghost st-call" data-solo="start" href={soloLink('start')}>Join the Solo pilot list</a>
   </section>
 
   <section class="st-box st-box-quiet" aria-labelledby="st-oscar-h">
     <h2 id="st-oscar-h">Oscar for iOS</h2>
-    <p class="st-text">Oscar drafts and schedules social posts and tracks comments and reviews. You’ll be able to use it as a standalone iPhone app without Solo or add it to Solo for $99 a month.</p>
+    <p class="st-text">Oscar plans and schedules social posts. You’ll be able to use its iPhone app without Solo.</p>
     <a class="st-btn st-btn-ghost st-call" data-solo="oscar-app" href={oscarLink('start')}>Join the Oscar waitlist</a>
   </section>
 
@@ -73,8 +70,6 @@ const team = [
       <h2 id="st-cons-h">Have a team and a bigger company?</h2>
       <p class="st-text">In one hour we examine how your business earns money, where AI can increase net profit, and what to start with.</p>
     </div>
-    <p class="st-terms"><strong>60 minutes · $200 · One consultation a day</strong></p>
-    <p class="st-credit-note">If after the consultation we agree on implementation, I deduct the full $200 from the project fee.</p>
     <a class="st-btn st-btn-ghost st-call" href="/consultation/" data-consult-link data-st-paid>Details and available times</a>
   </section>
 
@@ -166,8 +161,9 @@ const team = [
 .st-me{padding:8px 0 4px}
 .st-bio{display:flex;gap:16px;align-items:center}
 .st .sv-lead strong,.st-text strong{color:#F4F2FF;font-weight:600}
-.st-extra strong{display:block;margin-bottom:4px}
-.st h3{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin:8px 0 0;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+.st-price{font-size:20px;color:#F4F2FF}
+.st-roles{border-block:1px solid rgba(255,255,255,.14)}
+.st-roles summary{cursor:pointer;color:#D5C7FF;padding:14px 0;font-weight:600}
 .st-face{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(167,139,250,.5)}
 .st-me-text{display:flex;flex-direction:column;gap:14px}
 .st.sv h1{font-size:clamp(32px,8.4vw,52px);line-height:1.04;letter-spacing:-.04em}
@@ -178,7 +174,6 @@ const team = [
 .st-team li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:16px;line-height:1.45;color:#C9C3DE}
 .st-team b{color:var(--sig);font-weight:600}
 .st-cons-copy{display:flex;flex-direction:column;gap:10px}
-.st-terms{margin:0;font-size:15px;color:#F4F2FF}
 .st-credit-note{margin:-4px 0 2px;font-size:14px;line-height:1.5;color:#C9C3DE}
 .st-box-quiet{border-color:rgba(255,255,255,.1)}
 .st.sv h2{font-size:clamp(24px,6vw,32px);line-height:1.1;letter-spacing:-.03em}
