@@ -21,7 +21,7 @@ export interface Agent {
 // Agents are offered as part of Growth Control Solo (src/data/solo.ts). Oscar is also an app of its own, with its own waitlist.
 const shared = (a: { name: string; slug: string; solo: Agent['solo'] }) => [
   { q: `How do I get ${a.name}?`, a: `I offer ${a.name} only as part of Growth Control Solo. ${a.solo.text}` },
-  { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Six agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.` },
+  { q: 'What does it cost?', a: `Growth Control Solo costs ${SOLO_PRICE}. Seven agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.` },
   { q: 'When can I start?', a: 'Not yet. I am checking demand before building the full version. Join the pilot list, and I will email you if your business fits the pilot.' },
   { q: 'How do I use it?', a: 'You connect your own AI assistant, such as Claude, ChatGPT or Muse, and talk to it in plain language, by text or by voice. We set it up together on a call.' },
 ];

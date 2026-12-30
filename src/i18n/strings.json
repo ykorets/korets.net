@@ -535,8 +535,8 @@
   "en": "What does it cost?",
   "page": "/agents/figaro/"
  },
- "58a70ed4": {
-  "en": "Growth Control Solo costs $297 for the first 3 months, then $99 a month. Six agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.",
+ "19aeb6d0": {
+  "en": "Growth Control Solo costs $297 for the first 3 months, then $99 a month. Seven agents and your website are included. Add-ons are priced separately. Joining the pilot list is free, and no card is needed.",
   "page": "/agents/figaro/"
  },
  "d99813ae": {
@@ -911,8 +911,8 @@
   "en": "Each agent does one job. I offer them through Growth Control Solo: one subscription, one client database, and your own Claude, ChatGPT or Muse to run it from.",
   "page": "/agents/"
  },
- "13f84aa7": {
-  "en": "$297 for the first 3 months, then $99 a month. Six agents and your website are included. Joining the list is free.",
+ "15d4e9a4": {
+  "en": "$297 for the first 3 months, then $99 a month. Seven agents and your website are included. Joining the list is free.",
   "page": "/agents/"
  },
  "b657a41f": {
@@ -4127,8 +4127,8 @@
   "en": "$297 for the first 3 months, then $99 a month",
   "page": "/"
  },
- "cc3a6cd9": {
-  "en": "Six agents and your website are included.",
+ "61186e99": {
+  "en": "Seven agents and your website are included.",
   "page": "/"
  },
  "946c9605": {
@@ -4899,8 +4899,8 @@
   "en": "Growth Control Solo: AI agents for your business | Yaro Korets",
   "page": "/start/"
  },
- "0cd2f5fa": {
-  "en": "Growth Control Solo gives small US service businesses six AI agents, a website and a database for clients, jobs and payments. You close the sale.",
+ "acea7d7d": {
+  "en": "Growth Control Solo gives small US service businesses seven AI agents, a website and a database for clients, jobs and payments. You close the sale.",
   "page": "/start/"
  },
  "79aa6dab": {
@@ -4915,88 +4915,80 @@
   "en": "<1>Growth Control Solo</1> is for people who work for themselves or run a small service business in the US.",
   "page": "/start/"
  },
- "01878638": {
-  "en": "Do you shoot weddings, plan events, rent out equipment or consult online? While you’re with a client, your agents reply to new inquiries and find out what each person needs. You step in to close the sale.",
+ "6f14e331": {
+  "en": "Shooting a wedding, setting up a rental or consulting online? Your agents reply to new inquiries while you work. You close the sale.",
   "page": "/start/"
  },
- "82496276": {
-  "en": "Join the Solo pilot list",
+ "55b3fc97": {
+  "en": "From $99 a month",
   "page": "/start/"
  },
- "b0637f60": {
-  "en": "$297 for the first 3 months, then $99 a month. The pilot has not started yet. Joining the list is free, no card needed.",
+ "4a06bc9b": {
+  "en": "See plans and join the pilot",
   "page": "/start/"
  },
- "bf5a36a9": {
-  "en": "Six agents and your website are in the plan.",
+ "da854165": {
+  "en": "Seven agents, a website and a database for your business",
   "page": "/start/"
  },
- "dd87a816": {
-  "en": "You get a database for your business. Your agents can see each client’s messages, jobs and payments, so you don’t have to retype dates, prices and terms on contracts and invoices.",
+ "ae418f87": {
+  "en": "Your agents share client messages, orders and payment records. Connect your own AI assistant. A planned Solo mobile app will let you see what each agent is working on.",
+  "page": "/start/"
+ },
+ "d9caa09b": {
+  "en": "What each agent does",
   "page": "/start/"
  },
  "22865387": {
   "en": "Runs your ads instead of an agency.",
   "page": "/start/"
  },
- "29376a9b": {
-  "en": "Keeps the conversation going, asks about dates and budget, then hands you the details when the client is ready to talk.",
+ "5fb0888d": {
+  "en": "Qualifies leads and brings you into the conversation to close the sale.",
   "page": "/start/"
  },
- "b54e212f": {
-  "en": "Builds and updates your website, sets up an inquiry form and booking calendar, and creates landing pages for your ads.",
+ "9f19b8e7": {
+  "en": "Builds and updates your site and landing pages for ads.",
+  "page": "/start/"
+ },
+ "1b47e87d": {
+  "en": "Diego",
+  "page": "/start/"
+ },
+ "5b42e646": {
+  "en": "Manages your Google Business Profile on Search and Maps and checks your visibility in search and AI answers (SEO and GEO).",
   "page": "/start/"
  },
  "e1ae4570": {
   "en": "Mateo",
   "page": "/start/"
  },
- "882d6a30": {
-  "en": "Reminds you what you promised, asks clients for reviews and invites them back.",
+ "8754a096": {
+  "en": "Tracks promises, asks for reviews and brings clients back.",
   "page": "/start/"
  },
  "cce5b44a": {
   "en": "Sends invoices, collects payments and follows up on overdue balances.",
   "page": "/start/"
  },
- "3b7ff8a5": {
-  "en": "Sends contracts for signature, tracks who signed and reminds anyone who hasn’t.",
+ "d3a16424": {
+  "en": "Sends contracts for signature and reminds clients to sign.",
   "page": "/start/"
  },
- "1e777f69": {
-  "en": "How you’ll work with your agents",
+ "6a0f80c8": {
+  "en": "You can also add Marco to find partners or have an experienced marketer review Hunter’s campaigns.",
   "page": "/start/"
  },
- "70bf8f82": {
-  "en": "Connect your own AI assistant, such as ChatGPT, Claude or Muse. Ask it, “Who signed the contract but hasn’t paid the deposit yet?”",
-  "page": "/start/"
- },
- "dc1753cf": {
-  "en": "We’re planning a mobile app for Solo. Choose any agent to see which clients and tasks it’s handling, what it’s done and what needs your attention.",
-  "page": "/start/"
- },
- "91bf3876": {
-  "en": "Planned add-ons",
-  "page": "/start/"
- },
- "b103fb7c": {
-  "en": "<1>Diego · $99/month</1> Manages your Business Profile on Google Search and Maps. Helps people find your site in search results and checks whether AI assistants recommend your business (SEO and GEO).",
-  "page": "/start/"
- },
- "093f2a51": {
-  "en": "<1>Marco · $59/month</1> Finds potential partners and emails them on your behalf.",
-  "page": "/start/"
- },
- "e05494cf": {
-  "en": "Ad spend is separate. For $200 a month, a marketing specialist reviews Hunter’s work twice a month. Cosimo, the finance agent, is in development.",
+ "82496276": {
+  "en": "Join the Solo pilot list",
   "page": "/start/"
  },
  "3ff10325": {
   "en": "Oscar for iOS",
   "page": "/start/"
  },
- "94f61d4e": {
-  "en": "Oscar drafts and schedules social posts and tracks comments and reviews. You’ll be able to use it as a standalone iPhone app without Solo or add it to Solo for $99 a month.",
+ "7ed266c7": {
+  "en": "Oscar plans and schedules social posts. You’ll be able to use its iPhone app without Solo.",
   "page": "/start/"
  },
  "492c2fb8": {
