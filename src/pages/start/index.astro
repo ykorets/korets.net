@@ -132,10 +132,15 @@ const team = [
     nl.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = nl.email.value.trim(), btn = nl.querySelector('button');
+      if (btn.disabled || nl.hidden) return;
       if (!EMAIL.test(email)) { fail(nl, 'email'); nl.email.focus(); return; }
       fail(nl, ''); btn.disabled = true;
       fetch(nl.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); done(nl); if (window.gtag) window.gtag('event', 'sign_up', { method: 'newsletter', lead_source: src || 'direct', page: 'start' }); })
+        .then(function (r) {
+          if (!r.ok) throw new Error(String(r.status));
+          done(nl);
+          window.comparisonAnalytics?.newsletter('start', src);
+        })
         .catch(function () { btn.disabled = false; fail(nl, 'fail'); });
     });
 
