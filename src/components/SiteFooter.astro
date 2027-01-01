@@ -73,6 +73,7 @@ const ICONS: Record<string, string> = {
       const box = form.parentElement;
       const input = form.querySelector('input[type=email]');
       const btn = form.querySelector('button');
+      if (btn.disabled || form.hidden) return;
       const email = input.value.trim();
       if (!email) return;
       btn.disabled = true; btn.textContent = 'Sending…';
@@ -82,6 +83,7 @@ const ICONS: Record<string, string> = {
         if (!res.ok) throw new Error(String(res.status));
         form.hidden = true;
         box.querySelector('[data-nl-done]').hidden = false;
+        window.comparisonAnalytics?.newsletter('footer');
       } catch (err) {
         btn.disabled = false; btn.textContent = 'Subscribe';
         box.querySelector('[data-nl-error]').hidden = false;
