@@ -15,10 +15,10 @@ const social = slug === 'ai-social-media-manager';
 const booking = slug === 'ai-appointment-booking';
 const topic = booking ? 'AI appointment booking' : social ? 'AI social media management' : 'AI document automation';
 const description = booking
-  ? 'Compare a calendar, an AI client coordinator and custom scheduling. See how to check readiness, book the right person and manage rescheduling.'
+  ? 'Estimate annual scheduling costs for your tax firm. Compare a calendar, an AI booking agent and a custom system using your software fees, staff hours and hourly rate.'
   : social
   ? 'Compare a scheduler, a social media agent and a custom publishing system. Estimate the cost of writing, approvals and reporting for a year.'
-  : 'Compare a client portal, an AI agent and a custom document workflow. Estimate a year of software costs and staff review time.';
+  : 'Compare a client portal, an AI agent and a custom workflow for tax document intake. Calculate annual software costs and staff time spent checking files.';
 const plans = booking ? [
   ['Use a calendar', 'If anyone can book the same service, a calendar with buffers, reminders and a rescheduling link may cover the whole job.'],
   ['Add an agent', 'Use a coordinator when staff spend time chasing missing details, choosing the right specialist and finding a new slot after a cancellation.'],
@@ -37,10 +37,14 @@ const examples = booking ? [[60, 35, 18], [850, 170, 7], [7200, 95, 4]] : social
 const guide = social ? guides.social : booking ? guides.booking : guides.documents;
 const path = `/build-vs-buy/${slug}/`;
 const url = SITE + path;
-const title = `${topic} | Build vs Buy | Yaro Korets`;
+const title = booking
+  ? 'AI Appointment Booking for Tax Firms — Cost Calculator'
+  : social
+  ? `${topic} | Build vs Buy | Yaro Korets`
+  : 'AI for Tax Document Intake — Portal vs. Agent vs. Custom Build';
 const graph = [{
   '@type': 'WebPage', '@id': url + '#page', url, name: title, description,
-  inLanguage: 'en', dateModified: '2026-12-14', author: { '@id': PERSON_ID },
+  inLanguage: 'en', dateModified: social ? '2026-12-14' : '2027-01-01', author: { '@id': PERSON_ID },
   isPartOf: { '@id': SITE + '/#website' }, citation: guide.url,
   breadcrumb: breadcrumbs([['Build vs Buy', '/writing/ai-build-vs-buy-line/'], [topic, path]]),
   mainEntity: {

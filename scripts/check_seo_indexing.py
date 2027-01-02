@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 from xml.etree import ElementTree
-from i18n import Tree, walk
+from i18n import Tree, walk, plain_text, schema_scripts, schema_nodes
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -14,12 +14,49 @@ loc_set = set(locs)
 assert f'{SITE}/ru/consultation/' in loc_set and f'{SITE}/uk/consultation/' in loc_set
 assert f'{SITE}/consultation/' not in loc_set
 
+
+def check_translation(root, nodes, lang, url):
+    """Compare search metadata to the translated page a visitor reads."""
+    heading = next(plain_text(n) for n in nodes if n.tag == 'h1')
+    description = next(dict(n.attrs)['content'] for n in nodes
+                       if n.tag == 'meta' and dict(n.attrs).get('name') == 'description')
+    details = {}
+    for block in (n for n in nodes if n.tag == 'details'):
+        summary = next((n for n in block.children if n.tag == 'summary'), None)
+        if summary:
+            details[plain_text(summary)] = ' '.join(
+                plain_text(n) for n in block.children if n is not summary
+            ).strip()
+    for _, graph in schema_scripts(root):
+        for obj in schema_nodes(graph):
+            kind = obj.get('@type')
+            if kind in ('BlogPosting', 'Article') and 'mainEntityOfPage' in obj:
+                assert obj['inLanguage'] == lang and obj['mainEntityOfPage'] == url, url
+                assert obj['headline'] == heading and obj['description'] == description, url
+            elif kind == 'BreadcrumbList':
+                trail = obj['itemListElement']
+                assert trail[-1]['item'] == url, f'Incorrect breadcrumb on {url}'
+                assert all(item['item'].startswith(f'{SITE}/{lang}/') for item in trail), url
+            elif kind == 'FAQPage':
+                assert obj['inLanguage'] == lang, url
+                for question in obj['mainEntity']:
+                    assert details.get(question['name']) == question['acceptedAnswer']['text'], url
+            elif kind == 'Service':
+                assert obj['url'] == url and obj['description'] == description, url
+
+
+links = {}
 for url in locs:
     assert url.startswith(SITE + '/'), url
     rel = url[len(SITE) + 1:]
     html_file = DIST / ('index.html' if rel == '' else f'{rel}index.html')
     assert html_file.is_file(), f'Sitemap URL missing from dist/: {url}'
-    nodes = list(walk(Tree(html_file.read_text()).root))
+    root = Tree(html_file.read_text()).root
+    nodes = list(walk(root))
+    lang = rel.split('/')[0]
+    if lang in ('ru', 'uk'):
+        check_translation(root, nodes, lang, url)
+    links[url] = {dict(n.attrs).get('href') for n in nodes if n.tag == 'a' and 'data-lang' not in dict(n.attrs)}
     robots = [dict(n.attrs).get('content') for n in nodes if n.tag == 'meta' and dict(n.attrs).get('name') == 'robots']
     assert robots == ['index, follow'], f'Expected index, follow on {url}, got {robots}'
     canon = [dict(n.attrs).get('href') for n in nodes if n.tag == 'link' and dict(n.attrs).get('rel') == 'canonical']
@@ -29,6 +66,17 @@ for url in locs:
     assert alts, f'Missing hreflang links on {url}'
     for code, target in alts:
         assert target in loc_set, f'{url} has hreflang={code} pointing outside sitemap: {target}'
+
+for prefix in ('/', '/ru/', '/uk/'):
+    tax = prefix + 'ai-for-tax-and-cpa-firms/'
+    assert tax in links[SITE + prefix], f'No link to {tax} on the home page'
+    assert tax in links[SITE + prefix + 'ai-implementation/'], prefix
+    for service in (tax, prefix + 'ai-implementation/'):
+        for topic in ('ai-appointment-booking', 'ai-document-automation'):
+            calculator = prefix + 'build-vs-buy/' + topic + '/'
+            assert SITE + calculator in loc_set and calculator in links[SITE + service], service
+    article = prefix + 'writing/ai-operating-principle/'
+    assert prefix + 'writing/work-control-ai-agents-across-projects/' in links[SITE + article], article
 
 for lang in ('ru', 'uk'):
     cons_html = (DIST / lang / 'consultation' / 'index.html').read_text()
