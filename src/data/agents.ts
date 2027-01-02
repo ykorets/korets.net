@@ -101,7 +101,7 @@ const base: Omit<Agent, 'color' | 'svg'>[] = [
   },
   {
     slug: 'figaro', name: 'Figaro', role: 'Lead response agent',
-    solo: { status: 'included', text: 'Following up with every lead is included in the plan. Answering calls and texts is a planned add-on.' },
+    solo: { status: 'included', text: 'Figaro follows up with leads and answers calls and SMS on your business number. The plan includes 30 minutes of AI calls per month. Extra minutes cost $0.29 each. SMS is billed separately.' },
     short: 'Answers new inquiries from Yelp, website forms, calls and texts, and follows up until there is an answer.',
     title: 'A lead response agent that answers', titleAccent: 'every inquiry.',
     lead: 'Figaro answers new inquiries from Yelp, your website, calls and texts within minutes, keeps the follow-up going and records everything in the CRM. It handles inquiries for my own company.',
