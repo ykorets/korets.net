@@ -64,6 +64,9 @@ const jsonld = JSON.stringify(ld);
 
     <article class="ar-prose">
       <Fragment set:html={a.body} />
+      {a.slug === 'ai-operating-principle' && (
+        <p>See <a href="/writing/work-control-ai-agents-across-projects/">how I use Work Control to track decisions and agent actions across projects</a>.</p>
+      )}
       {a.slug === 'ai-build-vs-buy-line' && (
         <section>
           <h2>Compare costs for your team</h2>

@@ -213,8 +213,13 @@ def extract(out_dir):
         src = page.read_text()
         langs = ('ru',) if rel == '/consultation/' else ('en', 'ru')
         for lg in langs:
-            for kind, key, _ in strings_of(Tree(src), lg):
+            tree = Tree(src)
+            for kind, key, _ in strings_of(tree, lg):
                 seen.setdefault(key, rel)
+            for _, graph in schema_scripts(tree.root):
+                for obj in schema_nodes(graph):
+                    for field in schema_labels(obj):
+                        seen.setdefault(norm(obj[field]), rel)
     return seen
 
 
@@ -231,9 +236,100 @@ def prune_lang(node, lang):
     node.children = kept
 
 
+def schema_scripts(root):
+    for el in walk(root):
+        if el.tag == 'script' and dict(el.attrs).get('type') == 'application/ld+json' and el.children:
+            yield el.children[0], json.loads(el.children[0].text)
+
+
+def schema_nodes(value):
+    # A page may have a second, independent graph, e.g. article + site graph.
+    if isinstance(value, list):
+        for child in value:
+            yield from schema_nodes(child)
+    elif isinstance(value, dict):
+        # Global author/site data stay intact. A nested author without a
+        # shared ID can still link to the localized CV on the series index.
+        if value.get('@type') == 'WebSite' or (value.get('@type') == 'Person' and '@id' in value):
+            return
+        yield value
+        for child in value.values():
+            yield from schema_nodes(child)
+
+
+def schema_labels(obj):
+    # Keep labels without corresponding HTML (e.g. serviceType) in the same
+    # translation catalog. The remaining fields come from rendered page text.
+    kind = obj.get('@type')
+    if 'name' in obj and kind not in ('Person', 'Question', 'Blog', 'CollectionPage', 'ProfilePage', 'WebPage'):
+        yield 'name'
+    if 'serviceType' in obj:
+        yield 'serviceType'
+    if 'headline' in obj and 'mainEntityOfPage' not in obj:
+        yield 'headline'  # entries on the blog and series indexes
+    if 'description' in obj and kind in ('ListItem', 'SoftwareApplication'):
+        yield 'description'
+
+
+def plain_text(node):
+    def text(el):
+        if el.text is not None:
+            return el.text
+        if el.tag in SKIP:
+            return ''
+        return ' ' if el.tag == 'br' else ''.join(text(c) for c in el.children)
+    return norm(text(node))
+
+
+def localize_schema(root, lang, catalog, pages, missing, site, faqs):
+    elements = list(walk(root))
+    title = next((plain_text(el) for el in elements if el.tag == 'title'), '')
+    headline = next((plain_text(el) for el in elements if el.tag == 'h1'), title)
+    description = next((dict(el.attrs)['content'] for el in elements
+                        if el.tag == 'meta' and dict(el.attrs).get('name') == 'description'), '')
+    for script, graph in schema_scripts(root):
+        for obj in schema_nodes(graph):
+            kind = obj.get('@type')
+            for field in ('@id', 'url', 'mainEntityOfPage', 'item'):
+                link = obj.get(field)
+                if link == site:  # Some article breadcrumbs omit the trailing slash.
+                    link += '/'
+                if not isinstance(link, str) or not link.startswith(site + '/'):
+                    continue
+                path = link[len(site):]
+                if path in ('/#person', '/#website'):
+                    continue
+                if re.split(r'[?#]', path)[0] in pages:
+                    obj[field] = site + '/' + lang + path
+            if kind in ('BlogPosting', 'Article', 'Blog', 'CreativeWorkSeries', 'CollectionPage', 'ProfilePage', 'WebPage', 'FAQPage'):
+                obj['inLanguage'] = lang
+            if kind in ('Blog', 'CollectionPage', 'ProfilePage', 'WebPage'):
+                obj['name'] = title
+            if 'description' in obj and kind in ('Service', 'Article', 'BlogPosting', 'CollectionPage', 'WebPage'):
+                obj['description'] = description
+            if kind in ('Article', 'BlogPosting') and 'mainEntityOfPage' in obj:
+                obj['headline'] = headline
+                obj.pop('wordCount', None)  # the count in the source belongs to the English text
+            if kind == 'Question':
+                details = faqs[norm(obj['name'])]
+                obj['name'] = plain_text(next(c for c in details.children if c.tag == 'summary'))
+                obj['acceptedAnswer']['text'] = ' '.join(plain_text(c) for c in details.children if c.tag != 'summary').strip()
+            for field in schema_labels(obj):
+                key = norm(obj[field])
+                if sid(key) in catalog:
+                    obj[field] = catalog[sid(key)]
+                else:
+                    missing.add(key)
+        script.text = json.dumps(graph, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+
+
 def localize(source, lang, catalog, url, pages, missing):
     tree = Tree(source)
     prune_lang(tree.root, lang)
+    # Keep references to the visible FAQs by English question, independent of
+    # disclosure order or unrelated <details> blocks elsewhere on the page.
+    faqs = {plain_text(c): el for el in walk(tree.root) if el.tag == 'details'
+            for c in el.children if c.tag == 'summary'}
     for kind, key, el in strings_of(tree):
         t = catalog.get(sid(key))
         if t is None:
@@ -258,6 +354,7 @@ def localize(source, lang, catalog, url, pages, missing):
             set_attr(el, kind.split(':')[1], t)
     site = 'https://korets.net'
     numbers(tree.root, lang)
+    localize_schema(tree.root, lang, catalog, pages, missing, site, faqs)
     for el in walk(tree.root):
         a = dict(el.attrs)
         if el.tag == 'html':
@@ -271,24 +368,6 @@ def localize(source, lang, catalog, url, pages, missing):
             set_attr(el, 'href', a['href'].replace('https://gcsolo.com/', f'https://gcsolo.com/{lang}/', 1))
         elif el.tag == 'a' and a.get('href', '').startswith('https://oscar.gcsolo.com/?'):
             set_attr(el, 'href', a['href'].replace('https://oscar.gcsolo.com/', f'https://oscar.gcsolo.com/{lang}/', 1))
-        elif el.tag == 'script' and a.get('type') == 'application/ld+json' and url.startswith('/build-vs-buy/'):
-            graph = json.loads(el.children[0].text)
-            for page in graph.get('@graph', []):
-                if page.get('@type') != 'WebPage':
-                    continue
-                page['inLanguage'] = lang
-                page['url'] = site + '/' + lang + url
-                page['@id'] = page['url'] + '#page'
-                # Keep the global Person and WebSite IDs and external source unchanged.
-                crumbs = page['breadcrumb']['itemListElement']
-                for crumb in crumbs:
-                    crumb['item'] = site + '/' + lang + crumb['item'][len(site):]
-                options = page['mainEntity']
-                for obj in [page, options, *crumbs, *options['itemListElement']]:
-                    for field in ('name', 'description'):
-                        if field in obj:
-                            obj[field] = catalog[sid(norm(obj[field]))]
-            el.children[0].text = json.dumps(graph, ensure_ascii=False).replace('<', r'\u003c')
         elif el.tag == 'form' and a.get('action', '').startswith('/') and a['action'] in pages:
             set_attr(el, 'action', f'/{lang}' + a['action'])
         elif el.tag == 'link' and a.get('rel') == 'canonical':

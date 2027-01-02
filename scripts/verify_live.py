@@ -47,7 +47,13 @@ else:
 paths = ['cpa/references/index.html','cpa/data/index.html','cpa/data/model-bundle.json','cpa/shared.css','index.html','cpa/index.html','cpa/model.js','cpa/app.js','cpa/scenarios.js','cpa/glossary.js','cpa/audit/index.html','cpa/structures/index.html','cpa/overview/index.html','cpa/overview/plan.js','cpa/market/index.html','cpa/market/app.js','cpa/market/style.css','cpa/market/data.json','andy/index.html','andy/sw.js',
          'blackincdashboard/index.html','growthcontroldemo/index.html',
          'sanctuary/index.html','cv/index.html','ru/consultation/index.html','uk/consultation/index.html',
-         'ru/start/index.html','uk/start/index.html','robots.txt','sitemap.xml']
+         'ru/index.html','uk/index.html','ru/start/index.html','uk/start/index.html','robots.txt','sitemap.xml']
+for prefix in ('', 'ru/', 'uk/'):
+    paths.extend(prefix + route + '/index.html' for route in (
+        'ai-for-tax-and-cpa-firms', 'ai-implementation', 'ai-for-event-rental-companies',
+        'build-vs-buy/ai-appointment-booking', 'build-vs-buy/ai-document-automation',
+        'writing/ai-operating-principle', 'case/stretch-tent',
+    ))
 paths += [name for name in json.loads((ROOT / 'public-files.json').read_text())
           if name.startswith('cpa/data/') and name not in paths]
 paths += ['cpa/structures.js','cpa/venture.js','llms.txt']

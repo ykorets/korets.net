@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServicePage from '../../components/ServicePage.astro';
+import { PERSON_ID, SITE, breadcrumbs } from '../../data/person';
+
+const path = '/ai-for-tax-and-cpa-firms/';
+const title = 'AI Automation for Tax and CPA Firms — Yaro Korets';
+const description = 'I help US tax and CPA firms automate client intake, spot missing documents and schedule meetings. Staff approve requests and decide when a file is ready.';
+
+const faqs = [
+  {
+    q: 'Can we keep our current client portal?',
+    a: 'I start by checking what your portal already tracks and which records it lets us read or update. If the portal can handle a step with a checklist or a reminder, we use that feature.',
+  },
+  {
+    q: 'What if a client needs advice before all the documents arrive?',
+    a: 'Your team sets different rules for a consultation and a return preparation appointment. A tax question goes to the preparer, who can approve an earlier conversation while the document request stays open.',
+  },
+  {
+    q: 'How do we test the system before it contacts clients?',
+    a: 'We use fictional cases first. Your staff compare the suggested next step with their own decision and check the draft message. We review every mismatch before enabling any client communication.',
+  },
+];
+
+const graph = [
+  {
+    '@type': 'Service',
+    '@id': `${SITE}${path}#service`,
+    name: 'AI automation for tax and CPA firms',
+    serviceType: 'AI implementation for client intake',
+    description,
+    provider: { '@id': PERSON_ID },
+    areaServed: { '@type': 'Country', name: 'United States' },
+    url: `${SITE}${path}`,
+  },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  breadcrumbs([['Home', '/'], ['AI implementation', '/ai-implementation/'], ['Tax and CPA firms', path]]),
+];
+---
+<Base {title} {description} {path} {graph} current="Work with me">
+  <ServicePage
+    eyebrow="Yaro Korets · Los Angeles · US tax practices"
+    title="AI automation for"
+    titleAccent="tax and CPA firms"
+    lead="When a client calls to book a meeting, can your team tell what’s still missing? I connect your intake forms, client portal and calendar so staff can check the file and give the client a clear next step."
+    faqs={faqs}
+    faqTitle="Questions from tax firms"
+    ctaTitle="Where does intake slow down at your firm?"
+    ctaText="Walk me through a typical delay using a made-up example. We’ll identify one step to test and decide how to measure the time it saves. Please leave client names and documents out of the conversation."
+  >
+    <div slot="ctas" class="sv-ctas">
+      <a class="sv-cta" href="/#book" data-only-lang="en">Book a call</a>
+      <a class="sv-cta" href="/consultation/" data-only-lang="ru uk" data-consult-link>Book a consultation — $200</a>
+      <a class="sv-ghost" href="#intake">See the W-2 example ↓</a>
+    </div>
+
+    <section class="sv-sec" id="intake" aria-labelledby="intake-h">
+      <h2 id="intake-h">Two uploads. One missing W-2.</h2>
+      <p class="sv-intro">Suppose a returning client had two employers last year and wants a Friday appointment to prepare a return. The portal shows two files. Both are copies of the same W-2. Here’s how I’d set up the intake process.</p>
+      <ol class="sv-steps">
+        <li>
+          <strong>1. Take the call</strong>
+          <span>The coordinator records the tax year, both employers and the preferred day in the client’s file. Friday stays a request until staff confirm the file is ready.</span>
+        </li>
+        <li>
+          <strong>2. Check the documents</strong>
+          <span>AI compares the employer and tax year on each form with the intake answers. It flags the likely duplicate for staff review and drafts a request for the other W-2.</span>
+        </li>
+        <li>
+          <strong>3. Confirm readiness</strong>
+          <span>A staff member checks the match and approves the portal message. Once the missing form arrives, staff review the checklist and clear the client for booking.</span>
+        </li>
+        <li>
+          <strong>4. Brief the preparer</strong>
+          <span>After the client picks an available time, the preparer gets the confirmed appointment, links to the two verified forms and a list of any open questions.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sv-sec" aria-labelledby="cost-h">
+      <h2 id="cost-h">Which step costs your team more time?</h2>
+      <p class="sv-intro">Track each task separately for a week, then estimate monthly hours using your usual client volume. Enter those hours and your software quotes to compare first-year costs.</p>
+      <div class="sv-grid">
+        <article class="sv-card">
+          <h3>Scheduling appointments</h3>
+          <p>Include callbacks, calendar checks and visits you had to move because a file was incomplete.</p>
+          <div class="sv-links"><a href="/build-vs-buy/ai-appointment-booking/">AI appointment booking calculator →</a></div>
+        </article>
+        <article class="sv-card">
+          <h3>Collecting documents</h3>
+          <p>Count time spent matching forms to the checklist, reviewing duplicates and following up with clients.</p>
+          <div class="sv-links"><a href="/build-vs-buy/ai-document-automation/">AI document automation calculator →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sv-sec" aria-labelledby="experience-h">
+      <h2 id="experience-h">My work with tax teams</h2>
+      <p class="sv-intro">I’m Yaro Korets. I work with a Los Angeles CPA firm on client intake and delivery using Canopy Smart Intake and Smart Delivery. I’ve also set up workflows in TaxDome. Your team keeps responsibility for tax advice, return review and filing decisions.</p>
+      <div class="sv-links">
+        <a href="/cv/#deployment-h">My experience in tax and accounting →</a>
+        <a href="/ai-implementation/">AI implementation services →</a>
+      </div>
+    </section>
+
+    <div slot="final" class="sv-ctas">
+      <a class="sv-cta" href="/#book" data-only-lang="en">Book a call</a>
+      <a class="sv-cta" href="/consultation/" data-only-lang="ru uk" data-consult-link>Book a consultation — $200</a>
+    </div>
+  </ServicePage>
+</Base>
